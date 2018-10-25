@@ -1,7 +1,7 @@
 ## User Experience
   - Current tasks
     - @Matt almost done with various improvements to the GUI [#196](https://github.com/gregorbj/VisionEval/issues/196)
-    - @Aditya finishing up merging the [addition of EV to VERPAT](https://github.com/gregorbj/VisionEval/pull/185) branch into add_scenarios; 
+    - @Aditya finishing up merging the [addition of EV to VERPAT](https://github.com/gregorbj/VisionEval/pull/185) branch into add_scenarios
     - Ran into problems with dependent packages being updated for R 3.5 and no longer working for VE so we need to update the install/setup to maybe use 3.5 or refer to specific packages; @Aditya investigating
     - Will update documentation and pull from add_scenarios to develop to master before committing the next items to develop. Will make sure all tests in good order.
   - Next tasks
