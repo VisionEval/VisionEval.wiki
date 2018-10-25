@@ -6,7 +6,7 @@
   - Next tasks
     - @Aditya starting to work on updating Scenario Viewer to work with VERSPM now that we have an example from ODOT [#192](https://github.com/gregorbj/VisionEval/issues/192)
     - @Mike starting to work on improvements to the Scenario Viewer [#203](https://github.com/gregorbj/VisionEval/issues/203) now that we have a plan
-    - @Matt update tutorial
+    - @Matt update tutorial as a result
 
 ## VEState
   - Update from @Brian on VERSPM improvements for [VEState](https://github.com/gregorbj/VisionEval/milestone/16)
