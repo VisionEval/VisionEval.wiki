@@ -5,4 +5,4 @@
   - @Mike starting to work on improvements to the Scenario Viewer [#203](https://github.com/gregorbj/VisionEval/issues/203)
 
 ## VEState
-  - @Brian working on VERSPM improvements for VEState
+  - @Brian working on VERSPM improvements for [VEState](https://github.com/gregorbj/VisionEval/milestone/16)
