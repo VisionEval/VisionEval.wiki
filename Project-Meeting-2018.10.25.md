@@ -11,4 +11,4 @@
 ## VEState
   - Update from @Brian on VERSPM improvements for [VEState](https://github.com/gregorbj/VisionEval/milestone/16)
     - Finishing up modeling specification and estimation for synthetic bzones
-    - Next step, building modules (from the one big draft script)
+    - Next step, building modules (from the one big draft script) in a new vestate branch
