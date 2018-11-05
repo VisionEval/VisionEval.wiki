@@ -552,15 +552,6 @@ This module assigns each household a number of vehicles it is likely to own base
    | 2050                           | 63.7                           | 41.1                           | 5.6                            | 4.8                            | 0.121191                       |
 
 
-
-### Fixed Input Files
-
-1. **Less than one vehicle per driving age person (*model_lt1_veh_prop.csv*)**: This file contains distribution of number of vehicles for a household with less than one vehicle per driving age person. The sample file is not displayed as this data should not be altered.
-2. **Greater than one vehicle per driving age person (*model_gt1_veh_prop.csv*)**: This file contains distribution of number of vehicles for a household with greater than one vehicle per driving age person. The sample file is not displayed as this data should not be altered.
-3. **Vehicle distribution by age (*model_veh_cumprop_by_vehage.csv*)**: This file contains the cumulative distribution of vehicles, of type automobiles and light truck, by vehicle age.
-4. **Vehicle distribution by age and income (*model_veh_prop_by_vehage_vehtype_inc.csv*)**: This file contains the distribution of vehicles, of type automobiles and light truck, by vehicle age and household income group.
-5. **Distribution of DVMT split (*model_veh_mpg_dvmt_prop.csv*)**: This file contains the probability distribution of DVMT split between vehicles for households with one, two, three, four, and five plus vehicles.
-
 ### User Input Parameters
 
 1. **Light Truck Proportions (*LtTruckProp*)**: The proportion of household vehicles that are light trucks (SUVs, pickup trucks) as opposed to autos. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
@@ -576,7 +567,6 @@ This module assigns each household a number of vehicles it is likely to own base
    }
    ```
 
-   
 
 ### Internal Module Inputs
 
@@ -649,7 +639,7 @@ It also calculates truck and bus Vehicle Miles Traveled (VMT). Regional truck VM
 
 ### User Input Files
 
-1. **Emission Rate (*model_fuel_co2.csv*)**: The emissions rate file contains information on “pump-to-wheels” CO2 equivalent emissions by fuel type in grams per mega Joule of fuel energy content. There is one row for each fuel type: ULSD, biodiesel, RFG (reformulated gasoline), CARBOB (gasoline formulated to be blended with ethanol), ethanol, and CNG. This file is used to convert fuel use to CO2 equivalent emissions.
+1. **Emission Rate (*model_fuel_co2.csv*)**: The emissions rate file contains information on “pump-to-wheels” CO2 equivalent emissions by fuel type in grams per mega Joule of fuel energy content. There is one row for each fuel type: ULSD, biodiesel, RFG (reformulated gasoline), CARBOB (gasoline formulated to be blended with ethanol), ethanol, and CNG. Electricity is an optional fuel type not displayed in the table. If the intensity for power generation is known then that can be entered at the end of the row with the Fuel column containing the word *Electricity* and the respective value next to it. This file is used to convert fuel use to CO2 equivalent emissions.
    Here is a snapshot of the file:
 
    | Fuel      | Intensity |
@@ -700,6 +690,55 @@ It also calculates truck and bus Vehicle Miles Traveled (VMT). Regional truck VM
    | BusVmt   | 0       | 0.15     | 0.591854 | 0.258146 |
    | TruckVmt | 0.08    | 0.452028 | 0.398645 | 0.149327 |
 
+5. **Plugin hybrid electric vehicles characteristics (*model_phev_range_prop_mpg_mpkwh.csv*)**: This file contains the estimates and forecasts of range, fuel efficiency (mpg), power efficiency (mpkwh), and proportions of automobiles and light trucks that are plugin hybrid electric vehicles by vehicle model year. Note that this is not the fleet average for that year. It is the average of new vehicles sold in that year. This file is used in identification of plugin hybrid electric and electric vehicles. Here is a snapshot of the file:
+
+   | ModelYear                      | AutoPhevRange                  | AutoPropPhev                   | AutoMpkwh                      | AutoMpg                        | LtTruckPhevRange               | LtTruckPropPhev | LtTruckMpkwh | LtTruckMpg |
+   | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ | --------------- | ------------ | ---------- |
+   | 1975                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0               | 0            | 0          |
+   | 1976                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0               | 0            | 0          |
+   | 1977                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0               | 0            | 0          |
+   | 1978                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0               | 0            | 0          |
+   | 1979                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0               | 0            | 0          |
+   | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) |                 |              |            |
+   | 2045                           | 40                             | 0.66                           | 4.375                          | 74.5                           | 40                             | 0.586666667     | 2.875        | 58.2       |
+   | 2046                           | 40                             | 0.708                          | 4.4                            | 74.9                           | 40                             | 0.629333333     | 2.9          | 58.5       |
+   | 2047                           | 40                             | 0.756                          | 4.425                          | 75.3                           | 40                             | 0.672           | 2.925        | 58.8       |
+   | 2048                           | 40                             | 0.816                          | 4.45                           | 75.6                           | 40                             | 0.725333333     | 2.95         | 59.1       |
+   | 2049                           | 40                             | 0.864                          | 4.475                          | 76                             | 40                             | 0.768           | 2.975        | 59.3       |
+   | 2050                           | 40                             | 0.9                            | 4.5                            | 76.4                           | 40                             |                 |              |            |
+
+6. **Hybrid electric vehicles characteristics (*model_hev_prop_mpg.csv*)**: This file contains the estimates and forecasts of fuel efficiency (mpg), and proportions of automobiles and light trucks that are hybrid electric vehicles (that are neither plugin hybrid nor electric vehicle) by vehicle model year. Note that this is not the fleet average for that year. It is the average of new vehicles sold in that year. This file is used in identification of hybrid electric that are not plugin hybrid or electric vehicles. Here is a snapshot of the file:
+
+   | ModelYear                      | AutoPropHev                    | AutoHevMpg                     | LtTruckPropHev                 | LtTruckHevMpg                  |
+   | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ |
+   | 1975                           | 0                              | 0                              | 0                              | 0                              |
+   | 1976                           | 0                              | 0                              | 0                              | 0                              |
+   | 1977                           | 0                              | 0                              | 0                              | 0                              |
+   | 1978                           | 0                              | 0                              | 0                              | 0                              |
+   | 1979                           | 0                              | 0                              | 0                              | 0                              |
+   | 1980                           | 0                              | 0                              | 0                              | 0                              |
+   | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) |
+   | 2046                           | 0.981481481                    | 74.2                           | 0.736111111                    | 55.4                           |
+   | 2047                           | 0.981481481                    | 74.5                           | 0.736111111                    | 55.6                           |
+   | 2048                           | 1                              | 74.9                           | 0.75                           | 55.9                           |
+   | 2049                           | 1                              | 75.2                           | 0.75                           | 56.1                           |
+   | 2050                           | 1                              | 75.5                           | 0.75                           | 56.3                           |
+
+7. **Electric vehicles characteristics (*model_ev_range_prop_mpkwh.csv*)**: This file contains the estimates and forecasts of range, power efficiency (mpkwh), and proportions of automobiles and light trucks that are electric vehicles by vehicle model year. Note that this is not the fleet average for that year. It is the average of new vehicles sold in that year. This file is used in identification of electric vehicles. Here is a snapshot of the file:
+
+   | ModelYear                      | AutoRange                      | AutoPropEv                     | AutoMpkwh                      | LtTruckRange                   | LtTruckPropEv                  | LtTruckMpkwh |
+   | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ | ------------ |
+   | 1975                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0            |
+   | 1976                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0            |
+   | 1977                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0            |
+   | 1978                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0            |
+   | 1979                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0            |
+   | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) |              |
+   | 2046                           | 277.5                          | 0.72                           | 4.4                            | 185                            | 0.56                           | 2.9          |
+   | 2047                           | 283.125                        | 0.75                           | 4.425                          | 188.75                         | 0.583333333                    | 2.925        |
+   | 2048                           | 288.75                         | 0.795                          | 4.45                           | 192.5                          | 0.618333333                    | 2.95         |
+   | 2049                           | 294.375                        | 0.855                          | 4.475                          | 196.25                         | 0.665                          | 2.975        |
+   | 2050                           | 300                            | 0.9                            | 4.5                            | 200                            | 0.7                            | 3            |
 
 ### User Input Parameters
 
@@ -755,7 +794,20 @@ It also calculates truck and bus Vehicle Miles Traveled (VMT). Regional truck VM
    }
    ```
 
-5. **Gas tax (*GasTax*)**: Average cost per gallon of fuel of gas taxes. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
+5. **Power cost (*KwhCost*)**: Average cost per kwh of power consumption (before taxes are added). It should be defined in [model_parameters.json](#model_parametersjson) as follows:
+
+   ```json
+   {
+       "NAME" : "KwhCost",
+       "VALUE": "0.257",
+       "TYPE" : "compound",
+       "UNITS" : "USD/KWH",
+       "PROHIBIT" : "c('NA', '< 0')",
+       "ISELEMENTOF" : ""
+   }
+   ```
+
+6. **Gas tax (*GasTax*)**: Average cost per gallon of fuel of gas taxes. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
 
    ```json
    {
@@ -768,7 +820,7 @@ It also calculates truck and bus Vehicle Miles Traveled (VMT). Regional truck VM
    }
    ```
 
-6. **Light vehicle dvmt (*BaseLtVehDvmt*)**: Total light vehicle daily VMT for the base year in thousands of miles. This data can be derived from a combination of [Highway Performance Monitoring System](http://www.fhwa.dot.gov/policyinformation/hpms.cfm) data, Federal Highway Cost Allocation Study data, and regional data. Light vehicle daily VMT can be estimated by subtracting truck and bus VMT from total VMT provided in the Highway Performance Monitoring System (HPMS). Regional travel demand model outputs can also be used to derive these data. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
+7. **Light vehicle dvmt (*BaseLtVehDvmt*)**: Total light vehicle daily VMT for the base year in thousands of miles. This data can be derived from a combination of [Highway Performance Monitoring System](http://www.fhwa.dot.gov/policyinformation/hpms.cfm) data, Federal Highway Cost Allocation Study data, and regional data. Light vehicle daily VMT can be estimated by subtracting truck and bus VMT from total VMT provided in the Highway Performance Monitoring System (HPMS). Regional travel demand model outputs can also be used to derive these data. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
 
    ```json
    {
@@ -781,7 +833,7 @@ It also calculates truck and bus Vehicle Miles Traveled (VMT). Regional truck VM
    }
    ```
 
-7. **Dvmt proportion by functional class (*BaseFwyArtProp*)**: The proportions of daily VMT for light vehicles that takes place on freeways and arterials (i.e., the remainder of VMT takes place on lower functional class roads for the base year. This data can be derived from a combination of [Highway Performance Monitoring System](http://www.fhwa.dot.gov/policyinformation/hpms.cfm) data, Federal Highway Cost Allocation Study data, and regional data. The proportions of light vehicle daily VMT on freeways and arterials can be derived from the HPMS data. Regional travel demand model outputs can also be used to derive these data. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
+8. **Dvmt proportion by functional class (*BaseFwyArtProp*)**: The proportions of daily VMT for light vehicles that takes place on freeways and arterials (i.e., the remainder of VMT takes place on lower functional class roads for the base year. This data can be derived from a combination of [Highway Performance Monitoring System](http://www.fhwa.dot.gov/policyinformation/hpms.cfm) data, Federal Highway Cost Allocation Study data, and regional data. The proportions of light vehicle daily VMT on freeways and arterials can be derived from the HPMS data. Regional travel demand model outputs can also be used to derive these data. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
 
    ```json
    {
@@ -794,7 +846,7 @@ It also calculates truck and bus Vehicle Miles Traveled (VMT). Regional truck VM
    }
    ```
 
-8. **Truck vmt growth multiplier (*TruckVmtGrowthMultiplier*)**: Rate at which heavy truck VMT growth in relation to total regional household income growth in the region. A value of 1 indicates that heavy truck VMT grows at the same rate as total regional household income. A value less than 1 means slower growth in truck VMT, and greater than 1 means faster growth in truck VMT than total regional household income. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
+9. **Truck vmt growth multiplier (*TruckVmtGrowthMultiplier*)**: Rate at which heavy truck VMT growth in relation to total regional household income growth in the region. A value of 1 indicates that heavy truck VMT grows at the same rate as total regional household income. A value less than 1 means slower growth in truck VMT, and greater than 1 means faster growth in truck VMT than total regional household income. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
 
    ```json
    {
@@ -858,6 +910,7 @@ It also calculates truck and bus Vehicle Miles Traveled (VMT). Regional truck VM
 | VEHouseholdVehicles | [AssignVehicleFeatures](#assignvehiclefeatures)         | **Mileage**      | Mileage of vehicles (automobiles and light truck)            |
 | VEHouseholdVehicles | [AssignVehicleFeatures](#assignvehiclefeatures)         | **DvmtProp**     | Proportion of average vehicle DVMT                           |
 | VEHouseholdVehicles | [AssignVehicleFeatures](#assignvehiclefeatures)         | **Vehicles**     | Number of automobiles and light trucks owned or leased by the household |
+| VEHouseholdVehicles | [AssignVehicleFeatures](#assignvehiclefeatures)         | **Age**          | Age of the vehicles                                          |
 
 ### Module Outputs
 
@@ -865,10 +918,18 @@ It also calculates truck and bus Vehicle Miles Traveled (VMT). Regional truck VM
 2. **Dvmt (bzones)**: Average daily vehicle miles traveled by place types
 3. **Dvmt (households)**: Average daily vehicle miles traveled by household
 4. **Dvmt (vehicles)**: Average daily vehicle miles traveled by each vehicle
-5. **FuelGallons**: Average daily fuel consumption in gallons by each household
-6. **FuelCo2e**: Average daily Co2 equivalent greenhouse gas emissions by each household
-7. **DailyParkingCost**: Average daily parking cost by each household
-8. **FutureCostPerMile**: Total cost per mile for future year for each household
+5. **EvDvmt (bzones)**: Average daily electric vehicle miles traveled by place types
+6. **EvDvmt (vehicles)**: Average daily electric vehicle miles traveled by each vehicle
+7. **HcDvmt (bzones)**: Average daily vehicle (ICE) miles traveled by place types
+8. **HcDvmt (vehicles)**: Average daily vehicle (ICE) miles traveled by each vehicle
+9. **FuelGallons**: Average daily fuel consumption in gallons by each household
+10. **FuelCo2e**: Average daily Co2 equivalent greenhouse gas emissions by each household due to traditional fuel consumption
+11. **ElecKwh**: Average daily power consumption in kilowatt-hours by each household
+12. **ElecCo2e**: Average daily Co2 equivalent greenhouse gas emissions by each household due to power consumption
+13. **MpKwh**: Power efficiency of electric vehicles by each vehicle
+14. **Powertrain**: Powertrain of each vehicle.
+15. **DailyParkingCost**: Average daily parking cost by each household
+16. **FutureCostPerMile**: Total cost per mile for future year for each household
 
 
 [Top](#contents)										[Definitions](#definitions)								[Inputs/Outputs](#inputs-and-outputs)  
@@ -931,6 +992,56 @@ This module is similar to [CalculateTravelDemand](#calculatetraveldemand) module
    | BusVmt   | 0       | 0.15     | 0.591854 | 0.258146 |
    | TruckVmt | 0.08    | 0.452028 | 0.398645 | 0.149327 |
 
+5. **Plugin hybrid electric vehicles characteristics (*model_phev_range_prop_mpg_mpkwh.csv*)**: This file contains the estimates and forecasts of range, fuel efficiency (mpg), power efficiency (mpkwh), and proportions of automobiles and light trucks that are plugin hybrid electric vehicles by vehicle model year. Note that this is not the fleet average for that year. It is the average of new vehicles sold in that year. This file is used in identification of plugin hybrid electric and electric vehicles. Here is a snapshot of the file:
+
+   | ModelYear                      | AutoPhevRange                  | AutoPropPhev                   | AutoMpkwh                      | AutoMpg                        | LtTruckPhevRange               | LtTruckPropPhev | LtTruckMpkwh | LtTruckMpg |
+   | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ | --------------- | ------------ | ---------- |
+   | 1975                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0               | 0            | 0          |
+   | 1976                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0               | 0            | 0          |
+   | 1977                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0               | 0            | 0          |
+   | 1978                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0               | 0            | 0          |
+   | 1979                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0               | 0            | 0          |
+   | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) |                 |              |            |
+   | 2045                           | 40                             | 0.66                           | 4.375                          | 74.5                           | 40                             | 0.586666667     | 2.875        | 58.2       |
+   | 2046                           | 40                             | 0.708                          | 4.4                            | 74.9                           | 40                             | 0.629333333     | 2.9          | 58.5       |
+   | 2047                           | 40                             | 0.756                          | 4.425                          | 75.3                           | 40                             | 0.672           | 2.925        | 58.8       |
+   | 2048                           | 40                             | 0.816                          | 4.45                           | 75.6                           | 40                             | 0.725333333     | 2.95         | 59.1       |
+   | 2049                           | 40                             | 0.864                          | 4.475                          | 76                             | 40                             | 0.768           | 2.975        | 59.3       |
+   | 2050                           | 40                             | 0.9                            | 4.5                            | 76.4                           | 40                             |                 |              |            |
+
+6. **Hybrid electric vehicles characteristics (*model_hev_prop_mpg.csv*)**: This file contains the estimates and forecasts of fuel efficiency (mpg), and proportions of automobiles and light trucks that are hybrid electric vehicles (that are neither plugin hybrid nor electric vehicle) by vehicle model year. Note that this is not the fleet average for that year. It is the average of new vehicles sold in that year. This file is used in identification of hybrid electric that are not plugin hybrid or electric vehicles. Here is a snapshot of the file:
+
+   | ModelYear                      | AutoPropHev                    | AutoHevMpg                     | LtTruckPropHev                 | LtTruckHevMpg                  |
+   | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ |
+   | 1975                           | 0                              | 0                              | 0                              | 0                              |
+   | 1976                           | 0                              | 0                              | 0                              | 0                              |
+   | 1977                           | 0                              | 0                              | 0                              | 0                              |
+   | 1978                           | 0                              | 0                              | 0                              | 0                              |
+   | 1979                           | 0                              | 0                              | 0                              | 0                              |
+   | 1980                           | 0                              | 0                              | 0                              | 0                              |
+   | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) |
+   | 2046                           | 0.981481481                    | 74.2                           | 0.736111111                    | 55.4                           |
+   | 2047                           | 0.981481481                    | 74.5                           | 0.736111111                    | 55.6                           |
+   | 2048                           | 1                              | 74.9                           | 0.75                           | 55.9                           |
+   | 2049                           | 1                              | 75.2                           | 0.75                           | 56.1                           |
+   | 2050                           | 1                              | 75.5                           | 0.75                           | 56.3                           |
+
+7. **Electric vehicles characteristics (*model_ev_range_prop_mpkwh.csv*)**: This file contains the estimates and forecasts of range, power efficiency (mpkwh), and proportions of automobiles and light trucks that are electric vehicles by vehicle model year. Note that this is not the fleet average for that year. It is the average of new vehicles sold in that year. This file is used in identification of electric vehicles. Here is a snapshot of the file:
+
+   | ModelYear                      | AutoRange                      | AutoPropEv                     | AutoMpkwh                      | LtTruckRange                   | LtTruckPropEv                  | LtTruckMpkwh |
+   | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ | ------------ |
+   | 1975                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0            |
+   | 1976                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0            |
+   | 1977                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0            |
+   | 1978                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0            |
+   | 1979                           | 0                              | 0                              | 0                              | 0                              | 0                              | 0            |
+   | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) |              |
+   | 2046                           | 277.5                          | 0.72                           | 4.4                            | 185                            | 0.56                           | 2.9          |
+   | 2047                           | 283.125                        | 0.75                           | 4.425                          | 188.75                         | 0.583333333                    | 2.925        |
+   | 2048                           | 288.75                         | 0.795                          | 4.45                           | 192.5                          | 0.618333333                    | 2.95         |
+   | 2049                           | 294.375                        | 0.855                          | 4.475                          | 196.25                         | 0.665                          | 2.975        |
+   | 2050                           | 300                            | 0.9                            | 4.5                            | 200                            | 0.7                            | 3            |
+
 ### User Input Parameters
 
 1. **Base cost per mile (*BaseCostPerMile*)**: Base cost per mile in dollars for transportation costs used in the travel demand model to initially represent travel as close to unconstrained by transportation costs. The transportation costs are then fully constrained later in the model as travel reductions caused by budget constraints are estimated. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
@@ -985,7 +1096,20 @@ This module is similar to [CalculateTravelDemand](#calculatetraveldemand) module
    }
    ```
 
-5. **Gas tax (*GasTax*)**: Average cost per gallon of fuel of gas taxes. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
+5. **Power cost (*KwhCost*)**: Average cost per kwh of power consumption (before taxes are added). It should be defined in [model_parameters.json](#model_parametersjson) as follows:
+
+   ```json
+   {
+       "NAME" : "KwhCost",
+       "VALUE": "0.257",
+       "TYPE" : "compound",
+       "UNITS" : "USD/KWH",
+       "PROHIBIT" : "c('NA', '< 0')",
+       "ISELEMENTOF" : ""
+   }
+   ```
+
+6. **Gas tax (*GasTax*)**: Average cost per gallon of fuel of gas taxes. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
 
    ```json
    {
@@ -998,7 +1122,7 @@ This module is similar to [CalculateTravelDemand](#calculatetraveldemand) module
    }
    ```
 
-6. **Light vehicle dvmt (*BaseLtVehDvmt*)**: Total light vehicle daily VMT for the base year in thousands of miles. This data can be derived from a combination of [Highway Performance Monitoring System](http://www.fhwa.dot.gov/policyinformation/hpms.cfm) data, Federal Highway Cost Allocation Study data, and regional data. Light vehicle daily VMT can be estimated by subtracting truck and bus VMT from total VMT provided in the Highway Performance Monitoring System (HPMS). Regional travel demand model outputs can also be used to derive these data. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
+7. **Light vehicle dvmt (*BaseLtVehDvmt*)**: Total light vehicle daily VMT for the base year in thousands of miles. This data can be derived from a combination of [Highway Performance Monitoring System](http://www.fhwa.dot.gov/policyinformation/hpms.cfm) data, Federal Highway Cost Allocation Study data, and regional data. Light vehicle daily VMT can be estimated by subtracting truck and bus VMT from total VMT provided in the Highway Performance Monitoring System (HPMS). Regional travel demand model outputs can also be used to derive these data. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
 
    ```json
    {
@@ -1011,7 +1135,7 @@ This module is similar to [CalculateTravelDemand](#calculatetraveldemand) module
    }
    ```
 
-7. **Dvmt proportion by functional class (*BaseFwyArtProp*)**: The proportions of daily VMT for light vehicles that takes place on freeways and arterials (i.e., the remainder of VMT takes place on lower functional class roads for the base year. This data can be derived from a combination of [Highway Performance Monitoring System](http://www.fhwa.dot.gov/policyinformation/hpms.cfm) data, Federal Highway Cost Allocation Study data, and regional data. The proportions of light vehicle daily VMT on freeways and arterials can be derived from the HPMS data. Regional travel demand model outputs can also be used to derive these data. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
+8. **Dvmt proportion by functional class (*BaseFwyArtProp*)**: The proportions of daily VMT for light vehicles that takes place on freeways and arterials (i.e., the remainder of VMT takes place on lower functional class roads for the base year. This data can be derived from a combination of [Highway Performance Monitoring System](http://www.fhwa.dot.gov/policyinformation/hpms.cfm) data, Federal Highway Cost Allocation Study data, and regional data. The proportions of light vehicle daily VMT on freeways and arterials can be derived from the HPMS data. Regional travel demand model outputs can also be used to derive these data. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
 
    ```json
    {
@@ -1024,7 +1148,7 @@ This module is similar to [CalculateTravelDemand](#calculatetraveldemand) module
    }
    ```
 
-8. **Truck vmt growth multiplier (*TruckVmtGrowthMultiplier*)**: Rate at which heavy truck VMT growth in relation to total regional household income growth in the region. A value of 1 indicates that heavy truck VMT grows at the same rate as total regional household income. A value less than 1 means slower growth in truck VMT, and greater than 1 means faster growth in truck VMT than total regional household income. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
+9. **Truck vmt growth multiplier (*TruckVmtGrowthMultiplier*)**: Rate at which heavy truck VMT growth in relation to total regional household income growth in the region. A value of 1 indicates that heavy truck VMT grows at the same rate as total regional household income. A value less than 1 means slower growth in truck VMT, and greater than 1 means faster growth in truck VMT than total regional household income. It should be defined in [model_parameters.json](#model_parametersjson) as follows:
 
    ```json
    {
@@ -1081,13 +1205,14 @@ This module is similar to [CalculateTravelDemand](#calculatetraveldemand) module
 | VELandUse           | [CalculateBasePlaceTypes](#calculatebaseplacetypes)         | **UrbanIncome**       | Total income by place types                                  |
 | VELandUse           | [CalculateFuturePlaceTypes](#calculatefutureplacetypes)     | **HhPlaceTypes**      | A place type as assigned to the households                   |
 | VELandUse           | [CalculateFuturePlaceTypes](#calculatefutureplacetypes)     | **UrbanIncome**       | Total income by place types                                  |
-| VETransportSupply   | [CreateFutureAccessibility](#createfutureaccessibility)     | **FwyLaneMiPCFuture** | Ratio of urbanized area freeway and expressway lane-miles to urbanized  area population calculated using model estimations of future data |
-| VETransportSupply   | [CreateFutureAccessibility](#createfutureaccessibility)     | **TranRevMiPCFuture** | Transit revenue miles per capita for the region calculated using model  estimations of future data |
+| VETransportSupply   | [CreateFutureAccessibility](#createfutureaccessibility)     | **FwyLaneMiPCFuture** | Ratio of urbanized area freeway and expressway lane-miles to urbanized  area population |
+| VETransportSupply   | [CreateFutureAccessibility](#createfutureaccessibility)     | **TranRevMiPCFuture** | Transit revenue miles per capita for the region              |
 | VEHouseholdVehicles | [AssignVehicleFeaturesFuture](#assignvehiclefeaturesfuture) | **VehIdFuture**       | Unique vehicle ID                                            |
 | VEHouseholdVehicles | [AssignVehicleFeaturesFuture](#assignvehiclefeaturesfuture) | **TypeFuture**        | Vehicle body type: Auto = automobile, LtTrk = light trucks (i.e. pickup,  SUV, Van) |
 | VEHouseholdVehicles | [AssignVehicleFeaturesFuture](#assignvehiclefeaturesfuture) | **MileageFuture**     | Mileage of vehicles (automobiles and light truck)            |
 | VEHouseholdVehicles | [AssignVehicleFeaturesFuture](#assignvehiclefeaturesfuture) | **DvmtPropFuture**    | Proportion of average vehicle DVMT                           |
 | VEHouseholdVehicles | [AssignVehicleFeaturesFuture](#assignvehiclefeaturesfuture) | **VehiclesFuture**    | Number of automobiles and light trucks owned or leased by the household |
+| VEHouseholdVehicles | [AssignVehicleFeaturesFuture](#assignvehiclefeaturesfuture) | **AgeFuture**         | Age of the vehicles                                          |
 
 ### Module Outputs
 
@@ -1095,10 +1220,18 @@ This module is similar to [CalculateTravelDemand](#calculatetraveldemand) module
 2. **DvmtFuture (bzones)**: Average daily vehicle miles traveled by place types estimated using model estimations of future year data
 3. **DvmtFuture (households)**: Average daily vehicle miles traveled by household estimated using model estimations of future year data
 4. **DvmtFuture (vehicles)**: Average daily vehicle miles traveled by each vehicle estimated using model estimations of future year data
-5. **FuelGallonsFuture**: Average daily fuel consumption in gallons by each household estimated using model estimations of future year data
-6. **FuelCo2eFuture**: Average daily Co2 equivalent greenhouse gas emissions by each household estimated using model estimations of future year data
-7. **DailyParkingCostFuture**: Average daily parking cost by each household estimated using model estimations of future year data
-8. **FutureCostPerMileFuture**: Total cost per mile for future year for each household estimated using model estimations of future year data
+5. **EvDvmtFuture (bzones)**: Average daily electric vehicle miles traveled by place types estimated using model estimations of future year data
+6. **EvDvmtFuture (vehicles)**: Average daily electric vehicle miles traveled by each vehicle estimated using model estimations of future year data
+7. **HcDvmtFuture (bzones)**: Average daily vehicle (ICE) miles traveled by place types estimated using model estimations of future year data
+8. **HcDvmtFuture (vehicles)**: Average daily vehicle (ICE) miles traveled by each vehicle estimated using model estimations of future year data
+9. **FuelGallonsFuture**: Average daily fuel consumption in gallons by each household estimated using model estimations of future year data
+10. **FuelCo2eFuture**: Average daily Co2 equivalent greenhouse gas emissions by each household due to traditional fuel consumption estimated using model estimations of future year data
+11. **ElecKwhFuture**: Average daily power consumption in kilowatt-hours by each household estimated using model estimations of future year data
+12. **ElecCo2eFuture**: Average daily Co2 equivalent greenhouse gas emissions by each household due to power consumption estimated using model estimations of future year data
+13. **MpKwhFuture**: Power efficiency of electric vehicles by each vehicle estimated using model estimations of future year data
+14. **PowertrainFuture**: Powertrain of each vehicle estimated using model estimations of future year data
+15. **DailyParkingCostFuture**: Average daily parking cost by each household estimated using model estimations of future year data
+16. **FutureCostPerMileFuture**: Total cost per mile for future year for each household estimated using model estimations of future year data
 
 	Top](#contents)										[Definitions](#definitions)								[Inputs/Outputs](#inputs-and-outputs)  
 
@@ -1191,20 +1324,26 @@ This module calculates the amount of congestion using estimated data. Auto, and 
 3. **MpgAdjLtVeh**: Average fuel efficiency adjustment for light vehicles in the region
 4. **MpgAdjBus**: Average fuel efficiency adjustment for buses in the region
 5. **MpgAdjTruck**: Average fuel efficiency adjustment for heavy trucks in the region
-6. **VehHrLtVeh**: Total vehicle travel time for light vehicles in the region
-7. **VehHrBus**: Total vehicle travel time for buses in the region
-8. **VehHrTruck**: Total vehicle travel time for heavy trucks in the region
-9. **AveSpeedLtVeh**: Average speed for light vehicles in the region
-10. **AveSpeedBus**: Average speed for buses in the region
-11. **AveSpeedTruck**: Average speed for heavy trucks in the region
-12. **FfVehHrLtVeh**: Average free-flow travel time for light vehicles in the region
-13. **FfVehHrBus**: Average free-flow travel time for buses in the region
-14. **FfVehHrTruck**: Average free-flow travel time for heavy trucks in the region
-15. **DelayVehHrLtVeh**: Total vehicle delay time for light vehicles in the region
-16. **DelayVehHrBus**: Total vehicle delay time for buses in the region
-17. **DelayVehHrTruck**: Total vehicle delay time for heavy trucks in the region
-18. **MpgAdjHh**: Average fuel efficiency adjustment for households in the region
-19. **LtVehDvmtFactor**: Light vehicle Dvmt factor adjustment factor
+6. **MpKwhAdjLtVehEv**: Average power efficiency adjustment for electric light vehicles in the region
+7. **MpKwhAdjLtVehHev**: Average power efficiency adjustment for hybrid electric light vehicles in the region
+8. **MpKwhAdjBus**: Average power efficiency adjustment for buses in the region
+9. **MpKwhAdjTruck**: Average power efficiency adjustment for heavy trucks in the region
+10. **VehHrLtVeh**: Total vehicle travel time for light vehicles in the region
+11. **VehHrBus**: Total vehicle travel time for buses in the region
+12. **VehHrTruck**: Total vehicle travel time for heavy trucks in the region
+13. **AveSpeedLtVeh**: Average speed for light vehicles in the region
+14. **AveSpeedBus**: Average speed for buses in the region
+15. **AveSpeedTruck**: Average speed for heavy trucks in the region
+16. **FfVehHrLtVeh**: Average free-flow travel time for light vehicles in the region
+17. **FfVehHrBus**: Average free-flow travel time for buses in the region
+18. **FfVehHrTruck**: Average free-flow travel time for heavy trucks in the region
+19. **DelayVehHrLtVeh**: Total vehicle delay time for light vehicles in the region
+20. **DelayVehHrBus**: Total vehicle delay time for buses in the region
+21. **DelayVehHrTruck**: Total vehicle delay time for heavy trucks in the region
+22. **MpgAdjHh**: Average fuel efficiency adjustment for households in the region
+23. **MpKwhAdjEvHh**: Average power efficiency adjustment for electric vehicles for households in the region
+24. **MpKwhAdjHevHh**: Average power efficiency adjustment for hybrid electric vehicles for households in the region
+25. **LtVehDvmtFactor**: Light vehicle Dvmt factor adjustment factor
 
 	Top](#contents)										[Definitions](#definitions)								[Inputs/Outputs](#inputs-and-outputs)  
 
@@ -1562,7 +1701,6 @@ This module calculates scenario travel demand. The average daily VMT for each ho
    }
    ```
 
-   
 
 ### Internal Module Inputs
 

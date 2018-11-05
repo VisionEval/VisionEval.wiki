@@ -1,4 +1,4 @@
-VERPAT contains 5 definition files and 29 input files, some of which the user must change and others which typically remain unchanged. This page walks the end user through these files and specifies which files must be updated to implement VERPAT in a new region.
+VERPAT contains 5 definition files and 32 input files, some of which the user must change and others which typically remain unchanged. This page walks the end user through these files and specifies which files must be updated to implement VERPAT in a new region.
 
 
 
@@ -149,7 +149,7 @@ Several of these place type categories provided additional options such as the C
 
 An alternative view of place types was provided by Reconnecting America, which developed a performance based place type approach for describing areas proximate to transit stations. Station areas would vary in terms of their relative focus between residential units, employees or a mix of the two. Station areas are also characterized on their relative intensity as well as shown below.
 
-![PERFORMANCE BASED TYPOLOGY FOR TRANSIT STATION AREAS](C:/Users/aditya.gore/OneDrive%20-%20Resource%20Systems%20Group,%20Inc/VisionEval.wiki/VERPAT_images/performancebasedtypology.png)
+![PERFORMANCE BASED TYPOLOGY FOR TRANSIT STATION AREAS](./VERPAT_images/performancebasedtypology.png)
 
 The approach employed for the place types in RPAT is therefore an amalgam of these approaches, in that the terminology is borrowed from the Smart Growth Transect and Caltrans Smart Mobility Study, while the relative performance of each place type is taken from the Reconnecting America approach but applied to a region instead of transit station sites.
 
@@ -287,11 +287,15 @@ There are two ways to specify model parameters. **CSV Parameters** are specified
       - [model_tdm_workschedulelevels.csv](#model_tdm_workschedulelevelscsv)
       - [model_transportation_costs.csv](#model_transportation_costscsv)
       - [model_veh_mpg_by_year.csv](#model_veh_mpg_by_yearcsv)
+      - [model_phev_range_prop_mpg_mpkwh.csv](#model_phev_range_prop_mpg_mpkwhcsv)
+      - [model_hev_prop_mpg.csv](#model_hev_prop_mpgcsv)
+      - [model_ev_range_prop_mpkwh.csv](#model_ev_range_prop_mpkwhcsv)
 - JSON Parameters
   - [AnnVmtInflator](#annvmtinflator)
   - [BaseCostPerMile](#basecostpermile)
   - [DvmtBudgetProp](#DvmtBudgetProp)
   - [FuelCost](#FuelCost)
+  - [KwhCost](#kwhcost)
   - [GasTax](#GasTax)
   - [LtTruckProp](#LtTruckProp)
   - [TranRevMiAdjFactor](#TranRevMiAdjFactor)
@@ -431,7 +435,7 @@ The user should change the input files described here.
 
 ### azone_gq_pop_by_age.csv :construction:
 
-**Group quarter population**: This file contains group quarters population estimates/forecasts by county and age cohort for each of the base and future years. A value of 1 is needed for each year in exactly one column  even if the users have no group quarters. The file format includes six age categories used by the population synthesis model:
+**Group quarter population**: This file contains group quarters population estimates/forecasts by county and age cohort for each of the base and future years. The file format includes six age categories used by the population synthesis model:
 
 - **0-14**
 - **15-19**
@@ -1039,6 +1043,68 @@ Here is a snapshot of the file:
 
 [Inputs](#inputs)   [Model Parameters](#model-parameters) [Definitions](#model-definition-files)
 
+### model_phev_range_prop_mpg_mpkwh.csv
+
+**Plugin hybrid electric vehicles characteristics (*model_phev_range_prop_mpg_mpkwh.csv*)**: This file contains the estimates and forecasts of range, fuel efficiency (mpg), power efficiency (mpkwh), and proportions of automobiles and light trucks that are plugin hybrid electric vehicles by vehicle model year. Note that this is not the fleet average for that year. It is the average of new vehicles sold in that year. This file is used in identification of plugin hybrid electric and electric vehicles. Here is a snapshot of the file:
+
+| ModelYear | AutoPhevRange | AutoPropPhev | AutoMpkwh | AutoMpg | LtTruckPhevRange | LtTruckPropPhev | LtTruckMpkwh | LtTruckMpg |
+| --------- | ------------- | ------------ | --------- | ------- | ---------------- | --------------- | ------------ | ---------- |
+| 1975      | 0             | 0            | 0         | 0       | 0                | 0               | 0            | 0          |
+| 1976      | 0             | 0            | 0         | 0       | 0                | 0               | 0            | 0          |
+| 1977      | 0             | 0            | 0         | 0       | 0                | 0               | 0            | 0          |
+| 1978      | 0             | 0            | 0         | 0       | 0                | 0               | 0            | 0          |
+| 1979      | 0             | 0            | 0         | 0       | 0                | 0               | 0            | 0          |
+| ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) |
+| 2045      | 40            | 0.66         | 4.375     | 74.5    | 40               | 0.586666667     | 2.875        | 58.2       |
+| 2046      | 40            | 0.708        | 4.4       | 74.9    | 40               | 0.629333333     | 2.9          | 58.5       |
+| 2047      | 40            | 0.756        | 4.425     | 75.3    | 40               | 0.672           | 2.925        | 58.8       |
+| 2048      | 40            | 0.816        | 4.45      | 75.6    | 40               | 0.725333333     | 2.95         | 59.1       |
+| 2049      | 40            | 0.864        | 4.475     | 76      | 40               | 0.768           | 2.975        | 59.3       |
+| 2050      | 40            | 0.9          | 4.5       | 76.4    | 40               | 0.8             | 3            | 59.6       |
+
+[Inputs](#inputs)   [Model Parameters](#model-parameters) [Definitions](#model-definition-files)
+
+### model_hev_prop_mpg.csv
+
+**Hybrid electric vehicles characteristics (*model_hev_prop_mpg.csv*)**: This file contains the estimates and forecasts of fuel efficiency (mpg), and proportions of automobiles and light trucks that are hybrid electric vehicles (that are neither plugin hybrid nor electric vehicle) by vehicle model year. Note that this is not the fleet average for that year. It is the average of new vehicles sold in that year. This file is used in identification of hybrid electric that are not plugin hybrid or electric vehicles. Here is a snapshot of the file:
+
+| ModelYear | AutoPropHev | AutoHevMpg | LtTruckPropHev | LtTruckHevMpg |
+| --------- | ----------- | ---------- | -------------- | ------------- |
+| 1975      | 0           | 0          | 0              | 0             |
+| 1976      | 0           | 0          | 0              | 0             |
+| 1977      | 0           | 0          | 0              | 0             |
+| 1978      | 0           | 0          | 0              | 0             |
+| 1979      | 0           | 0          | 0              | 0             |
+| 1980      | 0           | 0          | 0              | 0             |
+| ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) |
+| 2046      | 0.981481481 | 74.2       | 0.736111111    | 55.4          |
+| 2047      | 0.981481481 | 74.5       | 0.736111111    | 55.6          |
+| 2048      | 1           | 74.9       | 0.75           | 55.9          |
+| 2049      | 1           | 75.2       | 0.75           | 56.1          |
+| 2050      | 1           | 75.5       | 0.75           | 56.3          |
+
+[Inputs](#inputs)   [Model Parameters](#model-parameters) [Definitions](#model-definition-files)
+
+### model_ev_range_prop_mpkwh.csv
+
+**Electric vehicles characteristics (*model_ev_range_prop_mpkwh.csv*)**: This file contains the estimates and forecasts of range, power efficiency (mpkwh), and proportions of automobiles and light trucks that are electric vehicles by vehicle model year. Note that this is not the fleet average for that year. It is the average of new vehicles sold in that year. This file is used in identification of electric vehicles. Here is a snapshot of the file:
+
+| ModelYear | AutoRange | AutoPropEv | AutoMpkwh | LtTruckRange | LtTruckPropEv | LtTruckMpkwh |
+| --------- | --------- | ---------- | --------- | ------------ | ------------- | ------------ |
+| 1975      | 0         | 0          | 0         | 0            | 0             | 0            |
+| 1976      | 0         | 0          | 0         | 0            | 0             | 0            |
+| 1977      | 0         | 0          | 0         | 0            | 0             | 0            |
+| 1978      | 0         | 0          | 0         | 0            | 0             | 0            |
+| 1979      | 0         | 0          | 0         | 0            | 0             | 0            |
+| ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) | ![](./VERPAT_images/vdots.gif) |
+| 2046      | 277.5     | 0.72       | 4.4       | 185          | 0.56          | 2.9          |
+| 2047      | 283.125   | 0.75       | 4.425     | 188.75       | 0.583333333   | 2.925        |
+| 2048      | 288.75    | 0.795      | 4.45      | 192.5        | 0.618333333   | 2.95         |
+| 2049      | 294.375   | 0.855      | 4.475     | 196.25       | 0.665         | 2.975        |
+| 2050      | 300       | 0.9        | 4.5       | 200          | 0.7           | 3            |
+
+[Inputs](#inputs)   [Model Parameters](#model-parameters) [Definitions](#model-definition-files)
+
 ### JSON Inputs
 
 ### AnnVmtInflator
@@ -1102,6 +1168,23 @@ Here is a snapshot of the file:
     "VALUE": "1.82",
     "TYPE" : "compound",
     "UNITS" : "USD/GAL",
+    "PROHIBIT" : "c('NA', '< 0')",
+    "ISELEMENTOF" : ""
+}
+```
+
+[Inputs](#inputs)   [Model Parameters](#model-parameters) [Definitions](#model-definition-files)
+
+### KwhCost
+
+**Power cost (*KwhCost*)**: Average cost per kwh of power consumption (before taxes are added). It should be defined in [model_parameters.json](#model_parametersjson) as follows:
+
+```json
+{
+    "NAME" : "KwhCost",
+    "VALUE": "0.257",
+    "TYPE" : "compound",
+    "UNITS" : "USD/KWH",
     "PROHIBIT" : "c('NA', '< 0')",
     "ISELEMENTOF" : ""
 }
