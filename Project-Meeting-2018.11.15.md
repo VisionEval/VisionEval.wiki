@@ -9,7 +9,7 @@
   - Delay in hours by vehicle classification metric is not in VERSPM so @Brian will review and suggest/make revisions
   - @Aditya working on updates for running VERSPM, should be done this week
   - @Aditya send example generic Scenario Viewer input files to @Mike so he can work on the updates
-  - @Mike working on bar charts to replace pie charts in the Scenario Viewer [#203] (https://github.com/gregorbj/VisionEval/issues/203)
+  - @Mike working on bar charts to replace pie charts in the Scenario Viewer [#203](https://github.com/gregorbj/VisionEval/issues/203)
   - Scenario Viewer updates should be done in a few weeks 
 
 # VE State
