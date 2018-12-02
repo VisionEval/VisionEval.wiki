@@ -36,3 +36,51 @@ https://github.com/gregorbj/VisionEval/tree/develop/sources/modules/VESimHouseho
 
 There is a documentation file for each module in the package. The module documentation file name is the module name with as `.md` suffix. Click on this and GitHub will show the documentation neatly formatted with embedded text, tables and figures.
 
+#### Change DevType to LocType throughout VE-RSPM code
+VE-RSPM used the DevType data item (Urban, Rural) in a number of modules. This didn't line up with what is being done in VE-State and would not allow modules developed for VE-RSPM to work with VE-State. What is termed DevType (development type) needs to be called LocType (location type) to be consistent with place type terminology. LocType was added throughout the code (hasn't been done yet in VETravelPerformance package yet) to make consistent. LocType has 3 types: Urban, Town, Rural.
+
+#### Create a VESimLandUseData Package
+The data for estimating the models for synthesizing Bzones is large and time intensive to produce. Because of this, the process of aggregating and processing the data have be relegated to its own package. You can read the documentation at the following link:
+https://github.com/gregorbj/VisionEval/blob/develop/sources/modules/VESimLandUseData/inst/module_docs/MakeSimBzoneEstDataset.md
+
+#### Estimating the models for synthesizing Bzones
+The Bzone synthesis process is quite involved and is informed by a number of models that are estimated from the dataset described above. The `CreateSimBzoneModels` module estimates and documents these models. You can read the documentation at the following link:
+https://github.com/gregorbj/VisionEval/blob/develop/sources/modules/VESimLandUse/inst/module_docs/CreateSimBzoneModels.md
+
+It is possible that the models for allocating employment to sectors (retail, service, other) may be dropped. Employment by sector is only used for the purpose of calculating an entropy measure of land use mixing. It has proven challenging to write a function to implement these models that won't come across some conditions that cause failure. Since the only purpose of this process is to calculate an entropy measure, it may be easier and more failure proof to calculate the entropy measure for the model estimation dataset and then estimate a model to calculate the entropy measure.
+
+#### Create an Initialize module
+The VisionEval system uses `Initialize` modules to do extra checks for input data when needed so that input errors are caught before a model is run to avoid failures and cryptic error messages due to unacceptable data. An `Initialize` module has been developed to check the Bzone synthesis inputs to check that proportions add up to 1. 
+
+Some additional needed checks have been identified:
+* Check that proportions of urbanized area jobs add up to 1 across the urbanized proportions of Azones in the Marea
+* Check that area inputs for Towns and Urban LocTypes are consistent with the activity in those types to avoid situations where the resulting density is too high or too low to be reasonable (and to avoid failure of the density distribution model)
+
+#### CreateSimBzones module
+A module has been developed for synthesizing Bzones. This module creates SimBzones for all Azones. These SimBzones have the following attributes:
+* Activity density value (households and jobs per acre)
+* Activity density level
+* Land use mixing level
+* Number of households
+* Number of jobs
+* Destination accessibility value
+* Destination accessibility level
+* Location type
+* Area type
+* Development type
+
+The functions for carrying this out have been developed and tested using the Oregon dataset. Additional documentation and specifications are needed to complete the module.
+
+#### Testing
+Test inputs have been created using Oregon data to run the modules in the VESimHouseholds package and the modules in the VESimLandUse package (described above). Tests have been run on these modules and all run successfully. 
+
+A new module test setup has been developed. Previously, the datastore, inputs, and definitions files to test a package were all contained in the `tests` directory of the package. This caused the following problems:
+* Excess storage. There is a lot of data redundancy in the datastores when each package contains the datastore its module needs. This would be a big problem for testing VE-State which has a lot of data.
+* Difficult to test for alternate models. This has shown up in testing RSPM and RPAT models. A lot of steps are needed to avoid naming conflicts. Including VE-State into the mix would add more complexity.
+* Difficult to add regression testing in future. This requires a central place for definition and input files and datastore.
+
+The new system puts the test resources and outputs (defs, inputs, datastore) in a central `Test_Data` directory in the `modules` directory. There are subdirectories for each model (has to be done for RPAT). There are some new test functions and test script. In the new testing, the resources are copied to the `tests` directory of the package, the tests are performed, and then the results are copied back to the central repository. Each model has it's own test script. This enables testing for multiple models to be accommodated.
+
+All the VE-State inputs to date are in the `Test_Data/VE-State` directory. As work progresses on VE-State, this is how testing will be handled. Conversion of VE-RSPM testing is yet to be done.
+
+
