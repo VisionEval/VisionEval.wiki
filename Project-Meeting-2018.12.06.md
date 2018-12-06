@@ -5,6 +5,8 @@
 ## VEScenarioViewer
   - Pie charts replaced with bar charts, see [#203](https://github.com/gregorbj/VisionEval/issues/203)
   - Finalizing VERSPM integration
+    - Expected to complete the VERSPM side of it by next Wednesday
+    - Will likely need to make a few updates to the visualizer as a result 
   - Will merge to develop after we get VEGUI integrated released
 
 ## VEState 
