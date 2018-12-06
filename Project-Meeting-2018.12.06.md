@@ -1,6 +1,6 @@
 ## VEGUI
   - Work complete, currently working on reconciling revisions with VEState revisions, see PR[#222](https://github.com/gregorbj/VisionEval/pull/222)
-  - Will update tutorial, test, and pull through to master in the immediate future
+  - Will update tutorial, test, and pull through to master asap
 
 ## VEScenarioViewer
   - Pie charts replaced with bar charts, see [#203](https://github.com/gregorbj/VisionEval/issues/203)
