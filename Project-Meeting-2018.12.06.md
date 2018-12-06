@@ -27,4 +27,5 @@
   - Allow model and inputs+defs to reside in different directories. PR[#215](https://github.com/gregorbj/VisionEval/pull/215)
   - Let's discuss, and also discuss using [Docker with Travis](https://docs.travis-ci.com/user/docker/) and [GitHub releases](https://docs.travis-ci.com/user/deployment/releases) for deployment
   - The old RPAT had an Inno Setup installer script, see [RPAT](https://github.com/RSGInc/RPAT/blob/master/shrp2c16/RPAT_Installer.iss)
-
+  - @Jeremy and @Matt to work through process Monday
+  - @Jeremy and @RSG to start to integrate installer build and deployment into the Travis setup
