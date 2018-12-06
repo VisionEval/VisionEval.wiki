@@ -7,7 +7,7 @@
   - Finalizing VERSPM integration
     - Expected to complete the VERSPM side of it by next Wednesday
     - Will likely need to make a few updates to the visualizer as a result 
-  - Will merge to develop after we get VEGUI integrated released, see PR[#223](https://github.com/gregorbj/VisionEval/pull/223]
+  - Will merge to develop after we get VEGUI integrated released, see PR[#223](https://github.com/gregorbj/VisionEval/pull/223)
 
 ## VEState 
   - See Brian's [notes](https://github.com/gregorbj/VisionEval/wiki/VE-State-Status#ve-state-bzone-synthesis-documentation-and-testing)
