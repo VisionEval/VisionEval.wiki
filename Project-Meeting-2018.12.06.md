@@ -16,6 +16,8 @@
     - Created an Initialize module
     - CreateSimBzones module created
     - A new module test setup has been developed
+  - VEState merged into develop branch: VEState required some changes to modules that are shared with VERSPM. Hassle to handle in separate branches. Only reason to separate was difficulty in managing testing VERSPM and VESTATE in same branch. Solved this as follows:
+  - New test setup developed. Rather than have test data (defs, inputs, datastore) reside in tests directory, it is in modules/Test_Data in a subdirectory for the model (e.g. VE-RSPM, VE-State). When test script is run, these datasets are copied into the tests directory and tests are run. Each model has its own test script. Some new functions to assist. Test logs and model state file are stored in a directory with the model name in tests. See the VESimHouseholds/tests for example.
 
 ## Installation / Deployment
   - See Jeremy's add-on [issue](https://github.com/gregorbj/VisionEval/issues/216) to construct a standalone VisionEval installer that can work on all platforms where you can install R 3.5.1. 
