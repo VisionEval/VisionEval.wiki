@@ -28,4 +28,4 @@
   - Inspired in part by the old RPAT Inno Setup installer [RPAT](https://github.com/RSGInc/RPAT/blob/master/shrp2c16/RPAT_Installer.iss)
   - @Jeremy and @Matt to work through process Monday
   - We decided to work on merging this with our Travis setup and post releases for deployment.  This may mean using [Docker with Travis](https://docs.travis-ci.com/user/docker/) and [GitHub releases](https://docs.travis-ci.com/user/deployment/releases).
-  - @Jeremy and @RSG to work on integrating installer build and deployment into the Travis setup
+  - @Jeremy and @RSG to work on integrating installer build and deployment into the Travis setup after completing GUI and ScenarioViewer work
