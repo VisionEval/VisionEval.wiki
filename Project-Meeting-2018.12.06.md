@@ -23,5 +23,6 @@
 
 ## Installation / Deployment
   - See Jeremy's add-on [issue](https://github.com/gregorbj/VisionEval/issues/216) to construct a standalone VisionEval installer that can work on all platforms where you can install R 3.5.1. 
+  - Allow model and inputs+defs to reside in different directories. PR[#215](https://github.com/gregorbj/VisionEval/pull/215)
   - Let's discuss, and also discuss using [Docker with Travis](https://docs.travis-ci.com/user/docker/) and [GitHub releases](https://docs.travis-ci.com/user/deployment/releases) for deployment as well
 
