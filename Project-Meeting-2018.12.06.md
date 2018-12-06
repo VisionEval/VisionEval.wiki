@@ -25,7 +25,7 @@
   - See Jeremy's add-on [issue](https://github.com/gregorbj/VisionEval/issues/216) to construct a standalone VisionEval installer that can work on all platforms where you can install R 3.5.1. 
   - See latest version at [VisionEval/VE-Installer](https://github.com/VisionEval/VE-Installer) and installer [here](https://github.com/VisionEval/VE-Installer/releases)
   - Allow model and inputs+defs to reside in different directories. PR[#215](https://github.com/gregorbj/VisionEval/pull/215)
-  - Let's discuss, and also discuss using [Docker with Travis](https://docs.travis-ci.com/user/docker/) and [GitHub releases](https://docs.travis-ci.com/user/deployment/releases) for deployment
-  - The old RPAT had an Inno Setup installer script, see [RPAT](https://github.com/RSGInc/RPAT/blob/master/shrp2c16/RPAT_Installer.iss)
+  - Inspired in part by the old RPAT Inno Setup installer [RPAT](https://github.com/RSGInc/RPAT/blob/master/shrp2c16/RPAT_Installer.iss)
   - @Jeremy and @Matt to work through process Monday
-  - @Jeremy and @RSG to start to integrate installer build and deployment into the Travis setup
+  - We decided to work on merging this with our Travis setup and post releases for deployment.  This may mean using [Docker with Travis](https://docs.travis-ci.com/user/docker/) and [GitHub releases](https://docs.travis-ci.com/user/deployment/releases).
+  - @Jeremy and @RSG to work on integrating installer build and deployment into the Travis setup
