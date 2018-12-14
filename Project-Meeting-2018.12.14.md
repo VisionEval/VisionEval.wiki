@@ -21,6 +21,6 @@
   - After completing the current scope above, @RSG/BG will provide pooled funds coordination support under a new task order, with the following tasks
     - a technical presentation/workshop with the pooled funds consultant and technical pooled funds members for knowledge transfer 
     - informal support as needed up to the total hours
-  - This time period for this support task will be from Feb to May 1st and will be around 64 hours of time
+  - The time period for this support task will be Feb to May 1st and it will be around 64 hours of time
   - @RSG to do a cost to complete of the existing scope to identify any remaining funds
   - @Jacobs to draft small additional scope for RSG support
