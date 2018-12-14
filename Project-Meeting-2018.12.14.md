@@ -6,8 +6,8 @@
   - @Matt to update tutorial as a result
 
 # GUI and Scenario Viewer
-  - GUI updates completes and works for both RPAT and RSPM, see PR[198](https://github.com/gregorbj/VisionEval/pull/198)
-  - Multi-run analysis and Scenario viewer now working for RSPM in addition to RPAT, see PR[223](https://github.com/gregorbj/VisionEval/pull/223)
+  - GUI updates completes and works for both RPAT and RSPM, see [PR198](https://github.com/gregorbj/VisionEval/pull/198)
+  - Multi-run analysis and Scenario viewer now working for RSPM in addition to RPAT, see [PR223](https://github.com/gregorbj/VisionEval/pull/223)
   - Making a few final revisions to clean-up the workflow
   - Plan to merge after issue above fixed
   - Once merged to master, @Jeremy will build an installer for @Tara to test
