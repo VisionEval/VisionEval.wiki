@@ -23,4 +23,4 @@
     - informal support as needed up to the total hours
   - The time period for this support task will be ~2/1-5/1 and it will be around 64 hours of time
   - @RSG to do a cost to complete of the existing scope to identify any remaining funds
-  - @Jacobs to draft small additional scope for RSG support
+  - @Jacobs to draft contract amendment for RSG support
