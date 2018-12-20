@@ -1,4 +1,5 @@
 ### Meeting Notes
+- [[December 20, 2018|Project Meeting 2018.12.20]] (technical team meeting)
 - [[December 14, 2018|Project Meeting 2018.12.14]]
 - [[December 6, 2018|Project Meeting 2018.12.06]] (technical team meeting)
 - [[November 15, 2018|Project Meeting 2018.11.15]] (technical team meeting)
