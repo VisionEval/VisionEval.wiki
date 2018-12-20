@@ -1,0 +1,10 @@
+# Next release
+  - Merged add_scenario to develop since now passing tests!
+  - Includes all UI, Scenario View, and VERSPM updates
+  - Now updating the tutorial, and plan to be done by end of week
+  - Plan to pull through to master once tutorial updated
+
+# Next steps
+  - FHWA and ODOT review
+  - RSG finish Scenario Viewer updates for VERSPM integration
+  - Brian continue working on VEState (and VERSPM as a result when needed)
