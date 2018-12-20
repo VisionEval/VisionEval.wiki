@@ -17,6 +17,6 @@
 # Project management
   - @Brian review [issues](https://github.com/gregorbj/VisionEval/issues) and close, comment 
   - Discuss build improvement ideas - data files, list of packages, install script, etc.
-    - Using the new Travis for Windows may help avoid the 50 minute build time max and make building/installation improvements easiers
+    - Using the new Travis for Windows may help avoid the 50 minute build time max and make building/installation improvements easiers, see [#226](https://github.com/gregorbj/VisionEval/issues/226)
   - Leave PR[#215](https://github.com/gregorbj/VisionEval/pull/215) open and fix as needed
   - Everyone work in a feature branch of develop and then create a pull request for your bundle of work for all to review (and for Travis to test) before it gets committed to develop
