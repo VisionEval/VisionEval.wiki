@@ -13,4 +13,4 @@
 
 # Project management
   - Review [issues](https://github.com/gregorbj/VisionEval/issues) together
-  - Discuss build improvement ideas - data files, list of packages, etc.
+  - Discuss build improvement ideas - data files, list of packages, install script, etc.
