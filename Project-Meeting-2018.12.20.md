@@ -10,3 +10,7 @@
   - Brian continue working on VEState (and VERSPM as a result when needed)
   - RSG and FHWA work on installer/build improvements 
   - After review and revisions, FHWA pulls to VisionEval.org
+
+# Project management
+  - Review [issues](https://github.com/gregorbj/VisionEval/issues)
+  - Discuss build improvement ideas - data files, list of packages, etc.
