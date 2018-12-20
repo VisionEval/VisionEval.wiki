@@ -8,3 +8,5 @@
   - FHWA and ODOT review
   - RSG finish Scenario Viewer updates for VERSPM integration
   - Brian continue working on VEState (and VERSPM as a result when needed)
+  - RSG and FHWA work on installer/build improvements 
+  - After review and revisions, FHWA pulls to VisionEval.org
