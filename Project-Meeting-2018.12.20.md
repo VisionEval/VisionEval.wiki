@@ -2,7 +2,7 @@
   - Merged add_scenario to develop since now passing tests!
   - Includes all UI, Scenario Viewer, and VERSPM updates
   - Now updating the tutorial, and plan to be done by end of week
-  - Plan to pull through to master (to `release`) once tutorial updated
+  - Plan to pull through to master (to "release") once tutorial updated
 
 # Next steps
   - FHWA and ODOT review
