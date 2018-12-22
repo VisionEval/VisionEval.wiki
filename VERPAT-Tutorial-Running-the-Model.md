@@ -67,6 +67,6 @@ Each of the Rda files contains a single R vector called `Dataset` with attribute
 
 ### Exporting Data to CSV
 
-For easier access, the data can be exported from the Datastore to a set of five CSV files using an [R script](https://github.com/gregorbj/VisionEval/blob/add_scenario/sources/models/export_output_to_csv.R).  
+At the end of the model run, a subset of the data are automatically exported from the Datastore to a set of CSV files.  These files will be placed in the model directory in a subfolder called `outputs`.   To export data manually, the script located in `../sources/models/export_output_to_csv.R` can be modified to suit.
 
 [[Overview | VERPAT-Tutorial-Overview]]
