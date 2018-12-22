@@ -181,7 +181,7 @@ Instructions for using the viewer are built in to the page itself.  To access a 
 
 <img align="center" width="1100" border=1, src="VERPAT-Tutorial-images/scenario324_quick_start1.png">
 
-This opens the instructions for selecting scenarios based on inputs (pie charts) or outputs (bar charts).  
+This opens the instructions for selecting scenarios based on inputs or outputs.  
 
 <img align="center" width="1100" border=1, src="VERPAT-Tutorial-images/scenario324_quick_start2.png">
 
@@ -189,7 +189,7 @@ There is also a button for more detailed instructions:
 
 <img align="center" width="1100" border=1, src="VERPAT-Tutorial-images/scenario324_detailed_instructions1.png">
 
-This provides more detail on the available categories of inputs and their levels as well as more detailed descriptions of the model output shown in the bar charts. Instructions for selecting portions of the charts is included, as we 
+This provides more detail on the available categories of inputs and their levels as well as more detailed descriptions of the model output shown in the bar charts. Instructions for selecting portions of the charts is included too.
 
 <img align="center" width="1100" border=1, src="VERPAT-Tutorial-images/scenario324_detailed_instructions.png">
 
@@ -197,9 +197,9 @@ To see which policy choices and land use inputs result in desired outcomes, sele
 
 <img align="center" width="1100" border=1, src="VERPAT-Tutorial-images/scenario324_selecting_bars.png">
 
-As the outcome is selected, the pie charts and the data table at the bottom (not shown) update to show only the scenarios resulting in the selected outcome.  In this case, the low end of GHG emissions per capita are associated with the most ambitious scenarios of parking, transit, and vehicle travel cost.  In contrast, demand management strategies appear to have less impact.
+As the outcome is selected, the bar graphs and the data table at the bottom (not shown) update to show only the scenarios resulting in the selected outcome.  In this case, the low end of GHG emissions per capita are associated with the most ambitious scenarios of parking, transit, and vehicle travel cost.  In contrast, demand management strategies appear to have less impact.
 
-It is also possible to select inputs to view the associated outcomes.  To do so, simply click on a portion of one of the pie charts.  In this case (below), the most ambitious scenario of demand management is selected to view the impacts on outcome variables.  In this case, the highest level of demand management (doubling participation rates in ridesharing and doubling the transit subsidy) only shifts fatalities & injuries from 3.4 to 3.3 per 1000 and daily vehicle miles traveled per capita from 18 to 17.  Other outcome variables are relatively unaffected. 
+It is also possible to select inputs to view the associated outcomes.  To do so, simply click on the bar corresponding to the desired scenario input.  In this case (below), the most ambitious scenario of demand management is selected to view the impacts on outcome variables.  In this case, the highest level of demand management (doubling participation rates in ridesharing and doubling the transit subsidy) only shifts fatalities & injuries from 3.4 to 3.3 per 1000 and daily vehicle miles traveled per capita from 18 to 17.  Other outcome variables are relatively unaffected. 
 
 <img align="center" width="1100" border=1, src="VERPAT-Tutorial-images/scenario324_selecting_pie.png">
 
