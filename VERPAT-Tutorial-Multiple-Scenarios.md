@@ -64,7 +64,7 @@ but the `model_parameters.json` file differs between `VERPAT_base_model/defs` an
 
 #### inputs
 
-The `inputs` folder in `VERPAT_Scenarios` also differs from that in `VERPAT_base_model`.  In this case, there is only a single file specifying the output data tables that should be exported.  **TODO: what does "exported" mean in this case?**.
+The `inputs` folder in `VERPAT_Scenarios` also differs from that in `VERPAT_base_model`.  In this case, there is only a single file specifying the output data tables that should be exported as CSV files in the `outputs` directory.
 
 <img align="center" width="500" border=1 src="VERPAT-Tutorial-images/multi-scenario_input_folder.png">
 
@@ -114,6 +114,7 @@ For example, a reasonable test would be to generate six scenarios: use two scena
 
 <img align="center" width="400" border=1 src="VERPAT-Tutorial-images/scenario_inputs_modified.png">
 
+Note that if you change the directory structure in `scenario_inputs`, you will have to change `category_config.json` and `scenario_config.json` to match the new directory structure.
 
 #### Visualizer
 
