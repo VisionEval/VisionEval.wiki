@@ -10,7 +10,7 @@ The [repository](https://github.com/gregorbj/VisionEval) is organized into two d
 - The **api** directory contains documentation of the model system. The [model system design](https://github.com/gregorbj/VisionEval/blob/master/api/model_system_design.md) document is the most complete at the present time. VisionEval framework functions are documented in a [network visualization](https://gregorbj.github.io/VisionEval/website/visioneval_functions.html) of the functions and their call relationships.
 
 ## Installation and Setup
-  1. Install [R 3.4.2](https://cran.r-project.org) in a location where you have write access.  Note R 3.5 breaks the install script below, see [#207](https://github.com/gregorbj/VisionEval/issues/207).
+  1. Install [R >= version 3.4](https://cran.r-project.org) in a location where you have write access. 
   2. Start R and source the [install script](https://github.com/gregorbj/VisionEval/blob/master/install.R) described below. This script may take up to 20 minutes to run.  Sourcing the script can be done via: `source("https://raw.githubusercontent.com/gregorbj/VisionEval/master/install.R")`
 
 ### Install Script Steps
@@ -20,20 +20,34 @@ library(httr)
 set_config(use_proxy(url="proxynew.odot.state.or.us", port=8080)) 
 set_config( config( ssl_verifypeer = 0L ) )
 ```
-  2. If working with an R install without write access to its library folder (like ODOT), first change your library location to a write accessible location.  See `.libPaths()`.
-  3. Run the following commands to download and install the required libraries and their dependencies.  If `BiocInstaller` can't be downloaded, try the alternative approach.
+  2. If working with an R install without write access to its library folder (like ODOT), first change your library location to a write accessible location.  See `help('.libPaths')`.
+  3. Run the following commands to download and install the required libraries and their dependencies.  
+  
 ```
-install.packages(c("curl","devtools", "roxygen2", "stringr", "knitr", "digest"), dependencies = TRUE)
-install.packages(c("shiny", "shinyjs", "shinyFiles", "data.table", "DT", "shinyBS", "future", "testit", "jsonlite", "shinyAce", "envDocument", "rhandsontable","shinyTree"), dependencies = TRUE)
-devtools::install_github("tdhock/namedCapture")
-source("https://bioconductor.org/biocLite.R")
-biocLite(c("rhdf5","zlibbioc"), suppressUpdates=TRUE)
+install.packages(c("curl", "devtools", "digest", "knitr", "roxygen2", "stringr"),
+                 dependencies = TRUE, quiet=TRUE)
+install.packages(c("data.table", "DT", "envDocument", "future", "jsonlite",
+                   "rhandsontable", "shiny", "shinyBS", "shinyFiles",
+                   "shinyjs", "testit"),
+                 dependencies = TRUE, quiet=TRUE)
+
+if (R.Version()$minor < 5){
+  source("https://bioconductor.org/biocLite.R")
+  biocLite(c("rhdf5","zlibbioc"), suppressUpdates=TRUE, quiet=TRUE)
+} else {
+  install.packages("BiocManager")
+  BiocManager::install(c("rhdf5","zlibbioc"), suppressUpdates=TRUE, quiet=TRUE)
+}
+
+devtools::install_github("tdhock/namedCapture", quiet=TRUE)
+
 ```
+
   4. Run the following commands to download the VE repository:
 ```
 host <- "https://api.github.com/repos/"
 repo <- "gregorbj/visioneval/"
-ref <- "master"
+ref <- "master"  # This refers to the branch
 destfile <- tempfile(fileext = paste0(".zip"))
 destdir <- normalizePath(tempdir())
 request <- httr::GET(paste0(host, repo, "zipball/", ref))
@@ -59,7 +73,8 @@ VE_modules <- c(
 	"VEHouseholdVehicles",
 	"VEPowertrainsAndFuels",
 	"VETravelPerformance",
-	"VEReports"
+	"VEReports",
+	"VEScenario"
 )
 for(module in VE_modules){
 	cat(paste("\nInstalling Module:", module,"\n"))
@@ -101,7 +116,7 @@ runGitHub("gregorbj/VisionEval", subdir="sources/VEGUI")
 
 ```
 library("shiny")
-full_path = "C:/projects/development/VisionEval/sources/VEGUI"
+full_path = "your/path/to/VisionEval/sources/VEGUI"
 setwd(full_path)	
 runApp('../VEGUI')
 ```
@@ -111,9 +126,12 @@ runApp('../VEGUI')
 
 ## Develop Branch
 
-The current release version of VisionEval is on the master branch.  The current development version is on
-the develop branch.  To download, install, and test the develop branch resources, do the following:
-  1. Git clone (i.e. copy) the develop branch to your computer.  By default, Git will clone the master branch.  After cloning, switch to the develop branch.
+The current release version of VisionEval is on the **master** branch.  The current development version is on
+the **develop** branch.  To download, install, and test the develop branch resources, do the following:
+  1. Git clone (i.e. copy) the develop branch to your computer. 
+  ```
+  git clone --branch develop --depth 1 git@github.com:gregorbj/VisionEval.git 
+  ```
   2. Run the same R commands above, except reference the develop branch, for example:
 ```
 devtools::install_github("gregorbj/VisionEval/sources/framework/visioneval", ref="develop")
