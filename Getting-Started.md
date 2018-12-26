@@ -19,7 +19,7 @@ The [repository](https://github.com/gregorbj/VisionEval) is organized into two d
 ## Running VE Models
 There are multiple ways to run VisionEval models.  The models folder in this repository contains complete VERPAT and VERSPM example models.
 
-### Running VERPAT or VERSPM from within the R command line
+### Running VERPAT or VERSPM from the R command line
   1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/gregorbj/VisionEval/archive/master.zip) for download.
   2. Start R and run the following commands:
 
@@ -36,7 +36,7 @@ source("run_model.R")
 
 ```
 
-### Running VEGUI from within R to run VERPAT or VERSPM
+### Running VEGUI from the R command line to then run VERPAT or VERSPM
   1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/gregorbj/VisionEval/archive/master.zip) for download.
   1. Start R and run the following commands:
 
