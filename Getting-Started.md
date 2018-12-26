@@ -30,7 +30,7 @@ setwd(full_path)
 source("run_model.R")
 
 #VERSPM
-full_path = "your/path/to/VisionEval/sources/models/VERSPM/Test1" #or Test2
+full_path = "your/path/to/VisionEval/sources/models/VERSPM/Test1"
 setwd(full_path)
 source("run_model.R")
 
