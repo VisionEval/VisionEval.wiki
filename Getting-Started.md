@@ -24,9 +24,16 @@ There are multiple ways to run VisionEval models.  The models folder in this rep
   2. Start R and run the following commands:
 
 ```
-full_path = "your/path/to/VisionEval/sources/models/VERPAT" #or VERSPM 	
+#VERPAT
+full_path = "your/path/to/VisionEval/sources/models/VERPAT"
 setwd(full_path)
 source("run_model.R")
+
+#VERSPM
+full_path = "your/path/to/VisionEval/sources/models/VERSPM/Test1" #or Test2
+setwd(full_path)
+source("run_model.R")
+
 ```
 
 ### Running VEGUI from within R to run VERPAT or VERSPM
