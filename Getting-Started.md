@@ -60,4 +60,4 @@ the **develop** branch.  When working on develop (or a branch other than master)
   ```
   2. Run the same R commands above
 
-A zipped version of the develop branch is available [here](https://github.com/gregorbj/VisionEval/archive/develop.zip) 
+A zipped version of the develop branch is available [here](https://github.com/gregorbj/VisionEval/archive/develop.zip).
