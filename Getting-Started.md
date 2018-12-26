@@ -18,7 +18,7 @@ The [repository](https://github.com/gregorbj/VisionEval) is organized into two d
   - If working with an R install without write access to its library folder (like ODOT), first change your library location to a write accessible location.  See `help('.libPaths')`.
 
 ## Running VE Models
-There are multiple ways to run VisionEval models.  The models folder in this repository contains complete VERPAT and VERSPM example models.
+There are multiple ways to run VisionEval models.  VisionEval models can be run via the command line or via the GUI, and can be run for one scenario or multiple scenarios.  Results can be viewed in tabular form or with the interactive VEScenarioViewer.  The models folder in this repository contains complete VERPAT and VERSPM example models.
 
 ### Running VERPAT or VERSPM from the R command line
   1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/gregorbj/VisionEval/archive/master.zip) for download.
