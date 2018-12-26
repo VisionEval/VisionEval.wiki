@@ -36,7 +36,7 @@ source("run_model.R")
 
 ```
 
-### Running VEGUI from the R command line to then run VERPAT or VERSPM
+### Running VEGUI to then run VERPAT or VERSPM
   1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/gregorbj/VisionEval/archive/master.zip) for download.
   1. Start R and run the following commands:
 
