@@ -6,7 +6,8 @@ The [repository](https://github.com/gregorbj/VisionEval) is organized into two d
   - [visioneval framework](https://github.com/gregorbj/VisionEval/tree/master/sources/framework/visioneval) package
   - [VE modules](https://github.com/gregorbj/VisionEval/tree/master/sources/modules) such as VESimHouseholds and VESyntheticFirms
   - VE models such as [VERPAT](https://github.com/gregorbj/VisionEval/tree/master/sources/models/VERPAT) and [VERSPM](https://github.com/gregorbj/VisionEval/tree/master/sources/models/VERSPM)
-  - [VEGUI](https://github.com/gregorbj/VisionEval/tree/master/sources/VEGUI) graphical user interface and scenario viewer / visualizer for running and viewing results of VE models
+  - [VEGUI](https://github.com/gregorbj/VisionEval/tree/master/sources/VEGUI) graphical user interface for running and viewing tabular results of VE models
+  - [VEScenarioViewer](https://github.com/gregorbj/VisionEval/tree/master/sources/VEScenarioViewer) interactive multiple-run scenario viewer / visualizer for viewing results of VE models
 - The **api** directory contains documentation of the model system. The [model system design](https://github.com/gregorbj/VisionEval/blob/master/api/model_system_design.md) document is the most complete at the present time. VisionEval framework functions are documented in a [network visualization](https://gregorbj.github.io/VisionEval/website/visioneval_functions.html) of the functions and their call relationships.
 
 ## Installation and Setup
