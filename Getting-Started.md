@@ -58,9 +58,4 @@ the **develop** branch.  To download, install, and test the develop branch resou
   ```
   git clone --branch develop --depth 1 git@github.com:gregorbj/VisionEval.git 
   ```
-  2. Run the same R commands above, except reference the develop branch, for example:
-```
-devtools::install_github("gregorbj/VisionEval/sources/framework/visioneval", ref="develop")
-runGitHub("gregorbj/VisionEval", subdir="sources/VEGUI", ref="develop")
-```
-  3. Navigate to and run both VERPAT and VERSPM's run_model.R script 
+  2. Run the same R commands above
