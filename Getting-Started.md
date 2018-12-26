@@ -53,7 +53,7 @@ runApp('../VEGUI')
 ## Develop Branch
 
 The current release version of VisionEval is on the **master** branch.  The current development version is on
-the **develop** branch.  When working on develop (or a branch other than master), make sure to install the correct branch version of the packages and to use the branch example data as well.  To download, install, and test the develop branch resources, do the following:
+the **develop** branch.  When working on develop (or a branch other than master), make sure to install the correct branch version of the packages and to use the branch example data.  To download, install, and test the develop branch resources, do the following:
   1. Git clone (i.e. copy) the develop branch to your computer. 
   ```
   git clone --branch develop --depth 1 git@github.com:gregorbj/VisionEval.git 
