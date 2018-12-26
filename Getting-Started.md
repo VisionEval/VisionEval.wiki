@@ -36,6 +36,7 @@ setwd(full_path)
 source("run_model.R")
 
 ```
+  3. See the VERPAT [tutorial](https://github.com/gregorbj/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) for more information.
 
 ### Running VEGUI to then run VERPAT or VERSPM
   1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/gregorbj/VisionEval/archive/master.zip) for download.
@@ -50,6 +51,7 @@ runApp('../VEGUI')
   3. VEGUI should launch in your browser
   4. Click "Select Scenario Script" and navigate to the VERPAT or VERSPM run_model.R script in your local repository
   5. Click "Run" and then "Run Model" to run the model
+  3. See the VERPAT [tutorial](https://github.com/gregorbj/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) for more information.
 
 ### Running Multiple Scenarios of VERPAT or VERSPM
   1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/gregorbj/VisionEval/archive/master.zip) for download.
@@ -67,6 +69,7 @@ setwd(full_path)
 source("run_model.R")
 
 ```
+  3. See the VERPAT [tutorial](https://github.com/gregorbj/VisionEval/wiki/VERPAT-Tutorial-Multiple-Scenarios) for more information.
 
 ## Develop Branch
 
