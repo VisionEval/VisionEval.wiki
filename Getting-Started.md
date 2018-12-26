@@ -11,79 +11,10 @@ The [repository](https://github.com/gregorbj/VisionEval) is organized into two d
 
 ## Installation and Setup
   1. Install [R version 3.5](https://cran.r-project.org) in a location where you have write access. 
-  2. Start R and source the [install script](https://github.com/gregorbj/VisionEval/blob/master/install.R) described below. This script may take up to 20 minutes to run.  Sourcing the script can be done via: `source("https://raw.githubusercontent.com/gregorbj/VisionEval/master/install.R")`
-
-### Install Script Steps
-  1. If working within a proxy server, run the following commands to enable install from GitHub:
-```
-library(httr)
-set_config(use_proxy(url="proxynew.odot.state.or.us", port=8080)) 
-set_config( config( ssl_verifypeer = 0L ) )
-```
-  2. If working with an R install without write access to its library folder (like ODOT), first change your library location to a write accessible location.  See `help('.libPaths')`.
-  3. Run the following commands to download and install the required libraries and their dependencies.  
-  
-```
-install.packages(c("curl", "devtools", "digest", "knitr", "roxygen2", "stringr"),
-                 dependencies = TRUE, quiet=TRUE)
-install.packages(c("data.table", "DT", "envDocument", "future", "jsonlite",
-                   "rhandsontable", "shiny", "shinyBS", "shinyFiles",
-                   "shinyjs", "testit"),
-                 dependencies = TRUE, quiet=TRUE)
-
-if (R.Version()$minor < 5){
-  source("https://bioconductor.org/biocLite.R")
-  biocLite(c("rhdf5","zlibbioc"), suppressUpdates=TRUE, quiet=TRUE)
-} else {
-  install.packages("BiocManager")
-  BiocManager::install(c("rhdf5","zlibbioc"), suppressUpdates=TRUE, quiet=TRUE)
-}
-
-devtools::install_github("tdhock/namedCapture", quiet=TRUE)
-
-```
-
-  4. Run the following commands to download the VE repository:
-```
-host <- "https://api.github.com/repos/"
-repo <- "gregorbj/visioneval/"
-ref <- "master"  # This refers to the branch
-destfile <- tempfile(fileext = paste0(".zip"))
-destdir <- normalizePath(tempdir())
-request <- httr::GET(paste0(host, repo, "zipball/", ref))
-writeBin(httr::content(request, "raw"), destfile)
-unzip(zipfile = destfile, exdir = destdir)
-destdir <- normalizePath(file.path(destdir, grep("visioneval", list.files(destdir), value=TRUE, ignore.case=TRUE)))
-```
-  5. Run the following commands to install the required VE framework package:
-```
-VE_framework <- "visioneval"
-devtools::install_local(normalizePath(file.path(destdir, "sources", "framework", VE_framework)))
-```
-  6. Run the following commands to install the required VE modules for VERPAT and VERSPM:
-```
-VE_modules <- c(
-	"VE2001NHTS",
-	"VESyntheticFirms",
-	"VESimHouseholds",
-	"VELandUse",
-	"VETransportSupply",
-	"VETransportSupplyUse",
-	"VEHouseholdTravel",
-	"VEHouseholdVehicles",
-	"VEPowertrainsAndFuels",
-	"VETravelPerformance",
-	"VEReports",
-	"VEScenario"
-)
-for(module in VE_modules){
-	cat(paste("\nInstalling Module:", module,"\n"))
-	devtools::install_local(normalizePath(file.path(destdir, "sources", "modules", module)))
-	if(!module %in% rownames(installed.packages())){
-		stop(paste0(module, " cannot be installed."))
-	}
-}
-```
+  2. Start R and source the [install script](https://github.com/gregorbj/VisionEval/blob/master/install.R). This script may take up to 20 minutes to run.  
+  - Sourcing the script can be done via: `source("https://raw.githubusercontent.com/gregorbj/VisionEval/master/install.R")`
+  - If working within a proxy server, uncomment the four commented lines at the top of the script in order to get access to GitHub.  
+  - If working with an R install without write access to its library folder (like ODOT), first change your library location to a write accessible location.  See `help('.libPaths')`.
 
 ## Running VE Models
 There are multiple ways to run VisionEval models.  The models folder in this repository contains example models for running VERPAT and VERSPM.
