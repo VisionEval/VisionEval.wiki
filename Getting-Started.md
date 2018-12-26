@@ -59,3 +59,5 @@ the **develop** branch.  When working on develop (or a branch other than master)
   git clone --branch develop --depth 1 git@github.com:gregorbj/VisionEval.git 
   ```
   2. Run the same R commands above
+
+A zipped version of the develop branch is available [here](https://github.com/gregorbj/VisionEval/archive/develop.zip) 
