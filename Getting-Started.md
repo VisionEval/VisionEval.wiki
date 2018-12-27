@@ -55,7 +55,7 @@ runApp('../VEGUI')
 
 ### Running Multiple Scenarios of VERPAT or VERSPM
   1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/gregorbj/VisionEval/archive/master.zip) for download.
-  2. Start R and run the following commands, which run hundreds of scenarios in parallel:
+  2. Start R and run the following commands, which run _hundreds of scenarios in parallel for a number of hours_:
 
 ```
 #VERPAT
