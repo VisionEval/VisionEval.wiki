@@ -6,5 +6,7 @@ Support for setting up and running multiple scenarios is inspired by the [RPAT V
     - runs scenarios outside the GUI in parallel 
     - gathers results from the multiple scenarios
     - generates the [Visualizer](https://github.com/gregorbj/VisionEval/tree/master/sources/VEScenarioViewer) output file
+
+## Examples 
   - The example implementation for VERPAT is [here](https://github.com/gregorbj/VisionEval/tree/master/sources/models/VERPAT_Scenarios)
   - The example implementation for VERSPM is [here](https://github.com/gregorbj/VisionEval/tree/master/sources/models/VERSPM_Scenarios)
