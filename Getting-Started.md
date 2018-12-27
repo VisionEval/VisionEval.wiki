@@ -18,7 +18,7 @@ The [repository](https://github.com/gregorbj/VisionEval) is organized into two d
   - If working with an R install without write access to its library folder (like ODOT), first change your library location to a write accessible location.  See `help('.libPaths')`.
 
 ## Running VE Models
-There are multiple ways to run VisionEval models.  VisionEval models can be run via the command line or via the GUI, and can be run for one scenario or multiple scenarios.  Results can be viewed in tabular form or with the interactive VEScenarioViewer.  The models folder in this repository contains complete VERPAT and VERSPM example models.
+There are multiple ways to run VisionEval models.  VisionEval models can be run via the command line or via the GUI, and can be run for one scenario or multiple scenarios in parallel.  Results can be viewed in tabular form or with the interactive VEScenarioViewer.  This repository contains two complete example models - VERPAT and VERSPM.
 
 ### Running VERPAT or VERSPM from the R command line
   1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/gregorbj/VisionEval/archive/master.zip) for download.
@@ -55,7 +55,7 @@ runApp('../VEGUI')
 
 ### Running Multiple Scenarios of VERPAT or VERSPM
   1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/gregorbj/VisionEval/archive/master.zip) for download.
-  2. Start R and run the following commands, which run many models in parallel:
+  2. Start R and run the following commands, which run hundreds of scenarios in parallel:
 
 ```
 #VERPAT
@@ -69,6 +69,7 @@ setwd(full_path)
 source("run_model.R")
 
 ```
+  3. Explore the relationship between input scenarios and results using VEScenarioViewer.  Open VERPAT.html or VERSPM.html in your browser.  
   3. See the VERPAT [tutorial](https://github.com/gregorbj/VisionEval/wiki/VERPAT-Tutorial-Multiple-Scenarios) for more information.
 
 ## Develop Branch
