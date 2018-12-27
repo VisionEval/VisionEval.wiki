@@ -69,7 +69,7 @@ setwd(full_path)
 source("run_model.R")
 
 ```
-  3. Explore the relationship between input scenarios and results using VEScenarioViewer.  Open VERPAT.html or VERSPM.html in your browser.  
+  3. Explore the relationship between input scenarios and results using VEScenarioViewer.  Open VEScenarioViewer\VERPAT.html or VEScenarioViewer\VERSPM.html in your browser to get started.  
   3. See the VERPAT [tutorial](https://github.com/gregorbj/VisionEval/wiki/VERPAT-Tutorial-Multiple-Scenarios) for more information.
 
 ## Develop Branch
