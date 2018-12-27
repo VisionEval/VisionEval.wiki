@@ -11,7 +11,7 @@ The [repository](https://github.com/gregorbj/VisionEval) is organized into two d
 - The **api** directory contains documentation of the model system. The [model system design](https://github.com/gregorbj/VisionEval/blob/master/api/model_system_design.md) document is the most complete at the present time. VisionEval framework functions are documented in a [network visualization](https://gregorbj.github.io/VisionEval/website/visioneval_functions.html) of the functions and their call relationships.
 
 ## Installation and Setup
-  1. Install [R version 3.5](https://cran.r-project.org) in a location where you have write access. 
+  1. Install [R version 3.4.2 or later](https://cran.r-project.org) in a location where you have write access. 
   2. Start R and source the [install script](https://github.com/gregorbj/VisionEval/blob/master/install.R). This script may take up to 20 minutes to run.  
   - Sourcing the script can be done via: `source("https://raw.githubusercontent.com/gregorbj/VisionEval/master/install.R")`
   - If working within a proxy server (like ODOT), uncomment the four commented lines at the top of the script in order to get access to GitHub.  
