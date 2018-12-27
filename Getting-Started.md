@@ -34,7 +34,6 @@ source("run_model.R")
 full_path = "your/path/to/VisionEval/sources/models/VERSPM/Test1"
 setwd(full_path)
 source("run_model.R")
-
 ```
   3. See the VERPAT [tutorial](https://github.com/gregorbj/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) for more information.
 
@@ -67,7 +66,6 @@ source("run_model.R")
 full_path = "your/path/to/VisionEval/sources/models/VERSPM_Scenarios"
 setwd(full_path)
 source("run_model.R")
-
 ```
   3. Explore the relationship between input scenarios and results using VEScenarioViewer.  Try the [VERPAT](http://gregorbj.github.io/VisionEval/sources/VEScenarioViewer/verpat.html) and [VERSPM](http://gregorbj.github.io/VisionEval/sources/VEScenarioViewer/verspm.html) examples.
   3. See the VERPAT [tutorial](https://github.com/gregorbj/VisionEval/wiki/VERPAT-Tutorial-Multiple-Scenarios) for more information.
