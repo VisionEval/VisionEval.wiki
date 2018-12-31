@@ -3,7 +3,7 @@
 ## Agenda
   - Report on Final Tasks
     - Task 2 final module code 
-   -  Task 3 Oregon statewide application test
+    - Task 3 Oregon statewide application test
   - Capture Oversight group comments/ideas for future efforts
 
 ## Attachments
