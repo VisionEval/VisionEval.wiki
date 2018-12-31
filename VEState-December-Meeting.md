@@ -7,5 +7,5 @@
   - Capture Oversight group comments/ideas for future efforts
 
 ## Attachments
-  - [Meeting slides](documents\VEState_ReviewMtg3_20181218.pptx)
-  - [Model Inputs](documents\VisionEval_Inputs_by_Geo_BG.docx)
+  - [Meeting slides](documents/VEState_ReviewMtg3_20181218.pptx)
+  - [Model Inputs](documents/VisionEval_Inputs_by_Geo_BG.docx)
