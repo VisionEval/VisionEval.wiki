@@ -2,10 +2,10 @@ VisionEval is a collaborative project to merge the successful GreenSTEP family o
 tools into an open-source framework.  As a result, there are three separate models available to VisionEval users.
 
 ## Models 
-  - **VERSPM** - The RSPM (Regional Strategic Planning Model) was developed by ODOT as an offshoot of the GreenSTEP model to
+  - **[VERSPM](documents/VE_Schematic_20180918_v5.pdf)** - The RSPM (Regional Strategic Planning Model) was developed by ODOT as an offshoot of the GreenSTEP model to
 support the preparation of metropolitan area scenario plans. The name reflects a broadening of the policies, beyond state statutory requirements.  This model operates largely at the zonal level (i.e. inputs and outputs are zone-based).
-  - **VERPAT** - The RPAT (Rapid Policy Analysis Tool) was developed under the federal Strategic Highway Research Program (SHRP2).  The model was developed to help planners evaluate the potential effect of growth policies on regional travel. Portions of the GreenSTEP model were used in RPAT, but substantial revisions were made to the code, including use of land use place type categories.  This model operates largely at the region or place type level for the entire region.
-  - **VEState** - The VEState model is a state level version of VERSPM.  Like VERSPM, this model operates at the zonal level, but the zones are larger than their VERSPM counterparts.
+  - **[VERPAT](VERPAT-Tutorial-Model-Description)** - The RPAT (Rapid Policy Analysis Tool) was developed under the federal Strategic Highway Research Program (SHRP2).  The model was developed to help planners evaluate the potential effect of growth policies on regional travel. Portions of the GreenSTEP model were used in RPAT, but substantial revisions were made to the code, including use of land use place type categories.  This model operates largely at the region or place type level for the entire region.
+  - **[VEState](VEState)** - The VEState model is a state level version of VERSPM.  Like VERSPM, this model operates at the zonal level, but the zones are larger than their VERSPM counterparts.
 
 ## Spatial Detail
 
