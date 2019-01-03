@@ -13,6 +13,6 @@
   - Plan to post soon for users
 
 # Project management
-  - We're done with core development and using remaining budget for on-call support
+  - We're done with core development and using remaining budget for on-call support / review comments
   - No more scheduled meetings going forward
   
