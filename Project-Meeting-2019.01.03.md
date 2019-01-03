@@ -10,7 +10,7 @@
 
 # Windows installer
   - Jeremy building a Windows installer for R 3.4 and R 3.5
-  - Plan to post soon for users
+  - Plan to soon post for users
 
 # Project management
   - We're done with core development and using remaining budget for on-call support / review comments
