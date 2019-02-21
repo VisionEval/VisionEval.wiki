@@ -104,3 +104,24 @@ The modules recognize rural speeds and congestion as well as urban speeds and co
 
 The VE framework code has been modified to enable 'soft' references in addition to 'hard' references to modules and package datasets. At times it is necessary for a module to call another module or to use a dataset from a different package to do some calculations. Previously module calls (identified in Call specifications) accessing package datasets had to have 'hard' references. The module call or package dataset had to be reference by package and module (or dataset name) using the standard R syntax 'PackageName::ModuleName' or 'PackageName::DatsetName'. This causes problems for referring to different packages that contain the modules or datasets. For example, the user may have different VEPowertrainsAndFuels packages for different vehicle powertrain scenarios (e.g. ZEV standards vs. CAFE standards). With hard referencing, there can only be a VEPowertainsAndFuels scenario. With soft referencing, the module only needs to reference the module name or the dataset name. The visioneval code finds the package which contains the module/dataset in the list of packages used in the model. This list is included in the 'RequiredVEPackages' parameter in the 'run_parameters.json' file. Now users can have as many different VEPowertrainsAndFuels packages as they want to represent different vehicle powertrain futures. For example, ODOT has a VEPowertrainsAndFuelsAP20180302 package as a business-as-usual scenario and a VEPowertrainsAndFuelsSTSRec2017 package as an alternative which assumes more adoption of advanced vehicle powertrains. Switching to 'soft' references enables users to maintain different versions of packages and makes it easier for module developers to create improved versions of packages that will work with the VE model system.
 
+## VE-State is Complete
+### February 21, 2019
+
+All the modules for VE-State have been completed and tested. Three packages have been created to house the modules that are used in VE-State instead of the modules used in VE-RSPM. 
+* The VESimLandUseData package joins Smart Location Database, Census, and National Transit Database data and sets it up to be used in model estimation
+* The VESimLandUse package contains the following modules that synthesize Bzones from Azone and Marea characteristics and attribute them with a variety of characteristics. The model estimations are contained and documented in the CreateSimBzoneModels.R script. Documentation of the models is [here.](https://github.com/gregorbj/VisionEval/blob/ve_rspm_state/sources/modules/VESimLandUse/inst/module_docs/CreateSimBzoneModels.md). Other modules in the package are:
+  - CreateSimBzones
+  - SimulateHousing
+  - SimulateEmployment
+  - Simulate4DMeasures
+  - SimulateUrbanMixMeasure
+  - AssignCarSvcAvailability
+  - AssignDemandManagement
+  - AssignParkingRestrictions
+* The VESimTransportSupply is almost a copy of the VETransportSupply. The difference is that the Bzone transit accessibility measure is modeled rather than an input. We should consider whether it would be good to merge these in the future and allow VE-RSPM models to simulate transit accessibility. This would however require some other changes to the VELandUse package.
+
+A [VE-State model](https://github.com/gregorbj/VisionEval/tree/ve_rspm_state/sources/models/VE-State) has been created and tested that it runs successfully.
+
+The VE-State code now resides in the ve_rspm_state branch of the repository. It will be merged into the develop and master branches.
+
+
