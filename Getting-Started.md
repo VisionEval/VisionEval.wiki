@@ -12,7 +12,7 @@ The [repository](https://github.com/gregorbj/VisionEval) is organized into two d
 
 ## Installation and Setup
   1. Install [R version 3.4.2 or later](https://cran.r-project.org) in a location where you have write access. 
-  2. Start R and source the [install script](https://github.com/gregorbj/VisionEval/blob/master/install.R). This script may take up to 20 minutes to run.  
+  2. Start R and source the [install script](https://github.com/gregorbj/VisionEval/blob/master/install.R). This script may take quite some time to run.  
   - Sourcing the script can be done via: `source("https://raw.githubusercontent.com/gregorbj/VisionEval/master/install.R")`
   - If working within a proxy server (like ODOT), uncomment the four commented lines at the top of the script in order to get access to GitHub.  
   - If working with an R install without write access to its library folder (like ODOT), first change your library location to a write accessible location.  See `help('.libPaths')`.
