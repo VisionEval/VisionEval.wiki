@@ -18,7 +18,7 @@ Modules perform individual tasks and are the fundamental building blocks of Visi
 Models consist of a set sequence of modules called in a run script. A model is further customized for a local community by the set of data used from the datastore.
   - [VERPAT](https://github.com/gregorbj/VisionEval/tree/master/sources/models/VERPAT)
   - [VERSPM](https://github.com/gregorbj/VisionEval/tree/master/sources/models/VERSPM)  
-  - [VEState](VEState)(https://github.com/gregorbj/VisionEval/tree/master/sources/models/VE-State)  
+  - [VEState](https://github.com/gregorbj/VisionEval/tree/master/sources/models/VE-State)  
 
 ### Graphical User Interface and Scenario Viewer
 A GUI and scenario viewer (outputs visualizer) that works for the VE models has also been developed.  The GUI and scenario viewer support setting up, running, and viewing multiple scenarios.
