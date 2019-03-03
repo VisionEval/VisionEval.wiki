@@ -18,9 +18,9 @@ The [repository](https://github.com/gregorbj/VisionEval) is organized into two d
   - If working with an R install without write access to its library folder (like ODOT), first change your library location to a write accessible location.  See `help('.libPaths')`.
 
 ## Running VE Models
-There are multiple ways to run VisionEval models.  VisionEval models can be run via the command line or via the GUI, and can be run for one scenario or multiple scenarios in parallel.  Results can be viewed in tabular form or with the interactive VEScenarioViewer.  This repository contains two complete example models - VERPAT and VERSPM.
+There are multiple ways to run VisionEval models.  VisionEval models can be run via the command line or via the GUI, and can be run for one scenario or multiple scenarios in parallel.  Results can be viewed in tabular form or with the interactive VEScenarioViewer.  This repository contains three complete example models - VERPAT, VERSPM, and VEState.
 
-### Running VERPAT or VERSPM from the R command line
+### Running the models from the R command line
   1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/gregorbj/VisionEval/archive/master.zip) for download.
   2. Start R and run the following commands:
 
@@ -34,10 +34,15 @@ source("run_model.R")
 full_path = "your/path/to/VisionEval/sources/models/VERSPM/Test1"
 setwd(full_path)
 source("run_model.R")
+
+#VEState
+full_path = "your/path/to/VisionEval/sources/models/VE-State"
+setwd(full_path)
+source("run_model.R")
 ```
   3. See the VERPAT [tutorial](https://github.com/gregorbj/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) for more information.
 
-### Running VEGUI to then run VERPAT or VERSPM
+### Running VEGUI to then run a model
   1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/gregorbj/VisionEval/archive/master.zip) for download.
   1. Start R and run the following commands:
 
@@ -48,11 +53,11 @@ setwd(full_path)
 runApp('../VEGUI')
 ```
   3. VEGUI should launch in your browser
-  4. Click "Select Scenario Script" and navigate to the VERPAT or VERSPM run_model.R script in your local repository
+  4. Click "Select Scenario Script" and navigate to the VERPAT, VERSPM, or VEState run_model.R script in your local repository
   5. Click "Run" and then "Run Model" to run the model
   3. See the VERPAT [tutorial](https://github.com/gregorbj/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) for more information.
 
-### Running Multiple Scenarios of VERPAT or VERSPM
+### Running Multiple Scenarios of a Model
   1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/gregorbj/VisionEval/archive/master.zip) for download.
   2. Start R and run the following commands, which run _hundreds of scenarios in parallel for a number of hours_:
 
