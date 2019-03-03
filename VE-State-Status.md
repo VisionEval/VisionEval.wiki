@@ -124,4 +124,5 @@ A [VE-State model](https://github.com/gregorbj/VisionEval/tree/ve_rspm_state/sou
 
 The VE-State code now resides in the ve_rspm_state branch of the repository. It will be merged into the develop and master branches.
 
-
+### March 2, 2019
+The VE-State model has been merged into the develop and master branches, and a result, has been released.
