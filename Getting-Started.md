@@ -58,7 +58,7 @@ runApp('../VEGUI')
   5. Click "Run" and then "Run Model" to run the model
   6. See the VERPAT [tutorial](https://github.com/gregorbj/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) for more information.
 
-**NB: VEGUI works best using parallel processing but some Windows machines have problems due to lack of administrator access to open ports.  In that case, set `planType = "sequential"` in `your/path/to/VisionEval/sources/VEGUI/global.R`.  
+**NB: VEGUI works best using parallel processing** but some Windows machines have problems due to lack of administrator access to open ports.  In that case, set `planType = "sequential"` in `your/path/to/VisionEval/sources/VEGUI/global.R`.  
 
 ### Running Multiple Scenarios of a Model
 
