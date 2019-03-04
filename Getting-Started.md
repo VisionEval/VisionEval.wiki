@@ -43,8 +43,9 @@ source("run_model.R")
   3. See the VERPAT [tutorial](https://github.com/gregorbj/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) for more information.
 
 ### Running VEGUI to then run a model
+
   1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/gregorbj/VisionEval/archive/master.zip) for download.
-  1. Start R and run the following commands:
+  2. Start R and run the following commands:
 
 ```
 library("shiny")
@@ -55,9 +56,12 @@ runApp('../VEGUI')
   3. VEGUI should launch in your browser
   4. Click "Select Scenario Script" and navigate to the VERPAT, VERSPM, or VEState run_model.R script in your local repository
   5. Click "Run" and then "Run Model" to run the model
-  3. See the VERPAT [tutorial](https://github.com/gregorbj/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) for more information.
+  6. See the VERPAT [tutorial](https://github.com/gregorbj/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) for more information.
+
+**NB: VEGUI works best using parallel processing but some Windows machines have problems due to lack of administrator access to open ports.  In that case, set `planType = "sequential"` in `your/path/to/VisionEval/sources/VEGUI/global.R`.  
 
 ### Running Multiple Scenarios of a Model
+
   1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/gregorbj/VisionEval/archive/master.zip) for download.
   2. Start R and run the following commands, which run _hundreds of scenarios in parallel for a number of hours_:
 
@@ -72,8 +76,10 @@ full_path = "your/path/to/VisionEval/sources/models/VERSPM_Scenarios"
 setwd(full_path)
 source("run_model.R")
 ```
+**NB: To run these using multiple processors**, be sure to specify `planType = "multiprocess"` in the `run_model.R` script.  Some Windows machines have problems with the parallel processing due to lack of administrator access to open ports.  In that case, set `planType = "sequential"`.  
+
   3. Explore the relationship between input scenarios and results using VEScenarioViewer.  Try the interactive [VERPAT](http://gregorbj.github.io/VisionEval/sources/VEScenarioViewer/verpat.html) and [VERSPM](http://gregorbj.github.io/VisionEval/sources/VEScenarioViewer/verspm.html) examples scenario viewers (visualizers).
-  3. See the VERPAT [tutorial](https://github.com/gregorbj/VisionEval/wiki/VERPAT-Tutorial-Multiple-Scenarios) for more information.
+  4. See the VERPAT [tutorial](https://github.com/gregorbj/VisionEval/wiki/VERPAT-Tutorial-Multiple-Scenarios) for more information.
 
 ## Develop Branch
 
