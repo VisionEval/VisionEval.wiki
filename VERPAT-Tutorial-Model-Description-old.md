@@ -37,7 +37,7 @@ The following is an explanation of the major steps in the model execution shown 
 <img align="center" width="500" border=1 src="VERPAT-Tutorial-images/household_synthesis.png">
 
 [Households](https://github.com/visioneval/VisionEval/tree/master/sources/modules/VESimHouseholds)
- 
+
   + Person by Age (from census data)
   + Household income (from Bureau of Economic Analysis data)
   

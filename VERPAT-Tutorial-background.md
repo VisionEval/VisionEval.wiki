@@ -242,13 +242,12 @@ Compare multiple scenarios at a time graphically to quickly assess results
 
 For more, see [VERPAT Modules and Outputs](https://github.com/visioneval/VisionEval/wiki/VERPAT-Modules-and-Outputs).
 
-
 ### Household and Firm Synthesis
 
 <img align="center" width="500" border=1 src="VERPAT-Tutorial-images/household_synthesis.png">
 
 [Households](https://github.com/visioneval/VisionEval/tree/master/sources/modules/VESimHouseholds)
- 
+
   + Person by Age (from census data)
   + Household income (from Bureau of Economic Analysis data)
   

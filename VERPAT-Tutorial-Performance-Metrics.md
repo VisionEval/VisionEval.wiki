@@ -5,7 +5,6 @@ Performance metrics are calculated by the [ReportRPATMetrics module](https://git
 
 The full list of outputs available is shown [here](https://github.com/visioneval/VisionEval/wiki/VERPAT-Modules-and-Outputs#module-outputs-18) and is as follows:
 
-
   1. EmissionsMetric: The amount of greenhouse gas emissions per day by place-types
   2. FuelMetric: The amount of fuel consumed per day by place-types
   3. CostsMetric: The annual traveler cost (fuel + charges)

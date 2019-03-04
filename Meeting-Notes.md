@@ -1,0 +1,46 @@
+### Meeting Notes
+- [[Jan 3, 2019|Project Meeting 2019.01.03]] (technical team meeting)
+- [[December 20, 2018|Project Meeting 2018.12.20]] (technical team meeting)
+- [[December 14, 2018|Project Meeting 2018.12.14]]
+- [[December 6, 2018|Project Meeting 2018.12.06]] (technical team meeting)
+- [[November 15, 2018|Project Meeting 2018.11.15]] (technical team meeting)
+- [[October 25, 2018|Project Meeting 2018.10.25]] (technical team meeting)
+- [[October 3, 2018|Project Meeting 2018.10.03]] (technical team meeting)
+- [[September 21, 2018|Project Meeting 2018.09.21]]
+- [[September 6, 2018|Project Meeting 2018.09.06]] (technical team meeting)
+- [[August 2, 2018|Project Meeting 2018.08.02]] (technical team meeting)
+- [[June 29, 2018|June-29-Team-Meeting]]
+- [[June 21, 2018|Project Meeting 2018.06.21]] (technical team meeting)
+- [[May 18, 2018|May-18-Team-Meeting]]
+- [[May 10, 2018|Project Meeting 2018.05.10]] (technical team meeting)
+- [[April 25, 2018|Project Meeting 2018.04.25]] (technical team meeting)
+- [[April 12, 2018|Project Meeting 2018.04.12]] (technical team meeting)
+- [[April 6, 2018|April-6-(management-team)]]
+- [[March 14, 2018|Project Meeting 2018.03.14]] (technical team meeting)
+- [[March 1, 2018|Project Meeting 2018.03.01]] (technical team meeting)
+- [[February 15, 2018|Project Meeting 2018.02.15]] (technical team meeting)
+- [[February 1, 2018|Project Meeting 2018.02.01]] (technical team meeting)
+- [[January 18, 2018|Project Meeting 2018.01.18]] (technical team meeting)
+- [January 12, 2018](January-12-meeting-agenda)
+- [[January 4, 2018|Project Meeting 2018.01.04]] (technical team meeting)
+- [[December 21, 2017|Project Meeting 2017.12.21]] (technical team meeting)
+- [[November 9, 2017|Project Meeting 2017.11.09]] (technical team meeting)
+- [[October 26, 2017|Project Meeting 2017.10.26]] (technical team meeting)
+- [[September 28, 2017|Project Meeting 2017.09.28]] (technical team meeting)
+- [[September 1, 2017|Project Meeting 2017.09.01]] 
+- [[July 7, 2017|Project Meeting 2017.07.07]] 
+- [[July 6, 2017|Project Meeting 2017.07.06]] (technical team meeting)
+- [[June 22, 2017|Project Meeting 2017.06.22]] (technical team meeting)
+- [[June 8, 2017|Project Meeting 2017.06.08]] (technical team meeting)
+- [[June 2, 2017|Project Meeting 2017.06.02]]
+- [[May 26, 2017|Project Meeting 2017.05.26]] (technical team meeting)
+- [[May 12, 2017|Project Meeting 2017.05.12]] (technical team meeting)
+- [[April 28, 2017|Project Meeting 2017.04.28]] (technical team meeting)
+- [[April 14, 2017|Project Meeting 2017.04.14]] (technical team meeting)
+- [[April 7, 2017|Project Meeting 2017.04.07]]
+- [[March 24, 2017|Project Meeting 2017.03.24]] (technical team meeting)
+- [[March 3, 2017|Project Meeting 2017.03.03]]
+- [[March 2, 2017|Project Meeting 2017.03.02]] (technical team meeting)
+- [[February 17, 2017|Project Meeting 2017.02.17]]
+- [[February 3, 2017|Project Meeting 2017.02.03]] (technical team meeting)
+- [[January 20, 2017|Project Meeting 2017.01.20]]

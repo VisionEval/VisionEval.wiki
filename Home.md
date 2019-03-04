@@ -1,12 +1,15 @@
 # VisionEval
 
+
 VisionEval is a programming framework for disaggregate strategic planning models.  Background information is available on the project [Website](http://visioneval.org), including the [System Design](https://github.com/visioneval/VisionEval/blob/master/api/model_system_design.md).  This site is focused on management of the collaborative effort.  
 
 ### Getting Started
 Start with the [[Getting Started|Getting-Started]] page, the description of the [[VE Models|VisionEval-Models]], and the [[VERPAT Tutorial|VERPAT-Tutorial-Overview]].  Model developers should also review the [[Developer Orientation|Developer-Orientation]] page.
 
 ### Contributions
+
 When considering contributing to VisionEval, start by reviewing the [Goals and Objectives](Goals-and-Objectives-of-VisionEval-Model-System) page and the [Contribution Review Criteria](https://github.com/visioneval/VisionEval/wiki/Contribution-Review-Criteria).  In addition, the [Working Together](Working-Together) page describes how we use version control and our test system, and the [Automated Testing](Automated-Testing) describes our test setup in more detail. Our [Development Roadmap](Development-Roadmap) should also be reviewed. 
+
 Contributions are currently being reviewed by the [[Pilot Review Team|Review-Team-Charter]].
 
 ### Modules & Packages 
@@ -16,9 +19,10 @@ Modules perform individual tasks and are the fundamental building blocks of Visi
 
 ### Models
 Models consist of a set sequence of modules called in a run script. A model is further customized for a local community by the set of data used from the datastore.
+
   - [VERPAT](https://github.com/visioneval/VisionEval/tree/master/sources/models/VERPAT)
   - [VERSPM](https://github.com/visioneval/VisionEval/tree/master/sources/models/VERSPM)  
-  - [VEState](VEState) (coming soon)
+  - [VEState](https://github.com/visioneval/VisionEval/tree/master/sources/models/VE-State)  
 
 ### Graphical User Interface and Scenario Viewer
 A GUI and scenario viewer (outputs visualizer) that works for the VE models has also been developed.  The GUI and scenario viewer support setting up, running, and viewing multiple scenarios.

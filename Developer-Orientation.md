@@ -9,6 +9,7 @@
   - Use the [[Quick Start|Getting-Started]] guide to download and run an example
 
 ### Understand the development principles and organization of VisionEval framework
+
   - Review [[System Design Documentation|https://github.com/visioneval/VisionEval/blob/master/api/model_system_design.md]] 
   - Review [[Contribution Criteria|Contribution-Review-Criteria]]
 
@@ -27,6 +28,7 @@
   - Vignette for making changes to existing module [ Status: needs to be developed ]
 
 ### Understand licensing
+
   - VisionEval uses this [LICENSE](https://github.com/visioneval/VisionEval/blob/master/LICENSE)
   - Each package has a DESCRIPTION file and a LICENSE file
   - The source files do not contain license and/or copyright information

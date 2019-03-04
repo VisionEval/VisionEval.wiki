@@ -2,10 +2,10 @@
 
 VERPAT is a tool for evaluating the impact of various smart growth policies. VERPAT is designed to be a high-level evaluation at a regional scale that can bridge the distance between evaluating smart growth policies during a regional visioning process and evaluating smart growth policies at a project or alternative level in a regional transportation plan. VERPAT evaluates policy scenarios to identify the most promising policies that could be further tested using a more detailed project-level tool. Currently, VERPAT can provide information on the following changes in the regional system:
 
-  + Built Environment – changes to the urban form (proportion of population and employment living in mixed-use areas, transit-oriented developments, or rural/greenfield areas)
-  + Travel Demand – changes in population demographics (age structure), changes in personal income, changes in firms by size or industry, relative amounts of development occurring in urban core, close-in communities, suburban or rural areas, urban core, auto and light truck proportions by year, and induced demand
-  + Transportation Supply – amounts of regional transit service, amounts of freeway and arterial capacity
-  + Policies – pricing (vehicle miles traveled charges or parking pricing programs), intelligent transportation system (ITS) strategies for freeways and arterials, demand management (vanpool, telecommuting, ridesharing, and transit pass programs)
+  + Built Environment - changes to the urban form (proportion of population and employment living in mixed-use areas, transit-oriented developments, or rural/greenfield areas)
+  + Travel Demand - changes in population demographics (age structure), changes in personal income, changes in firms by size or industry, relative amounts of development occurring in urban core, close-in communities, suburban or rural areas, urban core, auto and light truck proportions by year, and induced demand
+  + Transportation Supply - amounts of regional transit service, amounts of freeway and arterial capacity
+  + Policies - pricing (vehicle miles traveled charges or parking pricing programs), intelligent transportation system (ITS) strategies for freeways and arterials, demand management (vanpool, telecommuting, ridesharing, and transit pass programs)
 
 VERPAT is designed to evaluate regions, which can be a multi-county metropolitan region. It distinguishes between population and employment living/working in the urban core, close-in communities, suburban and rural/greenfield areas based on densities, diversity in land uses, street design or intersection densities, job accessibility by auto, distances to transit stops, and connectivity of the street system.  
 
@@ -22,6 +22,7 @@ The diagram below illustrates the modeling system with model components and feed
   <tr>
     <td><img align="center" width="500" border=1 src="VERPAT-Tutorial-images/rpat_process.png"></td> 
     <td> <ul> 
+    
 	<li> <a href="https://github.com/visioneval/VisionEval/tree/master/sources/modules/VESimHouseholds"> Household Models: Households Package </a> </li>
 	<li> <a href="https://github.com/visioneval/VisionEval/tree/master/sources/modules/VESyntheticFirms"> Firms Models: Firms Package </a> </li>
 	<li> <a href="https://github.com/visioneval/VisionEval/tree/master/sources/modules/VELandUse"> Urban Form Models: Land Use Package </a> </li>
@@ -48,6 +49,7 @@ The following is an explanation of major steps in the model execution
 [] = indicates VE modules
 
   1. **Household Model** - *Households Package*  
+
 Create synthetic households for the region, including persons [[Create Households](https://github.com/visioneval/VisionEval/wiki/VERPAT-Modules-and-Outputs#createhouseholds)] and workers [[Predict Workers](https://github.com/visioneval/VisionEval/wiki/VERPAT-Modules-and-Outputs#predictworkers)] by age group. A total household income is assigned to each household, given the ages of persons in the household and the average per capita income of the region where the household resides  [[PredictIncome](https://github.com/visioneval/VisionEval/wiki/VERPAT-Modules-and-Outputs#predictincome)].
   2. **Firm Model** - *Synthetic Firms Package*  
     A set of firms is created for each forecast year that represents the likely firm composition for the region, given the County Business Pattern data of firms by size and industry. Each firm is described in terms of the number of employees and its industry [[CreateBaseSyntheticFirms](https://github.com/visioneval/VisionEval/wiki/VERPAT-Modules-and-Outputs#createbasesyntheticfirms)] and [[CreateFutureSyntheticFirms](https://github.com/visioneval/VisionEval/tree/master/sources/modules/VESyntheticFirms)].
@@ -68,10 +70,11 @@ Create synthetic households for the region, including persons [[Create Household
 Following initial calculations for baseline conditions, the model has feedback loops, which allow for changes in travel demand and other impacts based on induced travel demand and for changes in policies for a given scenario. Congestion is recalculated following these adjustments to demand.
 
   + **Induced Demand Model** - *Household Travel Package*  
-    Calculate Induced Travel Demand – Induced demand is calculated for changes in roadway supply in the near term as a function of speed, based on potential mode and route shifts to produce changes in VMT and in the longer term to include changes in vehicle ownership, still as a function of speed. This model does not include induced demand as a result of changes in growth that may occur as part of a smart growth scenario because the evidence is limited empirical evidence. [[CalculateInducedDemand](https://github.com/visioneval/VisionEval/wiki/VERPAT-Modules-and-Outputs#calculateinduceddemand)].
+
+    Calculate Induced Travel Demand - Induced demand is calculated for changes in roadway supply in the near term as a function of speed, based on potential mode and route shifts to produce changes in VMT and in the longer term to include changes in vehicle ownership, still as a function of speed. This model does not include induced demand as a result of changes in growth that may occur as part of a smart growth scenario because the evidence is limited empirical evidence. [[CalculateInducedDemand](https://github.com/visioneval/VisionEval/wiki/VERPAT-Modules-and-Outputs#calculateinduceddemand)].
 
   + **Policy Adjusted Travel Demand** - *Household Travel Package*  
-    Calculate Scenario Travel Demand – The average daily VMT for each household can be adjusted based on changes in growth patterns by place type, changes in auto operating cost, changes in road lane miles or transit revenue miles for any scenario. There are also a series of policy assumptions that can contribute to changes in VMT: pricing such as VMT charges or parking pricing, ITS strategies for freeways and arterials, and vanpool, telecommuting, ridesharing, and transit pass programs. All of these will contribute to shifts in travel demand for a given scenario. [[CalculatePolicyVmt](https://github.com/visioneval/VisionEval/wiki/VERPAT-Modules-and-Outputs#calculatepolicyvmt)].  
+    Calculate Scenario Travel Demand - The average daily VMT for each household can be adjusted based on changes in growth patterns by place type, changes in auto operating cost, changes in road lane miles or transit revenue miles for any scenario. There are also a series of policy assumptions that can contribute to changes in VMT: pricing such as VMT charges or parking pricing, ITS strategies for freeways and arterials, and vanpool, telecommuting, ridesharing, and transit pass programs. All of these will contribute to shifts in travel demand for a given scenario. [[CalculatePolicyVmt](https://github.com/visioneval/VisionEval/wiki/VERPAT-Modules-and-Outputs#calculatepolicyvmt)].  
 
 Performance metrics are calculated in the [VEReports package](https://github.com/visioneval/VisionEval/tree/master/sources/modules/VEReports).  The other impacts that are produced for a given scenario include environment and energy impacts greenhouse gas (GHG) emissions and fuel consumption), financial and economic impacts (highway and transit infrastructure costs, transit operating costs, and traveler costs), regional accessibility, and community impacts (livability and public health indicators).
 

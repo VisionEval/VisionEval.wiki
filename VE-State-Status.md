@@ -22,7 +22,7 @@ With the corrections, the multi-Azone, multi-Marea tests run successfully.
 ## Bzone Synthesis: Synthesizing Zones with Activity Density, Diversity, and Destination Accessibility Characteristics
 ### October 1, 2018
 **NOTE: THE DOCUMENTATION REFERRED TO IN THE STATUS REPORT HAS BEEN REPLACED. A COPY HAS BEEN RETAINED IN THE INST/MODULE_DOCS DIRECTORY OF THE VESIMLANDUSE MODULE. PLEASE REFER TO DOCUMENTATION EXPLAINED IN NEXT STATUS UPDATE FOR CURRENT DOCUMENTATION**
-Methods have been developed for synthesizing Bzones in urbanized areas, allocating the numbers of households and jobs in each, and attributing each with activity density, diversity, and destination accessibility characteristics. Documentation of the methods is included in a new **VESimHouseholds** directory of the **modules** directory in the **develop** branch. Here is the [link](https://github.com/gregorbj/VisionEval/blob/develop/sources/modules/VESimLandUse/analyze_3Ds.html). You will need to download the file to view it. To do so, right-click on the **Download** button and then click on the **Save link as...** menu choice to download the file to your computer. Then open the file. It is a web page so when you double click on it, it will open in your web browser. I have opened an issue [#204](https://github.com/gregorbj/VisionEval/issues/204) that you can use to comment on the method.
+Methods have been developed for synthesizing Bzones in urbanized areas, allocating the numbers of households and jobs in each, and attributing each with activity density, diversity, and destination accessibility characteristics. Documentation of the methods is included in a new **VESimHouseholds** directory of the **modules** directory in the **develop** branch. Here is the [link](https://github.com/visioneval/VisionEval/blob/develop/sources/modules/VESimLandUse/analyze_3Ds.html). You will need to download the file to view it. To do so, right-click on the **Download** button and then click on the **Save link as...** menu choice to download the file to your computer. Then open the file. It is a web page so when you double click on it, it will open in your web browser. I have opened an issue [#204](https://github.com/gregorbj/VisionEval/issues/204) that you can use to comment on the method.
 
 ## VE-State Bzone Synthesis, documentation, and testing
 ### December 1, 2018
@@ -32,7 +32,7 @@ A standardized approach to module documentation has been developed and a *docume
 
 Documentation has been added for all the VE-RSPM and VE-State modules except for those in the VETravelPerformance package. The easiest way to read the documentation is to do so on GitHub. Navigate to the package of interest in the **develop** branch of the repository. The documentation is in the `inst/module_docs` directory. For example, following is the location for documentation of modules in the VESimHouseholds package:
 
-https://github.com/gregorbj/VisionEval/tree/develop/sources/modules/VESimHouseholds/inst/module_docs
+https://github.com/visioneval/VisionEval/tree/develop/sources/modules/VESimHouseholds/inst/module_docs
 
 There is a documentation file for each module in the package. The module documentation file name is the module name with as `.md` suffix. Click on this and GitHub will show the documentation neatly formatted with embedded text, tables and figures.
 
@@ -41,11 +41,11 @@ VE-RSPM used the DevType data item (Urban, Rural) in a number of modules. This d
 
 #### Create a VESimLandUseData Package
 The data for estimating the models for synthesizing Bzones is large and time intensive to produce. Because of this, the process of aggregating and processing the data have be relegated to its own package. You can read the documentation at the following link:
-https://github.com/gregorbj/VisionEval/blob/develop/sources/modules/VESimLandUseData/inst/module_docs/MakeSimBzoneEstDataset.md
+https://github.com/visioneval/VisionEval/blob/develop/sources/modules/VESimLandUseData/inst/module_docs/MakeSimBzoneEstDataset.md
 
 #### Estimating the models for synthesizing Bzones
 The Bzone synthesis process is quite involved and is informed by a number of models that are estimated from the dataset described above. The `CreateSimBzoneModels` module estimates and documents these models. You can read the documentation at the following link:
-https://github.com/gregorbj/VisionEval/blob/develop/sources/modules/VESimLandUse/inst/module_docs/CreateSimBzoneModels.md
+https://github.com/visioneval/VisionEval/blob/develop/sources/modules/VESimLandUse/inst/module_docs/CreateSimBzoneModels.md
 
 It is possible that the models for allocating employment to sectors (retail, service, other) may be dropped. Employment by sector is only used for the purpose of calculating an entropy measure of land use mixing. It has proven challenging to write a function to implement these models that won't come across some conditions that cause failure. Since the only purpose of this process is to calculate an entropy measure, it may be easier and more failure proof to calculate the entropy measure for the model estimation dataset and then estimate a model to calculate the entropy measure.
 
@@ -83,4 +83,46 @@ The new system puts the test resources and outputs (defs, inputs, datastore) in 
 
 All the VE-State inputs to date are in the `Test_Data/VE-State` directory. As work progresses on VE-State, this is how testing will be handled. Conversion of VE-RSPM testing is yet to be done.
 
+## Changes to VETravelPerformance package and visioneval framework code
+### January 30, 2019
 
+Modules in the VETravelPerformance package were reworked to support VE-State. In addition, documentation was added for all modules. The framework code was changed to support 'soft' references to modules that are called and datasets that are loaded from other packages.
+
+#### Changes of VETravelPerformance package modules
+
+Documentation in the standard module documentation format developed for VE has been added to all the modules. This is an important addition because several of the modules are complex and would be difficult to understand without documentation. in the source package this documentation is contained in the 'inst/module_docs' directory. In the installed package it is in the 'module_docs' directory of the package. All of the documentation files are in markdown format. The name of a module documentation file is the name of the module concatenated with the '.md' suffix.
+
+A new 'CalculateRoadDvmt' module replaces the 'CalculateBaseRoadDvmt' and 'CalculateFutureRoadDvmt' modules. The new module checks whether the model is being run for the base or 'future' year and performs the appropriate calculations. This this will make it easier for users to set up a model run script. Also, the 'CalculateFutureRoadDvmt' name can add to confusion because the model can be run for past years as well. For example, the Oregon DOT runs the model for 1990 because the basis for Oregon's GHG reduction goals is 1990.
+
+Code in several modules was changed in several places to recognize and respond to the "None" marea name. VE code requires all azones to have an associated marea, even for azones that do not include an urbanized area. The marea name for azones that don't include an urbanized area must be "None". The code uses this name to determine what calculations to perform and what values to expect. For example, when the marea is "None" then the values of "LocType" will only be "Rural" or "Town" and the urban area congestion model will not be run.
+
+The structure of some of the input files were changed and additions to data checks were made. The key DVMT input files are the 'region_base_year_dvmt.csv' and 'marea_base_year_dmvt.csv' files. The 'region_base_year_dvmt.csv' file is used to identify a state (by postal code), the basis for growing heavy truck DVMT (population or income), a base year region total DVMT, and the basis for growing commercial service vehicle (i.e. commercial light-duty vehicle) DVMT (household DVMT, population, or income). The 'marea_base_year_dvmt. csv' file is used to identify an urbanized area name (must be consistent with list, see Initialize module documentation), the light-duty vehicle DVMT on urbanized area roads, and the heavy truck DVMT on urbanized area roads. The modules offer several alternatives for calculating roadway DVMT to support VE-State and VE-RSPM modules. For the region heavy truck DVMT, the user can specify a value or may specify the state. In the latter case, the model will use data from Highway Statistics (per capita values) to calculate a base year region heavy truck DVMT from the base year population and the per capita value. In the case of a VE-RSPM model, it is better not to use the state per capita heavy truck value because that may be unrepresentative. The region value should be input or if it is not, the value is calculated from the marea values. The marea values may be input, or alternately the name(s) of urbanized areas corresponding to the marea(s) are provided. If an urbanized area name is provided, per capita values calculated from Highway Statistics are used. The documentation for the 'Initialize' module lists all the urbanized areas for which data area included.
+
+The modules recognize rural speeds and congestion as well as urban speeds and congestion. For each household, the average speed and congestion effects are determined by the proportions of their DVMT that are on rural and urban roads. The 'CalculateRoadDvmt' module has a very simple function for doing this. Refer to the module documentation for more information.
+
+#### Changes to the VE framework code
+
+The VE framework code has been modified to enable 'soft' references in addition to 'hard' references to modules and package datasets. At times it is necessary for a module to call another module or to use a dataset from a different package to do some calculations. Previously module calls (identified in Call specifications) accessing package datasets had to have 'hard' references. The module call or package dataset had to be reference by package and module (or dataset name) using the standard R syntax 'PackageName::ModuleName' or 'PackageName::DatsetName'. This causes problems for referring to different packages that contain the modules or datasets. For example, the user may have different VEPowertrainsAndFuels packages for different vehicle powertrain scenarios (e.g. ZEV standards vs. CAFE standards). With hard referencing, there can only be a VEPowertainsAndFuels scenario. With soft referencing, the module only needs to reference the module name or the dataset name. The visioneval code finds the package which contains the module/dataset in the list of packages used in the model. This list is included in the 'RequiredVEPackages' parameter in the 'run_parameters.json' file. Now users can have as many different VEPowertrainsAndFuels packages as they want to represent different vehicle powertrain futures. For example, ODOT has a VEPowertrainsAndFuelsAP20180302 package as a business-as-usual scenario and a VEPowertrainsAndFuelsSTSRec2017 package as an alternative which assumes more adoption of advanced vehicle powertrains. Switching to 'soft' references enables users to maintain different versions of packages and makes it easier for module developers to create improved versions of packages that will work with the VE model system.
+
+## VE-State is Complete
+### February 21, 2019
+
+All the modules for VE-State have been completed and tested. Three packages have been created to house the modules that are used in VE-State instead of the modules used in VE-RSPM. 
+* The VESimLandUseData package joins Smart Location Database, Census, and National Transit Database data and sets it up to be used in model estimation
+* The VESimLandUse package contains the following modules that synthesize Bzones from Azone and Marea characteristics and attribute them with a variety of characteristics. The model estimations are contained and documented in the CreateSimBzoneModels.R script. Documentation of the models is [here.](https://github.com/visioneval/VisionEval/blob/ve_rspm_state/sources/modules/VESimLandUse/inst/module_docs/CreateSimBzoneModels.md). Other modules in the package are:
+  - CreateSimBzones
+  - SimulateHousing
+  - SimulateEmployment
+  - Simulate4DMeasures
+  - SimulateUrbanMixMeasure
+  - AssignCarSvcAvailability
+  - AssignDemandManagement
+  - AssignParkingRestrictions
+* The VESimTransportSupply is almost a copy of the VETransportSupply. The difference is that the Bzone transit accessibility measure is modeled rather than an input. We should consider whether it would be good to merge these in the future and allow VE-RSPM models to simulate transit accessibility. This would however require some other changes to the VELandUse package.
+
+A [VE-State model](https://github.com/visioneval/VisionEval/tree/ve_rspm_state/sources/models/VE-State) has been created and tested that it runs successfully.
+
+The VE-State code now resides in the ve_rspm_state branch of the repository. It will be merged into the develop and master branches.
+
+### March 2, 2019
+The VE-State model has been merged into the develop and master branches, and a result, has been released.

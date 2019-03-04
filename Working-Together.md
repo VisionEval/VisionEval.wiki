@@ -12,6 +12,4 @@
   - The repository administrator handles the pull request and makes sure to also update related resources such as the wiki, documentation, issues, release notes, etc.
 
 ## Website Workflow
-  - The [website](http://VisionEval.org) is on the gh-pages branch so it is rendered by GitHub instead of being displayed in raw form
-  - This branch is not tested and updated separately from the core (master, develop) resources
-  - Eventually we may update the Travis build process to (test) and push the website off of develop, but for now they are just separate
+  - The [website](http://VisionEval.org) is in the https://github.com/VisionEval/visioneval.github.io repository.

@@ -27,13 +27,15 @@ For more, see [[VERPAT Modules and Outputs | VERPAT-Modules-and-Outputs]].
 ### VERPAT Objectives
 
 RPAT is a tool for evaluating the impact of various smart growth policies. RPAT is designed to be a high-level evaluation at a regional scale that can bridge the distance between evaluating smart growth policies during a regional visioning process and evaluating smart growth policies at a project or alternative level in a regional transportation plan. RPAT evaluates policy scenarios to identify the most promising policies that could be further tested using a more detailed project-level tool. Currently, RPAT can provide information on the following changes in the regional system:
- Built Environment – changes to the urban form (proportion of population and employment living in mixed-use areas, transit-oriented developments, or rural/greenfield areas)
- Travel Demand – changes in population demographics (age structure), changes in personal income, changes in firms by size or industry, relative amounts of development occurring in urban core, close-in communities, suburban or rural areas, urban core, auto and light truck proportions by year, and induced demand
- Transportation Supply – amounts of regional transit service, amounts of freeway and arterial capacity
- Policies – pricing (vehicle miles traveled charges or parking pricing programs), intelligent transportation system (ITS) strategies for freeways and arterials, demand management (vanpool, telecommuting, ridesharing, and transit pass programs)
+
+- Built Environment - changes to the urban form (proportion of population and employment living in mixed-use areas, transit-oriented developments, or rural/greenfield areas)
+- Travel Demand - changes in population demographics (age structure), changes in personal income, changes in firms by size or industry, relative amounts of development occurring in urban core, close-in communities, suburban or rural areas, urban core, auto and light truck proportions by year, and induced demand
+- Transportation Supply - amounts of regional transit service, amounts of freeway and arterial capacity
+- Policies - pricing (vehicle miles traveled charges or parking pricing programs), intelligent transportation system (ITS) strategies for freeways and arterials, demand management (vanpool, telecommuting, ridesharing, and transit pass programs)
 RPAT is designed to evaluate regions, which can be a multi-county metropolitan region. It distinguishes between population and employment living/working in the urban core, close-in communities, suburban and rural/greenfield areas based on densities, diversity in land uses, street design or intersection densities, job accessibility by auto, distances to transit stops, and connectivity of the street system.
 The intended audience for RPAT is regional decision-makers and land use and transportation planners involved in the development and evaluation of transportation and land use policies and who need to conduct scenario planning to evaluate smart growth policies and determine their impact on travel demand. RPAT was designed to address as many of the limitations identified in the research as possible and to provide a tool that filled a gap in the set of available tools. The relationships in the RPAT tool were based upon the background research conducted for the SHRP 2 C16 project. RPAT is designed to allow the evaluation of a wide range of policies and combination of policies in a consistent framework quickly and easily so that promising smart growth strategies can be
-USER’S
+
+USER'S
 GUIDE
 AASHTO
 Rapid Policy Assessment Tool Documentation
@@ -45,7 +47,7 @@ identified and pursued in the land use and transportation planning processes. RP
  Policies – pricing (vehicle miles traveled charges or parking pricing programs), intelligent transportation system (ITS) strategies for freeways and arterials, demand management (vanpool, telecommuting, ridesharing, and transit pass programs)
 RPAT is designed to evaluate regions, which can be a multi-county metropolitan region. It distinguishes between population and employment living/working in the urban core, close-in communities, suburban and rural/greenfield areas based on densities, diversity in land uses, street design or intersection densities, job accessibility by auto, distances to transit stops, and connectivity of the street system.
 The intended audience for RPAT is regional decision-makers and land use and transportation planners involved in the development and evaluation of transportation and land use policies and who need to conduct scenario planning to evaluate smart growth policies and determine their impact on travel demand. RPAT was designed to address as many of the limitations identified in the research as possible and to provide a tool that filled a gap in the set of available tools. The relationships in the RPAT tool were based upon the background research conducted for the SHRP 2 C16 project. RPAT is designed to allow the evaluation of a wide range of policies and combination of policies in a consistent framework quickly and easily so that promising smart growth strategies can be
-USER’S
+USERS
 GUIDE
 AASHTO
 Rapid Policy Assessment Tool Documentation

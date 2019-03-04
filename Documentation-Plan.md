@@ -20,7 +20,7 @@ Documentation for VisionEval should adopt the following principles:
 -   Cross-referencing rather than copying of information
 -   Drill down to obtain more detail
 -   Open sharing philosophy
--   Clean documentation without clutter based on differing audiences’
+-   Clean documentation without clutter based on differing audiences'
 
 **Terminology**:
 For the purposes of this Documentation Plan, the following terms and groupings are used:
@@ -72,18 +72,18 @@ This category encompasses everyone who might contribute code or concepts to main
 
 **Researcher:** interested in using VisionEval to test a research hypothesis. Should be familiar with all aspects of being a model applier and if needed, should also have skills associated with model developer. In addition, a researcher will be interested in research questions of interest to society that can be addressed with VisionEval as well as data that may help develop and support new modules. Also interested in materials that enable use of VisionEval in curriculum/classroom settings. Also interested in materials that enable use of VisionEval in curriculum/classroom settings.
 
-**Framework Developer:** A “super-developer” able to alter VisionEval core code, uses an advanced understanding of the R programming language, the VisionEval framework, and VisionEval contribution guidelines, governance, and roadmap in order to progress the state of the VisionEval framework for the benefit of all.
+**Framework Developer:** A 'super-developer' able to alter VisionEval core code, uses an advanced understanding of the R programming language, the VisionEval framework, and VisionEval contribution guidelines, governance, and roadmap in order to progress the state of the VisionEval framework for the benefit of all.
 
 # Situational Needs
 
-This section lists information needs or questions organized by situations and ordered from general (general knowledge) to specific (narrow audiences). Table 1 shows how each of these situations (rows) likely maps to each audience (columns). Each cross-section mapping or “point of information”, highlighted in the table should be easily accessible from a *Primary VisionEval Venue*, which is discussed in the next section.
+This section lists information needs or questions organized by situations and ordered from general (general knowledge) to specific (narrow audiences). Table 1 shows how each of these situations (rows) likely maps to each audience (columns). Each cross-section mapping or 'point of information”, highlighted in the table should be easily accessible from a *Primary VisionEval Venue*, which is discussed in the next section.
 
 > Each of these information needs or questions should be
 addressed within one click of entering into a Primary VisionEval Venue
 
 Table 1. Situational needs fall out of mapping of audiences to situations
 
- . | **Policy/Project Mgr** |  **User**  | **Super User** | **Developer** | **Researcher** | **Fmwk Dev’r** | **Agency Mgr**
+ . | **Policy/Project Mgr** |  **User**  | **Super User** | **Developer** | **Researcher** | **Fmwk Dev'r** | **Agency Mgr**
 --- | :---: | :---: | :---: | :---: | :---: | :---: | ---
 Awareness | :red_circle: | :red_circle: | :black_circle: |:black_circle: |:black_circle: |:black_circle: |:black_circle: |
 Consider | :red_circle: | :red_circle: | :white_circle: |:white_circle: |:black_circle: |:white_circle: |:white_circle: |
@@ -92,7 +92,7 @@ Using GUI  | :white_circle: | :black_circle: | :red_circle: |:black_circle: |:bl
 Using API  | :white_circle: | :white_circle: | :black_circle: |:red_circle: |:black_circle: |:black_circle: |:black_circle: |
 Developing | :white_circle: | :white_circle: | :white_circle: |:black_circle: |:red_circle: |:black_circle: |:black_circle: |
 Research| :white_circle: | :white_circle: | :white_circle: |:white_circle: |:white_circle: |:red_circle: |:white_circle: |
-Framework Dev’t| :white_circle: | :white_circle: | :white_circle: |:white_circle: |:white_circle: |:white_circle: |:white_circle: |
+Framework Dev't| :white_circle: | :white_circle: | :white_circle: |:white_circle: |:white_circle: |:white_circle: |:white_circle: |
 
 
 ## A. Awareness
@@ -106,13 +106,13 @@ Strategically placed and widely available promotional materials will raise aware
 -   How can results support policy conversations?
 -   How is VisionEval different from other models that are in our agency toolbox?
 -   Tool credibility. Why should they trust it. Who is behind it and who uses it.
--   High level information on how does one “use VisionEval”?
+-   High level information on how does one 'use VisionEval”?
     -   What is it going to cost me?
     -   What data do I need?
     -   What staff do I need or who do I hire?
 
 > #### Recommendation:   
-To the extent possible, references to previous frameworks in the VisionEval history should be scrubbed from any ‘primary’ descriptions so as to avoid confusion for new audiences.
+To the extent possible, references to previous frameworks in the VisionEval history should be scrubbed from any ‘primary' descriptions so as to avoid confusion for new audiences.
 
 ## B. Consideration / Evaluation
 
@@ -157,7 +157,7 @@ When a project is underway and the model applier sits down to start using Vision
 -   How do they clean and setup input data?
 -   How do they set up a VisionEval run? What model definition files do they need to create and how do they go about creating them? How dothey develop a model run script? What settings should be selected
  when and why?
--   What are typical troubleshooting tactics, and if those don’t work how do they get help?
+-   What are typical troubleshooting tactics, and if those don't work how do they get help?
 -   Quick reference on terminology and definitions
 
 This documentation should focus on the how to use VisionEval with graphical user interfaces (GUI) rather than running code via the command line.  Documentation should include plenty of screen-shots.
@@ -219,7 +219,7 @@ In addition to all the information needed under Developing Modules, Packages, an
 This section describes where various forms of documentation should be aggregated in order to be easily accessed by various audiences. Each venue should have one-click access to material used by its primary audience and also reference other venues.
 
 ## Focus Development / Limit Documentation Sprawl
-One of the challenges facing the VisionEval project is the multiple channels of funding and development that have contributed to or are currently contributing to its development and use. In order to focus attention and resources, the Primary VisionEval Framework Projects should identify and commit to using a finite “stack” of Primary Documentation Venues and limit the addition of information sprawl beyond them. Exceptions to this strategy may include information that is required to be hosted from another site (i.e., conference proceedings, local agency projects or guidelines).
+One of the challenges facing the VisionEval project is the multiple channels of funding and development that have contributed to or are currently contributing to its development and use. In order to focus attention and resources, the Primary VisionEval Framework Projects should identify and commit to using a finite 'stack' of Primary Documentation Venues and limit the addition of information sprawl beyond them. Exceptions to this strategy may include information that is required to be hosted from another site (i.e., conference proceedings, local agency projects or guidelines).
 
 VisionEval documentation should be disseminated via the following Primary Documentation Venues:
 
@@ -245,16 +245,16 @@ Developing | | Provide information specific to the agency, but redirect to visio
 
 ### Retirement of and redirection from previous venues
 
-To limit confusion, each VisionEval Predecessor Model should clearly identify that future focus and development has migrated from that model to the VisionEval framework. Currently, it seems as though they are being actively developed and maintained since they don't have a redirect to VisionEval (from project website and their github code), which causes confusion that they are “competing” projects.
+To limit confusion, each VisionEval Predecessor Model should clearly identify that future focus and development has migrated from that model to the VisionEval framework. Currently, it seems as though they are being actively developed and maintained since they don't have a redirect to VisionEval (from project website and their github code), which causes confusion that they are 'competing” projects.
 
 > #### Recommendation  
 Each predecessor project should clearly direct users to the appropriate VisionEval resource and very clearly indicate its replacement via a statement such as "RPAT is now transitioning to VisionEval. Please refer to VisionEval project for all information post RPAT version X."
 
-Additionally, when models with similar capabilities are developed within the VisionEval framework, they should have separate identities in order to limit confusion and clearly identify the differences. A google search of “VisionEval RSPM” could easily direct an unknowing user to the retired RSPM website, but a name akin to “VisionEval - Regional” would not. For now, using a VE-RSPM as a single word is clear enough.
+Additionally, when models with similar capabilities are developed within the VisionEval framework, they should have separate identities in order to limit confusion and clearly identify the differences. A google search of 'VisionEval RSPM” could easily direct an unknowing user to the retired RSPM website, but a name akin to 'VisionEval - Regional” would not. For now, using a VE-RSPM as a single word is clear enough.
 
 ## Responsibilities and Maintenance
 
-Each Venue should have a responsible party, a support team, and a plan to make sure all information and links are up-to-date. Table 3 shows a suggested schedule of these responsibilities, although most of the cells are yet to be determined pending decisions made in the VisionEval pooled fund shared management plan.  Any plans will also need to decide access/editing rights to the website content. Development and version progression will likely require a more frequent update schedule for development and user’s guides whereas more broad information about the framework will change less frequently.
+Each Venue should have a responsible party, a support team, and a plan to make sure all information and links are up-to-date. Table 3 shows a suggested schedule of these responsibilities, although most of the cells are yet to be determined pending decisions made in the VisionEval pooled fund shared management plan.  Any plans will also need to decide access/editing rights to the website content. Development and version progression will likely require a more frequent update schedule for development and user's guides whereas more broad information about the framework will change less frequently.
 
 Table 3. Mapping of Primary Documentation Venues to Maintenance
 Schedules
@@ -268,21 +268,21 @@ Schedules
 Agency website | respective agency | respective agency | quarterly
 Case studies | TBD | TBD | annual
 
-Each maintenance interval should include updates and highlights, testing of any ‘how-tos’ with any software changes, testing links, and taking down old and outdated information.
+Each maintenance interval should include updates and highlights, testing of any ‘how-tos' with any software changes, testing links, and taking down old and outdated information.
 
 ## Documentation versus Outreach
 
-The focus of this Documentation Plan is on the organization and content of venues under the purview of the VisionEval Project; however, in the case of the ‘awareness’ objective, a significant amount of outreach and integration with other documentation is a prerequisite to getting the right traffic at our destinations.
+The focus of this Documentation Plan is on the organization and content of venues under the purview of the VisionEval Project; however, in the case of the ‘awareness' objective, a significant amount of outreach and integration with other documentation is a prerequisite to getting the right traffic at our destinations.
 
 **Outreach Chanel A** :arrow_lower_right:  
 **Outreach Chanel B** :arrow_right:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  **Primary "Awareness" VisionEval Venue**  
 **Outreach Chanel C** :arrow_upper_right:
 
-The focus of the outreach facet of the documentation plan will be on what people should see once they seek VisionEval out as well as having tidy summaries and bites of information “at the ready” should there be an opportunity to add VisionEval to a related information channel. In all cases, it should strive to drive interested parties back to a VisionEval Primary Venue. A partial list of potential channels is provided below, but should be more fully addressed through an outreach plan.
+The focus of the outreach facet of the documentation plan will be on what people should see once they seek VisionEval out as well as having tidy summaries and bites of information 'at the ready” should there be an opportunity to add VisionEval to a related information channel. In all cases, it should strive to drive interested parties back to a VisionEval Primary Venue. A partial list of potential channels is provided below, but should be more fully addressed through an outreach plan.
 
 Potential awareness channels:
 
--   [*North American City Transportation Officials*](https://nacto.org/), American Planning Association,[*American Association of State Transportation Official*](http://aashto.org)s, [*Transportation Research Board*](http://trb.org), [*Institute of TransportationEngineers*](http://ite.org), [*Women’s Transportation Seminar*](http://wtsinternational.org), [*RPA*](http://www.rpa.org/), [*SPAN*](http://www.scenarioplanning.io/), University Transportation Center Conferences
+-   [*North American City Transportation Officials*](https://nacto.org/), American Planning Association,[*American Association of State Transportation Official*](http://aashto.org)s, [*Transportation Research Board*](http://trb.org), [*Institute of TransportationEngineers*](http://ite.org), [*Women's Transportation Seminar*](http://wtsinternational.org), [*RPA*](http://www.rpa.org/), [*SPAN*](http://www.scenarioplanning.io/), University Transportation Center Conferences
 -   Magazine articles in [*Governing*](http://www.governing.com/), [*TR News*](http://www.trb.org/Publications/PubsTRNewsMagazine.aspx), [*ITE Journal*](http://www.nxtbook.com/ygsreprints/ITE/G86608_ITE_Jan2018), and [*Planning*](https://www.planning.org/planning/)
 -   Website articles like [*Planitizen*](https://www.planetizen.com/) or [*Streetsblog*](http://streetsblog.org)
 -   Podcasts like [*Streetsblog*](https://usa.streetsblog.org/category/special-features/podcast/)
@@ -310,7 +310,7 @@ Proposed products are discussed in the following situational groups:
 2.	using VisionEval, and   
 3.	developing VisionEval.  
 
-Each documentation “product” is denoted by a :large_blue_diamond: symbol although in the end the content of many various products may be combined together.
+Each documentation 'product” is denoted by a :large_blue_diamond: symbol although in the end the content of many various products may be combined together.
 
 ## 1 - Awareness, Consideration and Model Application Planning Oriented Documentation
 
@@ -321,7 +321,7 @@ Each documentation “product” is denoted by a :large_blue_diamond: symbol alt
 - How can results support policy conversations?
 - How is VisionEval different from other models that are in our agency toolbox?
 - Tool credibility. Why should they trust it.  Who is behind it and who uses it.
-- High-level information on how one “uses VisionEval”
+- High-level information on how one 'uses VisionEval”
 
 **Consideration Situation**: The Splash Page should directly address the interests and needs of the consideration situation where it intersects with the awareness situation, but save more in-depth reading for material that is directly linked from it.  Specifically, the Splash Page should address:
 - How VisionEval supports planning process
@@ -337,7 +337,7 @@ Each documentation “product” is denoted by a :large_blue_diamond: symbol alt
 
 **Model Application Planning Situation**: The Splash Page should direct an individual to the appropriate resources for model application planning, but not clutter the page by directly addressing them.  
 
-- Link to “VisionEval in a Nutshell” which addresses most of their needs.
+- Link to 'VisionEval in a Nutshell” which addresses most of their needs.
  - Prerequisites
  - Overview main components, and how it works
  - Specific data needs and where one typically finds them
@@ -347,22 +347,22 @@ Each documentation “product” is denoted by a :large_blue_diamond: symbol alt
  - best practices and case studies that they can follow or learn from
  - Resources to connect with others who are using VisionEval to get their assistance/opinions
 
- The content should be crisp, quickly consumable, and not littered with unnecessary detail. Page design should be modern, mobile-ready web design of full-bleed graphics and a scroll-down with small menu selections shown in top-right corner.  Top-level menu options should include: users-guide, get-started, and about.  Additionally, a github logo somewhere in the top header should let developers know to “click there”.
+ The content should be crisp, quickly consumable, and not littered with unnecessary detail. Page design should be modern, mobile-ready web design of full-bleed graphics and a scroll-down with small menu selections shown in top-right corner.  Top-level menu options should include: users-guide, get-started, and about.  Additionally, a github logo somewhere in the top header should let developers know to 'click there”.
 
 Suggested content ordering is:
-1.    **What it is? What can it be used to evaluate?** Top headline should have a full-bleed graphic, the byline “Exploring  Tomorrow Today” and state what VisionEval does in less than two sentences in words that mean something to a city official. Message can be further supplemented with short video (Volpe’s 5-min video).
+1.    **What it is? What can it be used to evaluate?** Top headline should have a full-bleed graphic, the byline 'Exploring  Tomorrow Today” and state what VisionEval does in less than two sentences in words that mean something to a city official. Message can be further supplemented with short video (Volpe's 5-min video).
 2.   **How can results support policy conversations and the planning process?** Three (or so) short case studies (see below) representing different use case typologies should be listed with click-thrus available to a full description with graphics that could be printed out if desired. Quotes from agencies could be listed under the headlines, if applicable.
 3.   Key Products, such as the web-based interactive Scenario Viewer could be included to, Place Type Tool, Curriculum guide that further share value of specific case studies and underscore other valued uses of the tools. To highlight these products, a short couple minute video might be needed to provide context.
 4.    **How VisionEval compares with other tools in their toolbox.**  High level description of how VisionEval would fit into an existing toolbox/why it is different, using graphics.  Some of this content already exists (RSPM vs Other Models. other models.docx being best example), but it need to be shortened, crisped, and re-aligned to VisionEval rather than any of the predecessor models.
-5.   **Tool credibility.** A collection of logos from agencies and companies that VisionEval is “used and supported by”.  This is not to show official endorsement or investment; rather, it is to show that there are a lot of agencies working with it.
-6.   **High-level information on how one “uses VisionEval”.** A diagram of “how it works” to use VisionEval from a manager’s perspective using graphics to show different stages including hiring consultants/using existing technical team, data development, developing and testing scenarios, and evaluating the results.  This section should answer high-level questions like what it costs, data requirements, time requirements, and staff needs.  It should also link to one to two longer, in-depth case studies (see below).
-7.   **Tool credibility.** To add even more “trustworthiness”, a select list of peer-reviewed references, project awards, with a link to more (e.g., peer review, sensitivity tests).  It should also point to pooled fund investment and code acceptance/review team process.
+5.   **Tool credibility.** A collection of logos from agencies and companies that VisionEval is 'used and supported by'.  This is not to show official endorsement or investment; rather, it is to show that there are a lot of agencies working with it.
+6.   **High-level information on how one 'uses VisionEval'.** A diagram of 'how it works' to use VisionEval from a manager's perspective using graphics to show different stages including hiring consultants/using existing technical team, data development, developing and testing scenarios, and evaluating the results.  This section should answer high-level questions like what it costs, data requirements, time requirements, and staff needs.  It should also link to one to two longer, in-depth case studies (see below).
+7.   **Tool credibility.** To add even more 'trustworthiness”, a select list of peer-reviewed references, project awards, with a link to more (e.g., peer review, sensitivity tests).  It should also point to pooled fund investment and code acceptance/review team process.
 8.   Track interested parties through an email list sign up form.  
 9.   Links to:  
   - About VisionEval
   - Pitch Deck + Tear Sheet
   - VisionEval in a Nutshell
-  - User’s Guide  
+  - User's Guide  
   - Developer Documentation
   - Resources for Assistance
 
@@ -384,14 +384,14 @@ Example: [*http://visioneval.org/about/*](http://visioneval.org/about/)
 
 ### :large_blue_diamond: Tear Sheet
 
-The purpose of the Tear Sheet is to have something you can “hand” to somebody to generate awareness.
+The purpose of the Tear Sheet is to have something you can 'hand” to somebody to generate awareness.
 
 **Awareness**: The Tear Sheet should touch on all the needs for the Awareness situation, but in an abbreviated fashion necessitated by the format.  These include:  
  - What it is. What can it be used to evaluate?
  - How can results support policy conversations?
  - How is VisionEval different from other models that are in our agency toolbox?
  - Tool credibility. Why should they trust it.  Who is behind it and who uses it.
- - High-level information on how one “uses VisionEval”
+ - High-level information on how one 'uses VisionEval”
 
  This is something that can be printed and brought to conferences or printed out to bring to a meeting.  Content should be a summary of content on visioneval.org Splash Page and should be a downloadable PDF linked to from the main Splash Page.  This should be updated whenever the Splash Page content is updated.  
 
@@ -405,7 +405,7 @@ The purpose of the Tear Sheet is to have something you can “hand” to somebod
  - How can results support policy conversations?
  - How is VisionEval different from other models that are in our agency toolbox?
  - Tool credibility. Why should they trust it.  Who is behind it and who uses it.
- - High-level information on how one “uses VisionEval”
+ - High-level information on how one 'uses VisionEval'
 
 A short (5 - 10 slide) presentation deck that summarizes the information on the landing page. This can be used as source material for anyone giving a VisionEval presentation or would be used in meetings discussing the potential use of VisionEval. Creating a standard set of 5-10 slides that are routinely updated will ensure the message of what VisionEval is remains crisp, and up-to-date while reducing redundant work.
 
@@ -420,7 +420,7 @@ The purpose of these hypothetical use cases or short case studies is to show wha
 **Consideration Situation**: The short case studies should also touch on the following need for the Consideration situation.
  - Best practices and case studies highlighting value, how VisionEval supports planning process (e.g. structures planning conversations; quantifies adopted plans).
 
-They can be real case studies (if they exist), case studies from predecessor frameworks that could be easily implemented in VisionEval, or hypothetical case studies based on capabilities. These should be short – no longer than a few paragraphs and a few photos. Content for each use case should follow a standard template and include: (1) how tool supported policy conversation, provided value, influenced decision (2) a comparison to other tools that were considered and (3) a rough trade-off calculation on time/precision/money/data requirements that makes VisionEval a competitive/useful tool. Cases should be reviewed no less than every year to make sure they are accurate and cover all the framework capabilities.
+They can be real case studies (if they exist), case studies from predecessor frameworks that could be easily implemented in VisionEval, or hypothetical case studies based on capabilities. These should be short -- no longer than a few paragraphs and a few photos. Content for each use case should follow a standard template and include: (1) how tool supported policy conversation, provided value, influenced decision (2) a comparison to other tools that were considered and (3) a rough trade-off calculation on time/precision/money/data requirements that makes VisionEval a competitive/useful tool. Cases should be reviewed no less than every year to make sure they are accurate and cover all the framework capabilities.
 
 *Examples*: VisionEval capabilities handout from the August 2016 Peer Exchange (`VisionEval Capabilities_20160817.pdf`) is a good start for defining what they should focus on. Volpe has also developed [*RPAT pilot Case Studies*](https://planningtools.transportation.org/560/resources.html) including those for FHWA newsletter articles that might be used as a template for what to include. A more technical example of these can be found at [*Use Cases from R Open-Sci*](https://ropensci.org/usecases/).
 
@@ -443,7 +443,7 @@ Full case studies should be their own page on visioneval.org, but formatted in o
 
 The user-oriented set of documentation takes over after an agency decides that it will be using VisionEval and needs documentation on how best to implement and use it.  The primary audience should be a basic user, with the needs super users and contributors addressed while remaining accessible to the semi-technical manager.
 
-The User’s Guide content should be divided into components which will be accessed from different stages and points in time:
+The User's Guide content should be divided into components which will be accessed from different stages and points in time:
 
 1.  Project Planning: what to expect and what to prepare for
 2.  VisionEval in a Nutshell
@@ -465,27 +465,27 @@ Content should be centered around the website: visioneval.org/user, which would 
 
 The user documentation should have the following features:
 -   Can be easily updated when relevant software is updated, but backward-rollable to view documentation for any version (i.e. VueJS.org.
--   Toggle between GUI-based and code-based descriptions and  instructions to enable more advanced users to access more features, but not alienate users who are more comfortable pointing and clicking; be able to drill down as far as you want, but top-level framing should be similar to Appendix 2 in the [*RSPM User’s  Guide.*](http://www.oregon.gov/ODOT/Planning/Documents/Oregon-Strategic-Assessment-RSPM-Users-Guide.pdf)
+-   Toggle between GUI-based and code-based descriptions and  instructions to enable more advanced users to access more features, but not alienate users who are more comfortable pointing and clicking; be able to drill down as far as you want, but top-level framing should be similar to Appendix 2 in the [*RSPM User's  Guide.*](http://www.oregon.gov/ODOT/Planning/Documents/Oregon-Strategic-Assessment-RSPM-Users-Guide.pdf)
 -   Toggle between models, but uses reusable content blocks where models are the same
 -   Version-controllable
 
 Some good examples of user guides include:
 
 -   [*AstroPy*](http://www.astropy.org/index.html) has clear links at the top of the page, including for how to get help. The /documentation section is well organized at the higher-levels, although content in each item is hit-or miss.
--   [*VueJS*](https://vuejs.org/v2/guide/) has a great user’s guide which can be rolled back to view various versions.
+-   [*VueJS*](https://vuejs.org/v2/guide/) has a great user's guide which can be rolled back to view various versions.
 -   [*SWIM 2*](http://www.oregon.gov/ODOT/Planning/Documents/Oregon-Strategic-Assessment-RSPM-Users-Guide.pdf)
 -   [*RSPM*](http://www.oregon.gov/ODOT/Planning/Documents/Oregon-Strategic-Assessment-RSPM-Users-Guide.pdf)
 -   Geography presentation (`VisionEval_Geog.pptx`).
 
 Useful online documentation format examples include:
 -   [*Atom Flight  Manual*](http://flight-manual.atom.io/using-atom/sections/atom-packages/), [*built using  Atlas*](http://blog.atom.io/2016/03/24/the-new-and-improved-flight-manual.html) and [*Nanoc*](http://nanoc.ws)
--   [*Hitchiker’s Guide to   Python*](http://docs.python-guide.org/en/latest/), using SPHINX and ReSTructured text
+-   [*Hitchiker's Guide to   Python*](http://docs.python-guide.org/en/latest/), using SPHINX and ReSTructured text
 -   [*VueJS.org*](https://vuejs.org/v2/guide/) using vueJS
 -   [*Stripe*](http://p)
 -   [*Atlas, using Atlas*](http://docs.atlas.oreilly.com/)
 
 ### :large_blue_diamond: Project Planning: What to expect and prepare for
-The project planning component should primarily address the Semi-Technical Manager’s needs during the Planning for Model Application situation, but should also be read by VisionEval users to provide background.
+The project planning component should primarily address the Semi-Technical Manager's needs during the Planning for Model Application situation, but should also be read by VisionEval users to provide background.
 
 **Planning for Model Application Situation**: The project planning component should specifically address the following concerns of an individual planning for a model application:
 -   Prerequisites and preparation
@@ -512,7 +512,7 @@ VisionEval in a Nutshell should be a less than half day (20 to 30 pages) read ab
 -   Specific data needs and where one typically finds them
 -   Understanding of which modules and inputs have an effect on outcomes they are concerned with
 
-As a prologue to the more step-by-step components of the User’s Guide, this product should focus on new users be able to be read top-to bottom rather than as a reference or as a how-to document (i.e., the “background reading” before a classroom assignment). A potential outline for this component of the user’s guide is as follows:
+As a prologue to the more step-by-step components of the User's Guide, this product should focus on new users be able to be read top-to bottom rather than as a reference or as a how-to document (i.e., the 'background reading” before a classroom assignment). A potential outline for this component of the user's guide is as follows:
 
 1.  Where VisionEval fits in the planning process  
     a.  Comparison with other tools (e.g., strategic planning, level of detail, policy breadth)  
@@ -535,7 +535,7 @@ Guides should be what you have on your screen or in your hand when you are ready
 -  How do they install VisionEval and get it running with example data?  
 -  How do they clean and setup input data?  
 -  How do they set up a VisionEval run? What model definition files do they need to create and how do they go about creating them? How do they develop a model run script? What settings should be selected when and why?  
--  What are typical troubleshooting tactics, and if those don’t work how do they get help?  
+-  What are typical troubleshooting tactics, and if those don't work how do they get help?  
 
 **Development and Research Situation**: In addition to the interests as a User, individuals in Developer and Researcher situations will be interested in the following information from the guides:
 -  Theories, assumptions, and data the models, packages, and modules are based on.  
@@ -552,7 +552,8 @@ Guides should be togglable between the basic and advanced users as well a differ
 Guides will be customized for each model, using reusable content blocks when possible.
 
 #### :large_blue_diamond: Getting Started Guide
-This guide walks a user through installation and a tour of both the GUI (Basic User) or API (Advanced User) for using VisionEval to run a model.  Ideally the guide would be accompanied by an example model dataset (see data under product #3).  Definitions and standards should be noted (e.g., basics on common input formats, geography definitions, etc.).  Some content oriented towards Advanced Users currently exists in the [*VisionEval wiki*](https://github.com/visioneval/VisionEval/wiki/Getting-Started), but should be augmented to use the example model and integrated into the User Guide venue.  Over time, this guide should also be augmented to include a troubleshooting section to aid users through commonly encountered problems when setting it up for the first time.  
+
+This guide walks a user through installation and a tour of both the GUI (Basic User) or API (Advanced User) for using VisionEval to run a model.  Ideally the guide would be accompanied by an example model dataset (see data under product #3).  Definitions and standards should be noted (e.g., basics on common input formats, geography definitions, etc.).  Some content oriented towards Advanced Users currently exists in the [*VisionEval wiki*](https://github.com/visioneval/VisionEval/wiki/Getting-Started), but should be augmented to use the example model and integrated into the User Guide venue.  Over time, this guide should also be augmented to include a troubleshooting section to aid users through commonly encountered problems when setting it up for the first time.  
 
 #### :large_blue_diamond: Data + Parameter Guide
 This guide should walk through input data acquisition, cleaning, and formatting that could easily be used as a template.  It should include common and practical tests of data validity, best practices as well as helpful guidance about where to source data.  For example default vehicle inputs that might be standardized reflecting Federal CAFE vs. CA-led states vehicle programs, or low carbon fuel programs, or reasonable biking diversion ranges, or converting transit funding into transit estimated service inputs. The data guide also walks through the datastore and how it is organized and queried.  This guide will also reference outside tools where appropriate such as the [*PlaceTypes USA*](https://github.com/gregorbj/Placetypes_USA) tool.
@@ -607,7 +608,7 @@ The developer site should be the main entry point and point of organization for 
 -  Contribution guidelines  
 -  Framework software documentation  
 
-One of the main challenges will be organizing developer documentation from potentially many Github repositories that could exist for not only the VisionEval Framework, but supporting packages and other materials as well. For that reason, we suggest creating a web landing page as a central point rather than using a wiki within a specific GitHub repository. This does not preclude the content from living in a GitHub wiki linked to from a webpage, but using a separate, version-controlled webpage gives much greater flexibility in how content is viewed and updated and allows for a better user-experience for documenting multiple versions. In some cases (such as a VisionEval development roadmap) this flexibility isn’t required and thus transitioning to a webpage from wiki is not necessary.
+One of the main challenges will be organizing developer documentation from potentially many Github repositories that could exist for not only the VisionEval Framework, but supporting packages and other materials as well. For that reason, we suggest creating a web landing page as a central point rather than using a wiki within a specific GitHub repository. This does not preclude the content from living in a GitHub wiki linked to from a webpage, but using a separate, version-controlled webpage gives much greater flexibility in how content is viewed and updated and allows for a better user-experience for documenting multiple versions. In some cases (such as a VisionEval development roadmap) this flexibility isn't required and thus transitioning to a webpage from wiki is not necessary.
 
 The current [*VisionEval Framework webpage*](http://visioneval.org) is a good start. It is based in Jeykyll and links to developer information contained in the VisionEval wiki. The following is a list of suggested content that is directly linked to from the page:
 
@@ -632,7 +633,7 @@ The current [*VisionEval Framework webpage*](http://visioneval.org) is a good st
 Each of these items is discussed in more detail below.
 
 ### :large_blue_diamond: Repository README.md
-Even though similar content will be available in the User’s Guide and other points of entry, the GitHub Read Me (currently in the .md / markdown format) should have at a minimum:
+Even though similar content will be available in the User's Guide and other points of entry, the GitHub Read Me (currently in the .md / markdown format) should have at a minimum:
 
 -   Purpose of code and framework
 -   Links to main website properties
@@ -642,13 +643,14 @@ Even though similar content will be available in the User’s Guide and other po
 -   [*Changelog*](http://keepachangelog.com) of methods and inputs/outputs since since last code version
 
 ### :large_blue_diamond: Quick Start
+
 Developer Setup instructions are for the most part already documented in the [*Quick Start wiki*](https://github.com/visioneval/VisionEval/wiki/Getting-Started), but should be reframed to make sure developers are installing from Github clones.
 
 ### :large_blue_diamond: Development Principles and Design
 The current [*System Design Document*](https://github.com/visioneval/VisionEval/blob/master/api/model_system_design.md) does an excellent job, but should be strengthened by referring to an example model that uses a small dataset that can be used throughout all the documentation, the Package Template, and datastore API. Some of this content can be re-used from the user's guide and should, similar to the user's-guide be multidimensional across versions.
 
 ### :large_blue_diamond: Package and Module Organization
-This needs to be fully documented in order to aid people adding to existing packages or translating from predecessor software packages, we should create a mapping of modules to packages – both existing and planned. Ideally this would happen through an interactive web application and would be universally sensitive to various versions of the framework, models, and packages. The user or module developer would be able to:
+This needs to be fully documented in order to aid people adding to existing packages or translating from predecessor software packages, we should create a mapping of modules to packages -- both existing and planned. Ideally this would happen through an interactive web application and would be universally sensitive to various versions of the framework, models, and packages. The user or module developer would be able to:
 
 -   Query individual modules to learn about inputs it needs, data that needs to be retrieved from the datastore, what modules produce the needed datasets, what the module saves to the datastore.
 -   Search on datasets using registered names and also using keywords. This search would provide into on the datasets, what modules use them, and what modules produce them.
@@ -659,20 +661,24 @@ This needs to be fully documented in order to aid people adding to existing pack
 This page contains a list of all the content a new contributor should review, thus this is somewhat a rehash of that.
 
 #### :large_blue_diamond: Contribution Process
+
 This document that tells you how to contribute. The [*Contribution Criteria*](https://github.com/visioneval/VisionEval/wiki/Contribution-Review-Criteria), [*Review Team Charter,*](https://github.com/visioneval/VisionEval/wiki/Review-Team-Charter) and [*Working Together*](https://github.com/visioneval/VisionEval/wiki/Working-Together) pages contain sufficient content, but one has to read a lot in order to understand the basics from the perspective of a potential outside contributor. The following friendly suggestions try to remedy this:
 
--   Make “working together” the central document and include diagrams about the repository structure that are currently in the Review Team Charter and add information about governance and variety of teams and projects.
+-   Make 'working together' the central document and include diagrams about the repository structure that are currently in the Review Team Charter and add information about governance and variety of teams and projects.
 -   Rename Contribution Criteria to Contribution Process and frame it as a step-by-step process.
--   Git branching and versioning can be in its own document. Suggest adding “squash and merge” as a default for merging pull requests
+-   Git branching and versioning can be in its own document. Suggest adding 'squash and merge” as a default for merging pull requests
 
 #### :large_blue_diamond: Testing Guide
-Most of the content exists in the [*Testing framework*](https://github.com/visioneval/VisionEval/wiki/Automated-Testing) wiki entry, which has a fairly comprehensive discussion about the testing that is done on the framework itself and the user interface. Additional content is needed in order to document the desired structure and tests for supporting packages and how to implement regression testing with the test dataset.
+
+Most of the content exists in the [*Testing framework*](https://github.com/gregorbj/VisionEval/wiki/Automated-Testing) wiki entry, which has a fairly comprehensive discussion about the testing that is done on the framework itself and the user interface. Additional content is needed in order to document the desired structure and tests for supporting packages and how to implement regression testing with the test dataset.
 
 #### :large_blue_diamond: Test Dataset
 There needs to be a VisionEval Test Dataset small enough to store in the GitHub repository for a model (i.e. RSPM). It can be used for doing regression tests as well as understanding how the model works through the various vignettes.
 
 #### :large_blue_diamond: Development Roadmap
+
 The current [development roadmap](https://github.com/visioneval/VisionEval/wiki/Development-Roadmap)* is fairly comprehensive, but will need to be updated based on migration to the new organizational home and projects that are going to be pursued by the Pooled Fund.
+
 
 ### :large_blue_diamond: Development Vignettes
 Three types of vignette guides would be useful:
@@ -683,21 +689,22 @@ Three types of vignette guides would be useful:
 ### References
 
 #### :large_blue_diamond: Style Guide  
-The [Style Guide](https://github.com/visioneval/VisionEval/blob/master/api/Coding_Guidelines.md) is comprehensive, but should be shortened to be more consumable. In particular, a “not that, but this” table at the top would be helpful to have at the top of the document.
+
+The [Style Guide](https://github.com/visioneval/VisionEval/blob/master/api/Coding_Guidelines.md) is comprehensive, but should be shortened to be more consumable. In particular, a 'not that, but this' table at the top would be helpful to have at the top of the document.
 
 #### :large_blue_diamond: API Functions Reference
 This is an exhaustive list of all the API functions, as [*currently exists.*](https://github.com/visioneval/VisionEval/blob/master/api/functions_summary.md)
 
 #### :large_blue_diamond: API Cheat Sheet
 This does not currently exist, but should include a list
-of useful methods within the VisionEval API and examples of how to use them. If deemed useful enough, this could also be formatted into a downloadable “cheat sheet”. This would be a compliment to the complete API documentation of each function which currently exists.
+of useful methods within the VisionEval API and examples of how to use them. If deemed useful enough, this could also be formatted into a downloadable 'cheat sheet'. This would be a compliment to the complete API documentation of each function which currently exists.
 
 # Priorities
 VisionEval has had a strong start on documentation geared towards developers, so the priority for documentation needs to shift to getting basic coverage for awareness and user situations.
 
 ## Applier Audience
 
-1.  **User’s Guides**.  Start by outlining the various Guides. Design the framework so the Basic (less-technical) User audience sees less-technical documentation (e.g., RSPM User Guide appendix 2), but Advanced Users can drill down as much as possible into the actual code, which should be as self-documenting as possible. Contributors (including ODOT and consultants) can begin populating the VisionEval Guides with what we know today; with the understanding that some things will change in forthcoming versions.
+1.  **User's Guides**.  Start by outlining the various Guides. Design the framework so the Basic (less-technical) User audience sees less-technical documentation (e.g., RSPM User Guide appendix 2), but Advanced Users can drill down as much as possible into the actual code, which should be as self-documenting as possible. Contributors (including ODOT and consultants) can begin populating the VisionEval Guides with what we know today; with the understanding that some things will change in forthcoming versions.
 2.  **VE in a Nutshell**. This high-level read from a user perspective could built on content in the *RSPM Quick Summary document* and would include a good explanation of the strategic planning model and inputs and a table of influencing factors and key differences between VE and other tools.
 
 ## Developer Audience

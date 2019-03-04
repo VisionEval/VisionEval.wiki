@@ -101,6 +101,7 @@ The **deflators.csv** file defines the annual deflator values, such as the consu
 The "geography.csv" file describes all of the geographic relationships for the model and the names of geographic entities in a [CSV-formatted](https://en.wikipedia.org/wiki/Comma-separated_values) text file. **Azone**, **Bzone**, and **Marea** should remain consistent with the input data. The format of the file is as follows:
 
 | [Azone](https://github.com/visioneval/VisionEval/blob/master/api/model_system_design.md#62-model-geography) | [Bzone](https://github.com/visioneval/VisionEval/blob/master/api/model_system_design.md#62-model-geography) | [Czone](https://github.com/visioneval/VisionEval/blob/master/api/model_system_design.md#62-model-geography) | [Marea](https://github.com/visioneval/VisionEval/blob/master/api/model_system_design.md#62-model-geography) |
+
 | :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
 |                          Multnomah                           |                             Rur                              |                              NA                              |                          Multnomah                           |
 |                          Multnomah                           |                            Sub_R                             |                              NA                              |                          Multnomah                           |
@@ -316,6 +317,7 @@ The user should change the input files described here.
 ### bzone_pop_emp_prop.csv
 
 **Population and Jobs by Place Type**: This file contains the distribution of  population and employment among the 13 place types for base and future year. See [this](https://github.com/visioneval/VisionEval/wiki/VERPAT-Inputs-and-Outputs#geocsv) explanation for more infomation regarding place types. Each column, for each year, must sum to one (1). It is acceptable to have no land use (i.e. a value of 0) in certain categories.
+
    The yearly TAZ employment and population totals were summed by the 13 place type and then scaled to total one for both employment and population. The allocation of growth between the base and the future years in population and employment to each of the 13 place types is captured by the rows containing future years. The discussion of the population and jobs by place type input above describes how to allocate existing land use to the 13 place types. A similar approach can be used to allocate expected growth from spatial planning resources such as TAZ or Census Block Group level forecasts to the place types.
    Here is a snapshot of the file:
 
@@ -390,7 +392,7 @@ The user should change the input files described here.
    - **n1000_3**: 2,500 to 4, 999 Employees
    - **n1000_4**: Over 5,000 employees
 
-   While the county field is required to be present, the business synthesis process does not require a meaningful value and therefore users may simply enter “region”. The consistency in the naming of the "region" should be maintained across all the files that contains the label *"county"* or *"Geo"*. It is also not necessary to use such detailed NAICS categories if those are not available; the current business synthesis model and subsequent models do not use this level of detail (although future versions of the model may) – at minimum, the number of establishments for all employment types can be provided by size category. Regions with significant employment in industries such as government and public administration that are not covered by the CBP may need to add records to the file that cover this type of employment to more accurately match employment totals in their region. The two additional fields contained in the file are:
+   While the county field is required to be present, the business synthesis process does not require a meaningful value and therefore users may simply enter 'region'. The consistency in the naming of the "region" should be maintained across all the files that contains the label *"county"* or *"Geo"*. It is also not necessary to use such detailed NAICS categories if those are not available; the current business synthesis model and subsequent models do not use this level of detail (although future versions of the model may) – at minimum, the number of establishments for all employment types can be provided by size category. Regions with significant employment in industries such as government and public administration that are not covered by the CBP may need to add records to the file that cover this type of employment to more accurately match employment totals in their region. The two additional fields contained in the file are:
 
    - **emp**: Total number of employees
    - **est**: Total number of establishments

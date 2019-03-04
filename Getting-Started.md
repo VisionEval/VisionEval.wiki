@@ -18,7 +18,8 @@ The [repository](https://github.com/visioneval/VisionEval) is organized into two
   - If working with an R install without write access to its library folder (like ODOT), first change your library location to a write accessible location.  See `help('.libPaths')`.
 
 ## Running VE Models
-There are multiple ways to run VisionEval models.  VisionEval models can be run via the command line or via the GUI, and can be run for one scenario or multiple scenarios in parallel.  Results can be viewed in tabular form or with the interactive VEScenarioViewer.  This repository contains two complete example models - VERPAT and VERSPM.
+
+There are multiple ways to run VisionEval models.  VisionEval models can be run via the command line or via the GUI, and can be run for one scenario or multiple scenarios in parallel.  Results can be viewed in tabular form or with the interactive VEScenarioViewer.  This repository contains three complete example models - VERPA, VERSPM, and VEState.
 
 ### Running VERPAT or VERSPM from the R command line
   1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/visioneval/VisionEval/archive/master.zip) for download.
@@ -34,12 +35,16 @@ source("run_model.R")
 full_path = "your/path/to/VisionEval/sources/models/VERSPM/Test1"
 setwd(full_path)
 source("run_model.R")
+#VEState
+full_path = "your/path/to/VisionEval/sources/models/VE-State"
+setwd(full_path)
+source("run_model.R")
 ```
   3. See the VERPAT [tutorial](https://github.com/visioneval/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) for more information.
 
-### Running VEGUI to then run VERPAT or VERSPM
+### Running VEGUI to then run a model
   1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/visioneval/VisionEval/archive/master.zip) for download.
-  1. Start R and run the following commands:
+  2. Start R and run the following commands:
 
 ```
 library("shiny")
@@ -48,12 +53,12 @@ setwd(full_path)
 runApp('../VEGUI')
 ```
   3. VEGUI should launch in your browser
-  4. Click "Select Scenario Script" and navigate to the VERPAT or VERSPM run_model.R script in your local repository
+  4. Click "Select Scenario Script" and navigate to the VERPAT, VERSPM, or VEState run_model.R script in your local repository
   5. Click "Run" and then "Run Model" to run the model
   3. See the VERPAT [tutorial](https://github.com/visioneval/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) for more information.
 
-### Running Multiple Scenarios of VERPAT or VERSPM
-  1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/visioneval/VisionEval/archive/master.zip) for download.
+### Running Multiple Scenarios of a Model
+  1. Git clone this repository to your computer in order to get the example models.  A zipped version of the repository is available [here](https://github.com/gregorbj/VisionEval/archive/master.zip) for download.
   2. Start R and run the following commands, which run _hundreds of scenarios in parallel for a number of hours_:
 
 ```
@@ -68,16 +73,16 @@ setwd(full_path)
 source("run_model.R")
 ```
   3. Explore the relationship between input scenarios and results using VEScenarioViewer.  Try the interactive [VERPAT](http://gregorbj.github.io/VisionEval/sources/VEScenarioViewer/verpat.html) and [VERSPM](http://gregorbj.github.io/VisionEval/sources/VEScenarioViewer/verspm.html) examples scenario viewers (visualizers).
-  3. See the VERPAT [tutorial](https://github.com/visioneval/VisionEval/wiki/VERPAT-Tutorial-Multiple-Scenarios) for more information.
+  4. See the VERPAT [tutorial](https://github.com/visioneval/VisionEval/wiki/VERPAT-Tutorial-Multiple-Scenarios) for more information.
 
 ## Develop Branch
 
 The current release version of VisionEval is on the **master** branch.  The current development version is on
-the **develop** branch.  When working on develop (or a branch other than master), make sure to install the correct branch version of the packages and to use the branch example data.  To download, install, and test the develop branch resources, do the following:
+the **development** branch.  When working on develop (or a branch other than master), make sure to install the correct branch version of the packages and to use the branch example data.  To download, install, and test the develop branch resources, do the following:
   1. Git clone (i.e. copy) the develop branch to your computer. 
   ```
   git clone --branch develop --depth 1 git@github.com:visioneval/VisionEval.git 
   ```
   2. Run the same R commands above
 
-A zipped version of the develop branch is available [here](https://github.com/visioneval/VisionEval/archive/develop.zip).
+A zipped version of the develop branch is available [here](https://github.com/visioneval/VisionEval/archive/development.zip).
