@@ -6,6 +6,8 @@ VisionEval is a programming framework for disaggregate strategic planning models
 ### Getting Started
 Start with the [[Getting Started|Getting-Started]] page, the description of the [[VE Models|VisionEval-Models]], and the [[VERPAT Tutorial|VERPAT-Tutorial-Overview]].  Model developers should also review the [[Developer Orientation|Developer-Orientation]] page.
 
+[**Releases** of VisionEval are available here](https://github.com/VisionEval/VisionEval/releases).
+
 ### Contributions
 
 When considering contributing to VisionEval, start by reviewing the [Goals and Objectives](Goals-and-Objectives-of-VisionEval-Model-System) page and the [Contribution Review Criteria](https://github.com/visioneval/VisionEval/wiki/Contribution-Review-Criteria).  In addition, the [Working Together](Working-Together) page describes how we use version control and our test system, and the [Automated Testing](Automated-Testing) describes our test setup in more detail. Our [Development Roadmap](Development-Roadmap) should also be reviewed. 
