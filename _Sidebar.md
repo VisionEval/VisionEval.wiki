@@ -10,6 +10,18 @@
   - [[Multiple Scenarios | VERPAT-Tutorial-Multiple-Scenarios]]
   - [[Performance Metrics | VERPAT-Tutorial-Performance-Metrics]]
   - [[VERPAT Inputs and Outputs|VERPAT-Inputs-and-Outputs]]
+- [VERSPM Tutorial](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Main.md)
+  - [VE-RSPM Model Description](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Model_Overview.md)
+  - [Running the Model](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Running_VERSPM.md)
+  - [Inputs and Parameters](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Inputs_and_Parameters.md)
+  - [Modules & Outputs](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md)
+  - [Performance Metrics](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Performance.md)
+- VE-RSPM Training
+  - [March 2019 Training Notes](https://github.com/gregorbj/VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md) & Slides [slides PDF]
+  - VE-RSPM Quick Schematic [prework PDF]
+  - VE-RSPM Inputs by Geography (VE-State version) [2 prework PDFs]
+  - VE-RSPM File Summary [prework XLS]
+
 - [[Developer Orientation|Developer-Orientation]]
 
 ### Software Management
