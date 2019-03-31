@@ -17,10 +17,12 @@
   - [Modules & Outputs](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md)
   - [Performance Metrics](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Performance.md)
 - VE-RSPM Training
-  - [March 2019 Training Notes](https://github.com/gregorbj/VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md) & Slides [slides PDF]
-  - VE-RSPM Quick Schematic [prework PDF]
-  - VE-RSPM Inputs by Geography (VE-State version) [2 prework PDFs]
-  - VE-RSPM File Summary [prework XLS]
+  - [March 2019 Training Notes](https://github.com/gregorbj/VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md)
+  - [Presentation slides](VERSPM-Training/VE-RSPM Training_Draft Slides 3-15-19.pdf)
+  - [VE-RSPM Quick Schematic](VERSPM-Training/VE_Schematic_20180918_v5.pdf)
+  - [VE-RSPM Inputs by Geography](VERSPM-Training/VE-RSPM_Inputs_by_Geo.pdf)
+  - [VE-RSPM File Summary](VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx)
+  - [VE-State Inputs by Geography](VERSPM-Training/VE-State_Inputs_by_Geo.pdf)
 
 - [[Developer Orientation|Developer-Orientation]]
 
