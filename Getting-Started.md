@@ -76,7 +76,9 @@ runApp('../VEGUI')
   3. VEGUI should launch in your browser
   4. Click "Select Scenario Script" and navigate to the VERPAT, VERSPM, or VEState run_model.R script in your local repository
   5. Click "Run" and then "Run Model" to run the model
-  3. See the VERPAT [tutorial](https://github.com/visioneval/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) for more information.
+  6. See the VERPAT [tutorial](https://github.com/visioneval/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) for more information.
+
+**Note: VEGUI works best using parallel processing** but some Windows machines have problems due to lack of administrator access to open ports.  In that case, set `planType = "sequential"` in `your/path/to/VisionEval/sources/VEGUI/global.R`.  
 
 ### Running Multiple Scenarios of a Model
 
@@ -98,6 +100,8 @@ full_path = "your/path/to/VisionEval/sources/models/VERSPM_Scenarios"
 setwd(full_path)
 source("run_model.R")
 ```
+**Note: To run these using multiple processors**, be sure to specify `planType = "multiprocess"` in the `run_model.R` script.  Some Windows machines have problems with the parallel processing due to lack of administrator access to open ports.  In that case, set `planType = "sequential"`.  
+
   3. Explore the relationship between input scenarios and results using VEScenarioViewer.  Try the interactive [VERPAT](http://gregorbj.github.io/VisionEval/sources/VEScenarioViewer/verpat.html) and [VERSPM](http://gregorbj.github.io/VisionEval/sources/VEScenarioViewer/verspm.html) examples scenario viewers (visualizers).
   4. See the VERPAT [tutorial](https://github.com/visioneval/VisionEval/wiki/VERPAT-Tutorial-Multiple-Scenarios) for more information.
 

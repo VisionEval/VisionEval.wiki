@@ -108,8 +108,9 @@ The VE framework code has been modified to enable 'soft' references in addition 
 ### February 21, 2019
 
 All the modules for VE-State have been completed and tested. Three packages have been created to house the modules that are used in VE-State instead of the modules used in VE-RSPM. 
-* The VESimLandUseData package joins Smart Location Database, Census, and National Transit Database data and sets it up to be used in model estimation
-* The VESimLandUse package contains the following modules that synthesize Bzones from Azone and Marea characteristics and attribute them with a variety of characteristics. The model estimations are contained and documented in the CreateSimBzoneModels.R script. Documentation of the models is [here.](https://github.com/visioneval/VisionEval/blob/ve_rspm_state/sources/modules/VESimLandUse/inst/module_docs/CreateSimBzoneModels.md). Other modules in the package are:
+* The VESimLandUseData package joins Smart Location Database, Census, and National Transit Database data and sets it up to be used in model estimation. Documentation of the models is [here](https://github.com/visioneval/VisionEval/blob/master/sources/modules/VESimLandUseData/inst/module_docs/MakeSimBzoneEstDataset.md).
+* The VESimLandUse package contains the following modules that synthesize Bzones from Azone and Marea characteristics and attribute them with a variety of characteristics. The model estimations are contained and documented in the CreateSimBzoneModels.R script. Documentation of the models starts [here](https://github.com/visioneval/VisionEval/blob/master/sources/modules/VESimLandUse/inst/module_docs/CreateSimBzoneModels.md). 
+Other modules in the package are:
   - CreateSimBzones
   - SimulateHousing
   - SimulateEmployment
@@ -118,11 +119,39 @@ All the modules for VE-State have been completed and tested. Three packages have
   - AssignCarSvcAvailability
   - AssignDemandManagement
   - AssignParkingRestrictions
-* The VESimTransportSupply is almost a copy of the VETransportSupply. The difference is that the Bzone transit accessibility measure is modeled rather than an input. We should consider whether it would be good to merge these in the future and allow VE-RSPM models to simulate transit accessibility. This would however require some other changes to the VELandUse package.
 
-A [VE-State model](https://github.com/visioneval/VisionEval/tree/ve_rspm_state/sources/models/VE-State) has been created and tested that it runs successfully.
+* The VESimTransportSupply is almost a copy of the VETransportSupply. The difference is that the Bzone transit accessibility measure is modeled rather than an input. Documentation of the models is[here.](https://github.com/visioneval/VisionEval/blob/master/sources/modules/VESimTransportSupply/inst/module_docs/SimulateTransitService.md) and [here.](https://github.com/visioneval/VisionEval/blob/master/sources/modules/VESimTransportSupply/inst/module_docs/SimulateRoadMiles.md)
 
-The VE-State code now resides in the ve_rspm_state branch of the repository. It will be merged into the develop and master branches.
+### March 2019
 
-### March 2, 2019
-The VE-State model has been merged into the develop and master branches, and a result, has been released.
+The VE-State code now resides in the master branch of the repository. It will be merged into the develop and master branches.
+
+A [VE-State model](https://github.com/visioneval/VisionEval/tree/master/sources/models/VE-State/inputs) has been created and tested that it runs successfully. An installer is available [VisionEval download page.](https://visioneval.org/category/3download.html) Note:  The pilot test dataset was mocked-up and should not be used beyond the tests for this project. 
+
+Documentation of VE-State inputs includes:
+  - VE-RSPM Quick Schematic (short handout on VE-RSPM steps; applies to VE-State with minor differences)
+  - File Summary (non-Bzone VE-RSPM files are typically inputs for both models VE-State specific files are included at the end,) 
+  - VE-State Inputs by geography (quick summary, insightful to contrast with VE-RSPM list)
+  - The March 2019 Training Notes covers key points about VE-RSPM methods and inputs (household, car service, light and heavy duty freight). In particular, it summarizes key VE-RSPM changes relative to GreenSTEP code (Section 2) and approach to Calibration & Validation (Section 10). 
+
+**Potential Future VE-State Updates:**
+
+  - VE-State Tutorials/Training plan. Develop VE-State Tutorials, as extension of VE-RSPM with broader geography and different/more simple inputs. Include list of inputs/outputs. Provide guidance on data sources, best practices, and defaults, where possible.  Plan & execute VE-State  training. Case studies of state applications (including real-world input files) noting what policy Qs were answered, how the models are supported and maintained within the agency.  A better explanation of the various geography definitions with examples (Azone, Bzone, Marea, LocType, place type - area & development types, region), including a complex area with multiple interacting Mareas.
+  - Testing. Successful real-world application of VE-State covering a range of Marea conditions (e.g., test in smaller urban areas, in addition to the 9 larger areas documented), and sensitivity tests compared to literature review expectations. Test if GreenSTEP income-auto-ownership relationship issues that MdDOT found, is improved under improved VE-State methods (see discussion [here](https://github.com/visioneval/VisionEval/wiki/VE-State-July-Meeting#questions-from-kickoff)).
+  - **Tool Integration.** 
+  - Develop Place Types tool ([PlaceTypes_USA](https://github.com/gregorbj/Placetypes_USA) utilizing blockgroup-based 2010 EPA SLD dataset) to assist with land use inputs and scenarios, as well as envisioning other relevant policy actions (e.g., parking coverage).
+  - Facilitate linking VisionEval with agency's existing synthetic population datasets (base & future year)(eg. create a VEPopGenImporter module)
+  - Apply VE-State simBzone code to create RPAT bzone geography to make RPAT fully modular with the other VE Tools. Capture expanded VE-RPAT functionality (e.g., safety  metrics, broader TDM inputs)
+  - Implement EERPAT in VE-State and capture expanded EERPAT functionality (eg. commodity flow/FAF forecasts)
+  - **Code.** 
+  - Consider merging VESimTransportSupply with VETransportSupply; This would  allow VE-RSPM models to simulate transit accessibility if more detail was provided. This would however require some other changes to the VELandUse package; notably assigning development types and area types to Bzones.  
+  - In simBzone methods, Marea controls could be shifted to Azone controls if fit to SLD data was found to be better.  Such efforts are facilitated by the availability of the VESimLandUseData package. 
+  - In the future VE-RSPM upgrade to multi-model model, any considerations needed for VE-State use of those modules should be considered.
+  - **Method/Input updates.** 
+  - **Input Detail.** Identify and allow more detailed VE-RSPM inputs where agencies have available statewide data (e.g., transit accessibility average by MArea, employment forecast by type).
+  - **Intercity Commute.** VE-State randomly assigns workers to jobs within their Azone (VE-RSPM uses gravity model) for rural or town jobs, as well as to other Azones in the Marea for urban jobs. Might consider 'outOfAzone' if can provide commute distances (e.g. LEHD).  Might consider using place types to better relate job location to residence location.
+  - **Diversity.**  Estimation of activity diversity as a function of density was the weakest of the VE-State simLandUse estimated D values.  Consider alternative methods or additional inputs to improve this calculation. 
+  - **TransitD.** Current VE-State code scales transit accessibility to be in-line with regional transit levels (see [here](https://github.com/visioneval/VisionEval/blob/master/sources/modules/VESimLandUse/inst/module_docs/CreateSimBzoneModels.md#model-transit-accessibility-d4c)). This is important for input consistency, but locks the scenario into the historical mix of coverage vs. frequency.  Future upgrades could seek a way to enable users to change that mix while still remaining consistent with regional service levels.
+  - **DesignD.** More guidance on the user input of adjustments to 2010 DesignD average could be developed (see [here](https://github.com/visioneval/VisionEval/blob/master/sources/modules/VESimLandUse/inst/module_docs/CreateSimBzoneModels.md#model-pedestrian-oriented-network-design-d3bpo4)), including values of different metropolitan areas, and/or sensitivity testing of the impact of this measure.
+
+The VE-State pilot project is now closed. A special thank you to our Oversight Team for keeping with us in this VE-State Pilot project. The Team was represented by staff from FHWA (EERPAT & VE Pooled fund), Volpe, Oregon DOT, Maryland DOT/Baltimore Met Council, WSDOT, Cambridge Systematics, RSG, and Oregon Systems Analytics.
