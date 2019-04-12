@@ -42,3 +42,11 @@
   - [[Oct Meeting|VEState-October-Meeting]]
   - [[Dec Meeting|VEState-December-Meeting]]
   - [[Status|VE-State-Status]]
+
+### Review Committee
+ - [[Review Team Charter|Review-Team-Charter]]
+ - [[Meeting #1]]
+ - [[Meeting #2]]
+ - [[Meeting #3 Example Contribution]]
+ - [[Example Review|Example-Review]]
+ - [Governance Best Practices](http://htmlpreview.github.io/?https://github.com/VisionEval/OSwhitepaper/blob/master/VEwhitepaper.html)
