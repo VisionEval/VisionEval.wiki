@@ -22,8 +22,8 @@ These checks that are built into the framework software make it possible to impl
 ## UI Testing
 VEGUI is an application that allows a user to run various VisionEval models. VEGUI is tested using shinytest to ensure its functionality and its usability. Multiple test scripts are written to test different functionalities. Following is a list of tests currently implemented:
 
-- [open_test](https://github.com/visioneval/VisionEval/blob/develop/sources/VEGUI/tests/opentest.R): Checks if VEGUI opens and closes without any glitch,
-- [run_verpat_model_test](https://github.com/visioneval/VisionEval/blob/develop/sources/VEGUI/tests/run_verpat_model_test.R): Checks if VEGUI opens, runs a VERPAT model, collects all the results, and closes properly.
+- [open_test](https://github.com/VisionEval/VisionEval/blob/develop/sources/VEGUI/tests/opentest.R): Checks if VEGUI opens and closes without any glitch,
+- [run_verpat_model_test](https://github.com/VisionEval/VisionEval/blob/develop/sources/VEGUI/tests/run_verpat_model_test.R): Checks if VEGUI opens, runs a VERPAT model, collects all the results, and closes properly.
 
 A test requires a set of expected results (images or json) to make comparisons and draw conclusions. A test is successful if it finishes. A failed test will prompt the user with the differences compared to the expected results.
 The main test script [run_vegui_test](https://github.com/visioneval/VisionEval/blob/develop/sources/VEGUI/run_vegui_test.R) serves has a host and makes call to all the aforementioned tests.
@@ -46,5 +46,5 @@ The following steps describe a process to create a new test and/or the expected 
     - TYPE=module (either module or model)
     - DEPENDS=VE2001NHTS,VESimHouseholds (list of packages required to run this module or model)
     
-  - The build logs, which are helpful when errors happen, are [here](https://travis-ci.org/visioneval/VisionEval/builds/)
-  - VE testing with Travis makes use of [caching](https://docs.travis-ci.com/user/caching/) due to Travis' [job time limit](https://docs.travis-ci.com/user/customizing-the-build#Build-Timeouts).  In order for all the jobs to complete within the time limit, installation of the package dependencies need to be done from the cache (rather than from source).  To re-build the caches, first remove the tests from the Travis script and then commit the modified script.  After the caches have been built, revert the change, and then re-commit.  This will ensure the second commit, which includes all the tests, uses the cached packages, and therefore has sufficient time to complete.
+  - The build logs, which are helpful when errors happen, are [here](https://travis-ci.org/VisionEval/VisionEval/builds/)
+  - VE testing with Travis makes use of [caching](https://docs.travis-ci.com/user/caching/) due to Travis' [job time limit](https://docs.travis-ci.com/user/customizing-the-build#Build-Timeouts).  In order for all the jobs to complete within the time limit, installation of the package dependencies need to be done from the cache (rather than from source).  The caches are built in the first stage of the tests, and then modules are built and tested using the cached contents.
