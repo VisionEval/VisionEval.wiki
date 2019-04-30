@@ -29,7 +29,7 @@ Models consist of a set sequence of modules called in a run script. A model is f
 ### Graphical User Interface and Scenario Viewer
 A GUI and scenario viewer (outputs visualizer) that works for the VE models has also been developed.  The GUI and scenario viewer support setting up, running, and viewing multiple scenarios.
   - [VEGUI](https://github.com/visioneval/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model)
-  - VEScenarioViewer for [VERPAT](http://gregorbj.github.io/VisionEval/sources/VEScenarioViewer/verpat.html) and [VERSPM](http://gregorbj.github.io/VisionEval/sources/VEScenarioViewer/verspm.html)
+  - VEScenarioViewer for [VERPAT](https://htmlpreview.github.io/?https://github.com/VisionEval/VisionEval/blob/master/sources/VEScenarioViewer/verpat.html) and [VERSPM](https://htmlpreview.github.io/?https://github.com/VisionEval/VisionEval/blob/master/sources/VEScenarioViewer/verspm.html)
 
 ### Outstanding Issues and Project Progress
 The current list of VisionEval todos, feature requests, known issues, etc. is being managed as [Issues](https://github.com/visioneval/VisionEval/issues) within [Project Milestones](https://github.com/visioneval/VisionEval/milestones).  The [Meeting Notes](Meeting-Notes) are also a useful resource.  
