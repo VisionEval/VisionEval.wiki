@@ -23,6 +23,8 @@
   - [VE-RSPM Inputs by Geography](VERSPM-Training/VE-RSPM_Inputs_by_Geo.pdf)
   - [VE-RSPM File Summary](VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx)
   - [VE-State Inputs by Geography](VERSPM-Training/VE-State_Inputs_by_Geo.pdf)
+- [[VE-State|VE-State-Status]]
+  - [[Approach|VE-State-Approach]]
 - [[Developer Orientation|Developer-Orientation]]
 
 ### Software Management
@@ -34,14 +36,6 @@
 - [[Development Roadmap|Development-Roadmap]]
 - [[Documentation Plan|Documentation-Plan]]
 - [[Multiple Scenarios | Multiple-Scenarios]]
-
-### VEState Pilot Project
-  - [[Approach|VE-State-Approach]]
-  - [[Kickoff Meeting|VE-State-Kickoff]]
-  - [[July Meeting|VE-State-July-Meeting]]
-  - [[Oct Meeting|VEState-October-Meeting]]
-  - [[Dec Meeting|VEState-December-Meeting]]
-  - [[Status|VE-State-Status]]
 
 ### Review Committee
  - [[Review Team Charter|Review-Team-Charter]]
