@@ -5,6 +5,8 @@ There are three repositories to serve different purposes:
  - [VisionEval-Dev](https://github.com/VisionEval/VisionEval-Dev): Main repository for developers and power-users who want to contribute code improvements. There are multiple branches, including `master` (which is can be considered the beta release) and `development` where active code development happens. Additional branches can be used to evaluate new features or pull requests. Developers / power-users should create issues and pull requests to this repository.
  - [VisionEval.org](https://github.com/VisionEval/VisionEval.org): Website repository. You can create issues here for website-related change requests.
 
+See the [Repository Structure document in VisionEval-Dev](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/Repository-Structure.md) for more details.
+
 ## Branches
   - The master branch of VisionEval contains the latest release version of the VisionEval resources.
   - Work is done in the development branch of VisionEval-Dev or an issue/feature branch off of development.
