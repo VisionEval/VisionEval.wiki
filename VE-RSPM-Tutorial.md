@@ -1,5 +1,5 @@
   - [Presentation slides](VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf)
-  - [March 2019 Training Notes](https://github.com/gregorbj/VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md)
+  - [March 2019 Training Notes](https://github.com/visioneval/VisionEval-Dev/blob/development/api/VE_Training_March_13-14_2019/VE_Training.md)
   - [VE-RSPM Quick Schematic](VERSPM-Training/VE_Schematic_20180918_v5.pdf)
   - [VE-RSPM Inputs by Geography](VERSPM-Training/VE-RSPM_Inputs_by_Geo.pdf)
   - [VE-RSPM File Summary](VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx)
