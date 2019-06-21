@@ -14,7 +14,7 @@ The [repository](https://github.com/visioneval/VisionEval) is organized into two
 
 There are three paths to getting VisionEval running:
 
-1. **Install from stand-alone Windows installer** Download a zipped folder with all dependencies include, for a specific version of R. This is the simplest way to quickly get VisionEval on your computer. This uses the installers on the [Releases](https://github.com/VisionEval/VisionEval/releases) page and further details are available on the [Downloads page of visioneval.org](https://visioneval.org/category/3download.html). This currently is designed for the Windows operating system.
+1. **Install from stand-alone Windows installer** Download a zipped folder with all dependencies include, for a specific version of R. This is the simplest way to quickly get VisionEval on your computer. This uses the installers on the [Releases](https://github.com/VisionEval/VisionEval/releases) page and further details are available on the [Downloads page of visioneval.org](https://visioneval.org/category/download.html). This currently is designed for the Windows operating system.
 
 2. **Install from source** This is a platform-independent path, which will install the current version of VisionEval directly from GitHub. This path ensures that the `visioneval` package will be integrated with all your normal R libraries, and may require substantial setup time to also install all dependencies. The steps for this path are described below.
 
