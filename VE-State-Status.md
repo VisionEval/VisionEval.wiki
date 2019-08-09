@@ -22,7 +22,7 @@ With the corrections, the multi-Azone, multi-Marea tests run successfully.
 ## Bzone Synthesis: Synthesizing Zones with Activity Density, Diversity, and Destination Accessibility Characteristics
 ### October 1, 2018
 **NOTE: THE DOCUMENTATION REFERRED TO IN THE STATUS REPORT HAS BEEN REPLACED. A COPY HAS BEEN RETAINED IN THE INST/MODULE_DOCS DIRECTORY OF THE VESIMLANDUSE MODULE. PLEASE REFER TO DOCUMENTATION EXPLAINED IN NEXT STATUS UPDATE FOR CURRENT DOCUMENTATION**
-Methods have been developed for synthesizing Bzones in urbanized areas, allocating the numbers of households and jobs in each, and attributing each with activity density, diversity, and destination accessibility characteristics. Documentation of the methods is included in a new **VESimHouseholds** directory of the **modules** directory in the **develop** branch. Here is the [link](https://github.com/visioneval/VisionEval/blob/develop/sources/modules/VESimLandUse/analyze_3Ds.html). You will need to download the file to view it. To do so, right-click on the **Download** button and then click on the **Save link as...** menu choice to download the file to your computer. Then open the file. It is a web page so when you double click on it, it will open in your web browser. I have opened an issue [#204](https://github.com/gregorbj/VisionEval/issues/204) that you can use to comment on the method.
+Methods have been developed for synthesizing Bzones in urbanized areas, allocating the numbers of households and jobs in each, and attributing each with activity density, diversity, and destination accessibility characteristics. Documentation of the methods is included in a new **VESimHouseholds** directory of the **modules** directory in the **develop** branch. Here is the [link](http://htmlpreview.github.io/?https://github.com/VisionEval/VisionEval/blob/master/sources/modules/VESimLandUse/inst/module_docs/analyze_3Ds.html). I have opened an issue [#204](https://github.com/gregorbj/VisionEval/issues/204) that you can use to comment on the method.
 
 ## VE-State Bzone Synthesis, documentation, and testing
 ### December 1, 2018
@@ -31,8 +31,7 @@ VE-State is still in a development stage with work yet to be completed on develo
 A standardized approach to module documentation has been developed and a *documentModule* function has been added to the *visioneval* package to support it. Module documentation is included as a commented block of markdown text at the head of the source file. The block is delineated by `<doc>` and `</doc>` tags. Special tags can also be embedded to load text, tables, and figures for documentation. These are saved in the model estimation part of the script. For example the summary statistics for a regression model can be saved as text. These can then be embedded in the documentation. A call to the *documentModule* function is placed near the bottom of the module script. When the script is run, the function reads in the documentation block and also the module specifications. From the specifications it creates tables documenting all the module inputs, datasets the module requests from the datastore, and datasets the module produces. The module documentation and all resources like image files that are inserted are saved to the `inst/module_docs` directory of the package.
 
 Documentation has been added for all the VE-RSPM and VE-State modules except for those in the VETravelPerformance package. The easiest way to read the documentation is to do so on GitHub. Navigate to the package of interest in the **develop** branch of the repository. The documentation is in the `inst/module_docs` directory. For example, following is the location for documentation of modules in the VESimHouseholds package:
-
-https://github.com/visioneval/VisionEval/tree/develop/sources/modules/VESimHouseholds/inst/module_docs
+https://github.com/VisionEval/VisionEval/tree/master/sources/modules/VESimHouseholds/inst/module_docs
 
 There is a documentation file for each module in the package. The module documentation file name is the module name with as `.md` suffix. Click on this and GitHub will show the documentation neatly formatted with embedded text, tables and figures.
 
@@ -41,11 +40,11 @@ VE-RSPM used the DevType data item (Urban, Rural) in a number of modules. This d
 
 #### Create a VESimLandUseData Package
 The data for estimating the models for synthesizing Bzones is large and time intensive to produce. Because of this, the process of aggregating and processing the data have be relegated to its own package. You can read the documentation at the following link:
-https://github.com/visioneval/VisionEval/blob/develop/sources/modules/VESimLandUseData/inst/module_docs/MakeSimBzoneEstDataset.md
+https://github.com/visioneval/VisionEval/blob/master/sources/modules/VESimLandUseData/inst/module_docs/MakeSimBzoneEstDataset.md
 
 #### Estimating the models for synthesizing Bzones
 The Bzone synthesis process is quite involved and is informed by a number of models that are estimated from the dataset described above. The `CreateSimBzoneModels` module estimates and documents these models. You can read the documentation at the following link:
-https://github.com/visioneval/VisionEval/blob/develop/sources/modules/VESimLandUse/inst/module_docs/CreateSimBzoneModels.md
+https://github.com/visioneval/VisionEval/blob/master/sources/modules/VESimLandUse/inst/module_docs/CreateSimBzoneModels.md
 
 It is possible that the models for allocating employment to sectors (retail, service, other) may be dropped. Employment by sector is only used for the purpose of calculating an entropy measure of land use mixing. It has proven challenging to write a function to implement these models that won't come across some conditions that cause failure. Since the only purpose of this process is to calculate an entropy measure, it may be easier and more failure proof to calculate the entropy measure for the model estimation dataset and then estimate a model to calculate the entropy measure.
 
@@ -126,7 +125,7 @@ Other modules in the package are:
 
 The VE-State code now resides in the master branch of the repository. It will be merged into the develop and master branches.
 
-A [VE-State model](https://github.com/visioneval/VisionEval/tree/master/sources/models/VE-State/inputs) has been created and tested that it runs successfully. An installer is available [VisionEval download page.](https://visioneval.org/category/3download.html) Note:  The pilot test dataset was mocked-up and should not be used beyond the tests for this project. 
+A [VE-State model](https://github.com/visioneval/VisionEval/tree/master/sources/models/VE-State/inputs) has been created and tested that it runs successfully. An installer is available [VisionEval download page.](https://visioneval.org/category/download.html) Note:  The pilot test dataset was mocked-up and should not be used beyond the tests for this project. 
 
 Documentation of VE-State inputs includes:
   - VE-RSPM Quick Schematic (short handout on VE-RSPM steps; applies to VE-State with minor differences)
