@@ -110,7 +110,7 @@ _Calculate Urban Mixed Use Measure_ - calculate land use attributes that are use
 
 _Locate Employment_ Predict the number of workers by age group in each simulated household
 
-## MORE HOW (links to further detailed steps)
+## MORE HOW (links to further detailed steps) like [CreateHouseholds](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md)
 
 # 2. Vehicles & Fuels 
 (VEHouseholdVehicles, VEPowerTrainsAndFuels, VETravelPerformance-Opcosts&Fee2coverRdcosts)+workers get auto own vs. car svc & own adjustment. AssignDrivers?, veh type, age, costs (own, op)
