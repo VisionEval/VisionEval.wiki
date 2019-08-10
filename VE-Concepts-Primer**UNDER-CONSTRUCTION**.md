@@ -17,7 +17,7 @@ Each Concept is explored below with details and links covering:
 * MORE HOW 
 
 # 1. Household Synthesis
-(VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDrivers?
+VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDrivers?
 
 ## DEFINITIONS
   * Age groups (for persons and workers): 0-14, 15-19, 20-29, 30-54, 55-64, 65+
