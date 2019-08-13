@@ -5,7 +5,9 @@
 * [Best Practices for VE-State inputs](#2) 
 * [Common errors:](#3)
 
+
 # 1. Best Practices for selected inputs
+The File_Summary.XLSX lists all the input files (VE-RSPM & VE-State0 with a short description and various attributes. The "Category" field is used to help structure the input process, as discussed below.
 
 # 2. Best Practices for VE-State inputs
 
