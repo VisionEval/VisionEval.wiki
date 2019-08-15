@@ -3,7 +3,7 @@
 VisionEval methods differ from traditional travel models.  This **Concepts Primer** is intended to provide a quick study for understanding the basic approaches. VisionEval is described as a disaggregate demand-aggregate supply model, i.e., it combines rich detail from a synthetic population with aggregate treatments of travel (multi-modal VMT and congestion without explicit trips, or transport networks).
 
 **Outline of VERPSM Concepts**
- * [Household Synthesis](#1)
+ * [Household Synthesis](#1), [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), Inputs, Best Practices
  * [Vehicles & Fuels](#2)
  * [Congestion, freight, and emissions](#3)
  * [Budgets & non-auto modes](#4)
@@ -19,7 +19,7 @@ Each Concept is explored below with details and links covering:
 # 1. Household Synthesis
 VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDrivers?
 
-## DEFINITIONS
+## DEFINITIONS, see [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
   * Age groups (for persons and workers): 0-14, 15-19, 20-29, 30-54, 55-64, 65+
   * Lifecycle (aggregated NHTS definition) – used in multi-modal travel module
     * 01: one adult, no children
