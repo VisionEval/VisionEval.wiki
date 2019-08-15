@@ -10,6 +10,9 @@ VisionEval methods differ from traditional travel models.  This **Concepts Prime
  * Local policy actions:  [Concepts](#5), Definitions, Inputs, Best Practices
  * Setup & Validation:  [Concepts](#6), Definitions, Inputs, Best Practices
 
+[ add graphics such slide 4 & 12 of [April2019 VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), possibly modified to better match organizational structure above?] 
+
+
 Each Concept is explored below with details and links covering: 
 * DEFINITIONS
 * INPUTS
@@ -139,5 +142,7 @@ My idea here is to describe all policy action inputs in one place.  Perhaps this
 (VETravelPerformance/LoadDefaultRoadDmtValues)
 * DEFINITIONS
 * INPUTS
+Something like slide 16 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf). 
 * HOW 
+
 * MORE HOW 
