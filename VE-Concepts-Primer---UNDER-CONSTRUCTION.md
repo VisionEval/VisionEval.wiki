@@ -3,12 +3,12 @@
 VisionEval methods differ from traditional travel models.  This **Concepts Primer** is intended to provide a quick study for understanding the basic approaches. VisionEval is described as a disaggregate demand-aggregate supply model, i.e., it combines rich detail from a synthetic population with aggregate treatments of travel (multi-modal VMT and congestion without explicit trips, or transport networks).
 
 **Outline of VERPSM Concepts**
- * [Household Synthesis](#1), [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), Inputs, Best Practices
- * [Vehicles & Fuels](#2)
- * [Congestion, freight, and emissions](#3)
- * [Budgets & non-auto modes](#4)
- * [Local policy actions](#5)
- * [Setup & Validation](#6)
+ * Household Synthesis: [Concepts](#1), [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), Inputs, [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION)
+ * Vehicles & Fuels:  [Concepts](#2), Definitions, Inputs, Best Practices
+ * Congestion, freight, and emissions:  [Concepts](#3), Definitions, Inputs, Best Practices
+ * Budgets & non-auto modes:  [Concepts](#4), Definitions, Inputs, Best Practices
+ * Local policy actions:  [Concepts](#5), Definitions, Inputs, Best Practices
+ * Setup & Validation:  [Concepts](#6), Definitions, Inputs, Best Practices
 
 Each Concept is explored below with details and links covering: 
 * DEFINITIONS
@@ -16,44 +16,26 @@ Each Concept is explored below with details and links covering:
 * HOW 
 * MORE HOW 
 
+[add over-arching methods, eg. sampling approach to identify HHs participating in varous policies, PAYD example?]
+
 # 1. Household Synthesis
 VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDrivers?
 
 ## DEFINITIONS, see [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
-  * Age groups (for persons and workers): 0-14, 15-19, 20-29, 30-54, 55-64, 65+
+  * Age groups (for persons and workers)
   * Lifecycle (aggregated NHTS definition) – used in multi-modal travel module
-    * 01: one adult, no children
-    * 02: 2+ adults, no children
-    * 03: one adult, children (corresponds to NHTS 03, 05, and 07)
-    * 04: 2+ adults, children (corresponds to NHTS 04, 06, and 08)
-    * 09: one adult, retired, no children
-    * 10: 2+ adults, retired, no children
-  * Annual income???
-  * Types of households:
-    * Regular households - related and unrelated persons living in the same dwelling unit
-    * Group quarters households - persons living in non-institutional group quarters such as college dorm (household size =1)
-  * Types of dwelling Units: 
-    * Single-family (SF) 
-    * Multifamily (MF)
-    * Group Quarters (GQ)
-  * Home and Work Location Types:
-    * Urban - located within an urbanized area <MORE HERE...vs. "urbanized">
-    * Town - located in a smaller urban area that does not have enough population to qualify as an urbanized area
-    * Rural - located in an area characterized by low density dispersed development
+  * Annual income
+  * Types of households: Regular & Group Quarters
+  * Types of dwelling Units:  Single family, multi-family, GQ
+  * Home and Work Location Types: Urban, Town, Rural
   * Bzone-level Built Form “D” variables, based on EPA Smart Location Database definitions
     * **DENSITY**
-      * Population density (EPA SLD D1B)
-      * Employment density (D1C)
-      * Activity density (employment + households) (D1D)
     * **DIVERSITY**
-      * ratio of jobs to households (D2A_JPHH)
-      * ratio of workers living in the zone to jobs located in the zone (D2A_WRKEMP).
-      * entropy measure calculated from the number of jobs by sector and number of households (D2A_EPHHM)
-    * Destination **ACCESSIBILITY** measure (D5), harmonic mean of jobs within 2 miles and population within 5 miles of the Bzone centroid
-    * Pedestrian-oriented network **DESIGN **measures (D3bpo4), an input
-    * Bzone-level Urban **MIXED USE** measure. Based on the 2001 National Household Travel Survey measure of the block group level urban/rural indicator. This measure developed by Claritas uses the density of the tract and surrounding tracts to identify the urban/rural context of the tract and identified 4 categories: urban, suburban, second city, town and rural. The urban category roughly corresponds to the inner portions of urbanized areas that are generally characterized by more urban and mixed-use development.
+    * Destination **ACCESSIBILITY** 
+    * Pedestrian-oriented network **DESIGN**
+    * Urban **MIXED USE** measure. 
 
-## INPUTS
+## INPUTS -- own inputs "page"? that links to current input details/units/rangelimits
   * PUMS data (rebuild in VESimHousehold package); Oregon default data
   * Azone level forecast number of persons by 6 age groups 
     * for regular households [filename]
@@ -75,7 +57,9 @@ VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDriver
   * bzone_urban-mixed-use_prop.csv file allows users to establish targets for the proportion of households in each Bzone that are located in urban mixed use neighborhoods. If the value NA is entered, the model will calculate the proportion (see below).
 
 ## HOW 
-VisionEval takes statewide Population inputs, assembles them into households with demographic attributes, and allocates them to input BZone-level dwelling units. BZones are also assigned employment and built form ‘D’ values.  Household drivers and vehicles are estimated.
+VisionEval takes statewide population inputs, assembles them into households with demographic attributes, and allocates them to input BZone-level dwelling units. Separately BZones are attributed with employment and land use attributes (location type, built form ‘D’ values, mixed use, .  Household members are identified as workers and drivers and number of household vehicles are estimated. Each home and work location is tied to a specific BZone and its associated attributes.
+
+[move this to Policy topic?]Policies are added that apply to each bzone and thus home and work location (e.g, parking restrictions and price, demand management programs, availability of car sharing services. 
 
 **Synthesize Households**
 
@@ -110,7 +94,7 @@ _Calculate Urban Mixed Use Measure_ - calculate land use attributes that are use
 
 _Locate Employment_ Predict the number of workers by age group in each simulated household
 
-## MORE HOW (links to further detailed steps) like [CreateHouseholds](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md)
+## MORE HOW (links to further detailed steps) like existing tutorials [CreateHouseholds](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md)or [B. Gregor Apr2019 Training notes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module)
 
 # 2. Vehicles & Fuels 
 (VEHouseholdVehicles, VEPowerTrainsAndFuels, VETravelPerformance-Opcosts&Fee2coverRdcosts)+workers get auto own vs. car svc & own adjustment. AssignDrivers?, veh type, age, costs (own, op)
