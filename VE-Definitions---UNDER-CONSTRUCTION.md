@@ -12,6 +12,8 @@
 VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDrivers?
 
 ## DEFINITIONS
+  * Geography:  Something like slide 11 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf). 
+
   * Age groups (for persons and workers): 0-14, 15-19, 20-29, 30-54, 55-64, 65+
   * Lifecycle (aggregated NHTS definition) – used in multi-modal travel module
     * 01: one adult, no children
@@ -21,7 +23,8 @@ VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDriver
     * 09: one adult, retired, no children
     * 10: 2+ adults, retired, no children
   * Annual income???
-  * Types of households:
+  * Types of househoSomething like slide 39 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf). 
+lds:
     * Regular households - related and unrelated persons living in the same dwelling unit
     * Group quarters households - persons living in non-institutional group quarters such as college dorm (household size =1)
   * Types of dwelling Units: 
