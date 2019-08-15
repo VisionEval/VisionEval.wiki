@@ -41,8 +41,8 @@ VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDriver
 ## INPUTS -- own inputs "page"? that links to current input details/units/rangelimits
   * PUMS data (rebuild in VESimHousehold package); Oregon default data
   * Azone level forecast number of persons by 6 age groups 
-    * for regular households [filename]
-    * for group quarters households (can be 0)[filename]
+    * for regular households [[azone_hh_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)]
+    * for group quarters households (can be 0)[[azone_gq_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)]
   * Optional constraints on regular households (else assume PUMS value?) [filename]
     * Azone level forecast of average household size for regular households 
     * Azone level forecast of proportion of regular households that are single-person households 
