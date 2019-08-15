@@ -10,7 +10,7 @@ ODOT Application, clean us slides 35-45 from [Apr2019 VE Training](https://githu
 # 1. Best Practices for selected inputs
 The File_Summary.XLSX lists all the input files (VE-RSPM & VE-State0 with a short description and various attributes. The "Category" field is used to help structure the input process, as discussed below.
 
-# 2. Best Practices for VE-State inputs
+Place Types:  Something like slide 39 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf). 
 
 ## Set-up Inputs: 
 Shouldn’t change much from the download, unless you want your own deflators, etc.  Will need to identify the years you will be running, etc.
@@ -84,4 +84,7 @@ region_base_year_dvmt.csv
 Input files in different modules need to be consistent. 
 - zero land area for an Azone-location type when there are non-zero values for households in that Azone-location type
 - zero land area for an Azone-location type when there are non-zero values for employmentin that Azone-location type
+
+Input file rules:  Something like slide 17 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf). 
+overall pieces to running:  Something like slide 15 & 7 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf). 
 
