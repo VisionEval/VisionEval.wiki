@@ -117,6 +117,10 @@ _Locate Employment_ Predict the number of workers by age group in each simulated
 * DEFINITIONS
 * INPUTS
 * HOW 
+Add conceptual discussion of input options(see [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 32): major vehicle groups (LDV-HH, LDV-CarSvc, transit, etc. per column in slide table), veh powertrains , fuels and biofuels (rows in slide table).  
+Also 3 ways to input fuels -- defaults, composite fuel CI, explicit fuel mix and biofuel shares.
+Non-LDV-HH groups veh modeled in simpler way (on-road "stock" veh mix in 5 yr increments vs. LDV-HH veh built from sales mix and HH attributes, eg. age, income).  LDV-HHs sales mix is buried in package, so not easily changed, alt packages provided over time.
+
 * MORE HOW 
 
 # 3. Congestion, freight, and emissions  
@@ -124,13 +128,17 @@ _Locate Employment_ Predict the number of workers by age group in each simulated
 * DEFINITIONS 
 * INPUTS
 * HOW 
+Add conceptual discussion of congestion model & associated figure ([VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 33)
+How non-HH vehicles are added to enable congestion model (need full VMT vs. lane-miles capacity). Added in simpler way (on-road "stock" veh mix in 5 yr increments vs. LDV-HH veh built from sales mix and HH attributes, eg. age, income)  
 * MORE HOW 
 
 # 4. Budgets & non-auto modes 
 (VEHouseholdTravel, VETravelPerformance-budget), HH VMT estim+trips, alt mode trips/diversion, TDM/IMP methods? 
 * DEFINITIONS
 * INPUTS
+Outline all possible pricing policies in one place...
 * HOW 
+How various pricing policies impact VMT, etc.
 * MORE HOW 
 
 # 5. Local policy actions 
@@ -138,8 +146,9 @@ _Locate Employment_ Predict the number of workers by age group in each simulated
 * DEFINITIONS
 * INPUTS
 * HOW 
+My idea here is to describe all policy action inputs in one place.  Perhaps this is a separate page that organizes the inputs much like [filesummary XLS](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) or [inputs by geo](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-State_Inputs_by_Geo.pdf), that then further links to input details? 
 * MORE HOW 
-
+ 
 # 6. Setup & Validation 
 (VETravelPerformance/LoadDefaultRoadDmtValues)
 * DEFINITIONS
