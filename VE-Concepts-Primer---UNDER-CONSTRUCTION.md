@@ -19,7 +19,7 @@ Each Concept is explored below with details and links covering:
 * HOW 
 * MORE HOW 
 
-[add over-arching methods, eg. sampling approach to identify HHs participating in varous policies, PAYD example?]
+[add over-arching methods, eg. sampling approach to identify HHs participating in varous policies, [PAYD example](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#what-the-module-does-19)?]
 
 # 1. Household Synthesis & Land Use
 VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDrivers?
