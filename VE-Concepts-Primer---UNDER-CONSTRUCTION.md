@@ -6,13 +6,14 @@ VisionEval methods differ from traditional travel models.  This **Concepts Prime
 
 | Concept |  |  |  |  |
 | ------ | ----------- | ----------- | ----------- | ----------- |
-| **Household Synthesis & Land Use** | [Concepts](#1) | [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)| Inputs | [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION) |
+| **Household Synthesis & Land Use** | [Concepts](#1) | [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION) |
 
 * **Household Synthesis & Land Use**: [Concepts](#1), [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), Inputs, [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION)
  * **Vehicles & Fuels**:  [Concepts](#2), Definitions, Inputs, Best Practices
  * **Congestion, freight, and emissions**:  [Concepts](#3), Definitions, Inputs, Best Practices
  * **Budgets & non-auto modes**:  [Concepts](#4), Definitions, Inputs, Best Practices
  * **Local policy actions**:  [Concepts](#5), Definitions, Inputs, Best Practices
+ * **Performance Metrics (TBD)**
  * **Setup & Validation**:  [Concepts](#6), Definitions, Inputs, Best Practices
 
 [ add graphics such slide 4 & 12 of [April2019 VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), possibly modified to better match organizational structure above?] 
