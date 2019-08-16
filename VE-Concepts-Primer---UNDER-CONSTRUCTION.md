@@ -169,6 +169,7 @@ My idea here is to describe all policy action inputs in one place.  Perhaps this
 Provide specific list of metrics under each, could correspond to standard CSV/GUI outputs we are working on.
 ODOT outputs use classification above, like in [RV Strategic Assessment Report](https://www.rvmpo.org/images/studies/2015-strategic-assessment/Strategic_Asessment_Final_Report.pdf)  (Table 2 basic scenarios & appendix Table 3C for selected unidimensional multiruns).  
 * HOW 
+Add a matrix that maps the outputs to the "influencing variables", so people know what levers to get that outcome, and diagnostics can figure out why expected output did not occur. I've created this for PSU multi-modal model equations (input variables for each equation), but is still too detailed (eg. equations for urban & non-urban and trips & trip length), or maybe keep detailed version for elsewhere, and less detailed version for here.  There is also the Q of how to represent secondary effects,eg. income impacts auto-ownership, which indirectly impacts bike usage .
 
 # 7. Setup & Validation 
 (VETravelPerformance/LoadDefaultRoadDmtValues)
