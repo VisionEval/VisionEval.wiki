@@ -143,21 +143,21 @@ My idea here is to describe all policy action inputs in one place.  Perhaps this
 
 # 6. Performance Metrics 
 * DEFINITIONS [ does this apply here?]
-* INPUTS [ does this apply here?]
+* INPUTS [ does this apply here?] examples follow...
   * Mobility
     * Daily VMT per capita
     * Annual walk trips per capita
-    *  Deaily Bike trips per capita
+    * Daily Bike trips per capita
   * Economy
     * Annual all vehicle delay per capita (hours)
     * Daily household parking costs
-    *  Annual HH vehicle operating cost (fuel, taxes, parking)
-    *  Annual HH ownerhsip costs (depreciation, vehicle maintenance, tires, finance charge, insurance, registration)
+    * Annual HH vehicle operating cost (fuel, taxes, parking)
+    * Annual HH ownerhsip costs (depreciation, vehicle maintenance, tires, finance charge, insurance, registration)
   * Land Use
     * Residents liming in mixed use areas
     * Housing type (SF: MF)
   * Environmental
-    *  Annual GHG emissions per capita
+    * Annual GHG emissions per capita
     * HH vehicle GHG/mile
     * Commercial vehicle GHG/mile
     * Transit Vehicle GHG/mile
@@ -166,15 +166,17 @@ My idea here is to describe all policy action inputs in one place.  Perhaps this
     * Average all vehicle fuel efficiency (net miles per gallon)
     * Annual external social costs per households (total/% paid)
 
-Provide specific list of metrics under each, could correspond to standard CSV/GUI outputs we are working on.
+Specific list of metrics under each category above could correspond to standard CSV/GUI outputs we are working on.
 ODOT outputs use classification above, like in [RV Strategic Assessment Report](https://www.rvmpo.org/images/studies/2015-strategic-assessment/Strategic_Asessment_Final_Report.pdf)  (Table 2 basic scenarios & appendix Table 3C for selected unidimensional multiruns).  
 * HOW 
-Add a matrix that maps the outputs to the "influencing variables", so people know what levers to get that outcome, and diagnostics can figure out why expected output did not occur. I've created this for PSU multi-modal model equations (input variables for each equation), but is still too detailed (eg. equations for urban & non-urban and trips & trip length), or maybe keep detailed version for elsewhere, and less detailed version for here.  There is also the Q of how to represent secondary effects,eg. income impacts auto-ownership, which indirectly impacts bike usage .
+
+Add a matrix that maps the outputs to the "influencing variables", so people know what levers to get that outcome, and diagnostics can figure out why expected output did not occur. I've created such a [cheat sheet](https://github.com/VisionEval/VisionEval/wiki/documents/RSPM-TFLmodelVariables_May2017.pdf) for PSU multi-modal model equations (input variables for each equation), but is still too detailed (eg. equations for urban & non-urban and trips & trip length), or maybe keep detailed version for elsewhere, and less detailed version for here.  There is also the Q of how to represent secondary effects,eg. income impacts auto-ownership, which indirectly impacts bike usage .
 
 # 7. Setup & Validation 
 (VETravelPerformance/LoadDefaultRoadDmtValues)
 * DEFINITIONS
 * INPUTS
+
 Something like slide 16 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf). 
 * HOW 
 
