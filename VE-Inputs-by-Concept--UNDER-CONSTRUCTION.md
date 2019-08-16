@@ -1,4 +1,6 @@
-This page summarizes the inputs by concept [needed?] 
+This page summarizes the inputs by concept [this should include links to example input .csv files, such as this for [azone_hh_pop_by_age.csv](https://github.com/VisionEval/VisionEval/blob/master/sources/models/VERSPM/Test1/inputs/azone_hh_pop_by_age.csv)] 
+
+A set of sample inputs for VERSPM can be found [here](https://github.com/VisionEval/VisionEval/tree/master/sources/models/VERSPM/Test1/inputs/).  Definitions can be found [here](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION).
 
 **Definitions used by VisionEval, organized by the following VERPSM Concepts**
  * [Household Synthesis](#1)
@@ -11,9 +13,12 @@ This page summarizes the inputs by concept [needed?]
 # 1. Inputs -- Household Synthesis
 [repeat intro from Concepts page]VisionEval takes statewide population inputs, assembles them into households with demographic attributes, and allocates them to input BZone-level dwelling units. Separately BZones are attributed with employment and land use attributes (location type, built form ‘D’ values, mixed use, .  Household members are identified as workers and drivers and number of household vehicles are estimated. Each home and work location is tied to a specific BZone and its associated attributes.
 
-Table below identifies the inputs used in this concept. [from filesummary.xls -- should we drop the package/module?]
+Table below identifies the inputs used in this concept. 
 
-| Module?| Concept? | Input Filename | Quick description|
+[from [filesummary.xls](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) -- what columns to keep?]
+[should include links to actual csv input files eg. [azone_hh_pop_by_age.csv](https://github.com/VisionEval/VisionEval/blob/master/sources/models/VERSPM/Test1/inputs/azone_hh_pop_by_age.csv)]
+
+| Package/Module| Concept | Input Filename | Quick description|
 | ------- | --- | ------- | ---------------------|
 |VESimHouseholds/CreateHouseholds.R|demog|azone_hh_pop_by_age.csv|Number of Household persons within 6 age groups by year by Azone |
 |VESimHouseholds/CreateHouseholds.R|demog|azone_gq_pop_by_age.csv|Number of Non-Institutional Group Quarters persons by 6 age groups by year by Azone|
