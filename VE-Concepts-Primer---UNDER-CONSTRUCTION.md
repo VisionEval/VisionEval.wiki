@@ -29,7 +29,7 @@ Each Concept is explored below with details and links covering:
 # 1. Household Synthesis & Land Use
 VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDrivers?
 
-## DEFINITIONS, see [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
+## DEFINITIONS, see [More Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
   * Age groups (for persons and workers)
   * Lifecycle (aggregated NHTS definition) – used in multi-modal travel module
   * Annual income
@@ -43,7 +43,7 @@ VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDriver
     * Pedestrian-oriented network **DESIGN**
     * Urban **MIXED USE** measure. 
 
-## INPUTS -- own inputs "page"? that links to current input details/units/rangelimits
+## INPUTS..."more Inputs (TBD)" (integrated discussion of inputs that links to current input details/units/rangelimits), [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION) page 
   * PUMS data (rebuild in VESimHousehold package); Oregon default data
   * Azone level forecast number of persons by 6 age groups 
     * for regular households [[azone_hh_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)]
@@ -64,7 +64,7 @@ VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDriver
   * bzone_network_design.csv file tabulates pedestrian-oriented intersections per square mile by Bzone and model run year. Pedestrian-oriented intersections are intersections having four or more legs of low-speed roads (<= 30 MPH) which permit pedestrian travel and other pedestrian paths.
   * bzone_urban-mixed-use_prop.csv file allows users to establish targets for the proportion of households in each Bzone that are located in urban mixed use neighborhoods. If the value NA is entered, the model will calculate the proportion (see below).
 
-## HOW 
+## HOW ... more how (eg [CreateHouseholds--existing tutorials](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md) or [B. Gregor Apr2019 Training notes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module)
 VisionEval takes statewide population inputs, assembles them into households with demographic attributes, and allocates them to input BZone-level dwelling units. Separately BZones are attributed with employment and land use attributes (location type, built form ‘D’ values, mixed use, .  Household members are identified as workers and drivers and number of household vehicles are estimated. Each home and work location is tied to a specific BZone and its associated attributes.
 
 [move this to Policy topic?]Policies are added that apply to each bzone and thus home and work location (e.g, parking restrictions and price, demand management programs, availability of car sharing services. 
@@ -102,7 +102,7 @@ _Calculate Urban Mixed Use Measure_ - calculate land use attributes that are use
 
 _Locate Employment_ Predict the number of workers by age group in each simulated household
 
-## MORE HOW (links to further detailed steps) like existing tutorials [CreateHouseholds](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md)or [B. Gregor Apr2019 Training notes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module)
+
 
 # 2. Vehicles & Fuels 
 (VEHouseholdVehicles, VEPowerTrainsAndFuels, VETravelPerformance-Opcosts&Fee2coverRdcosts)+workers get auto own vs. car svc & own adjustment. AssignDrivers?, veh type, age, costs (own, op)
@@ -113,7 +113,6 @@ Add conceptual discussion of input options(see [VE Training Slides](https://gith
 Also 3 ways to input fuels -- defaults, composite fuel CI, explicit fuel mix and biofuel shares.
 Non-LDV-HH groups veh modeled in simpler way (on-road "stock" veh mix in 5 yr increments vs. LDV-HH veh built from sales mix and HH attributes, eg. age, income).  LDV-HHs sales mix is buried in package, so not easily changed, alt packages provided over time.
 
-* MORE HOW 
 
 # 3. Congestion, freight, and emissions  
 (VETravelPerformance, VETravelPerformance-emissions/socCosts, Com+PtranEnergy&Emissions; VETransportSupply) ComSvc,HvyTrk, congestion adj to FC split, ITS/Rd performance, fuel economy adj, emissions
