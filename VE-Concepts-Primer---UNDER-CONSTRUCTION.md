@@ -3,7 +3,12 @@
 VisionEval methods differ from traditional travel models.  This **Concepts Primer** is intended to provide a quick study for understanding VE approach. VisionEval is described as a disaggregate demand-aggregate supply model, i.e., it combines rich detail from a synthetic population with aggregate treatments of travel (multi-modal VMT and congestion without explicit trips, or transport networks).  This page is an entry-point for a basic user to understand at a high-level the main model components andoverarching Key concepts, to assist in developing inputs and evaluating outputs.  Further links will allow the reader to delve into further detail, as they choose.  
 
 **Outline of VERPSM Concepts**
- * **Household Synthesis & Land Use**: [Concepts](#1), [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), Inputs, [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION)
+
+| Concept |  |  |  |  |
+| ------ | ----------- | ----------- | ----------- | ----------- |
+| **Household Synthesis & Land Use** | [Concepts](#1) | [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)| Inputs | [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION) |
+
+* **Household Synthesis & Land Use**: [Concepts](#1), [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), Inputs, [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION)
  * **Vehicles & Fuels**:  [Concepts](#2), Definitions, Inputs, Best Practices
  * **Congestion, freight, and emissions**:  [Concepts](#3), Definitions, Inputs, Best Practices
  * **Budgets & non-auto modes**:  [Concepts](#4), Definitions, Inputs, Best Practices
