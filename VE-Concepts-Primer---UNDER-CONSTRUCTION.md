@@ -11,8 +11,8 @@ VisionEval methods differ from traditional travel models.  This **Concepts Prime
 | **Congestion, freight, and emissions** | [Concepts](#3) | Definitions | Inputs | Best Practices |
 | **Budgets & non-auto modes** | [Concepts](#4) | Definitions | Inputs | Best Practices |
 | **Local policy actions** | [Concepts](#5) | Definitions | Inputs | Best Practices |
-| **Performance Metrics (TBD)** | Concepts | Definitions | Inputs | Best Practices |
-| **Setup & Validation** | [Concepts](#6) | Definitions | Inputs | Best Practices |
+| **Performance Metrics ** | [Concepts](#6)| Definitions | Inputs | Best Practices |
+| **Setup & Validation** | [Concepts](#7) | Definitions | Inputs | Best Practices |
 
 [ add graphics such slide 4 & 12 of [April2019 VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), possibly modified to better match organizational structure above?] 
 
@@ -140,8 +140,37 @@ Something like slide 38 of [VE Training Slides](https://github.com/VisionEval/Vi
 * HOW 
 My idea here is to describe all policy action inputs in one place.  Perhaps this is a separate page that organizes the inputs much like [filesummary XLS](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) or [inputs by geo](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-State_Inputs_by_Geo.pdf), that then further links to input details? 
 * MORE HOW 
- 
-# 6. Setup & Validation 
+
+# 6. Performance Metrics 
+* DEFINITIONS [ does this apply here?]
+* INPUTS [ does this apply here?]
+  * Mobility
+    * Daily VMT per capita
+    * Annual walk trips per capita
+    *  Deaily Bike trips per capita
+  * Economy
+    * Annual all vehicle delay per capita (hours)
+    * Daily household parking costs
+    *  Annual HH vehicle operating cost (fuel, taxes, parking)
+    *  Annual HH ownerhsip costs (depreciation, vehicle maintenance, tires, finance charge, insurance, registration)
+  * Land Use
+    * Residents liming in mixed use areas
+    * Housing type (SF: MF)
+  * Environmental
+    *  Annual GHG emissions per capita
+    * HH vehicle GHG/mile
+    * Commercial vehicle GHG/mile
+    * Transit Vehicle GHG/mile
+  * Energy
+    * Annual all vehicle fuel consuption per capita (gallons)
+    * Average all vehicle fuel efficiency (net miles per gallon)
+    * Annual external social costs per households (total/% paid)
+
+Provide specific list of metrics under each, could correspond to standard CSV/GUI outputs we are working on.
+ODOT outputs use classification above, like in [RV Strategic Assessment Report](https://www.rvmpo.org/images/studies/2015-strategic-assessment/Strategic_Asessment_Final_Report.pdf)  (Table 2 basic scenarios & appendix Table 3C for selected unidimensional multiruns).  
+* HOW 
+
+# 7. Setup & Validation 
 (VETravelPerformance/LoadDefaultRoadDmtValues)
 * DEFINITIONS
 * INPUTS
