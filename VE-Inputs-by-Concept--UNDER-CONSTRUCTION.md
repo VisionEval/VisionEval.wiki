@@ -34,3 +34,4 @@ Table below identifies the inputs used in this concept.
 |VELandUse/Calculate4DMeasures|land use|bzone_unprotected_area.csv|Land Area (water and large protected lands removed) by location type (Urban, Town, Rural) by year by Bzone|
 |VELandUse /LocateEmployment|land use|bzone_lat_lon.csv	Bzone Centroid Latitute/Longitude by year by Bzone|
 |VELandUse/CalculateUrbanMixMeasure|land use|bzone_urban-mixed-use_prop.csv|(optional) Share of HHs in Urban Mixed Use Neighborhoods by Year and Bzone [NHTS Claritas Urban Mixed Use definition]|
+
