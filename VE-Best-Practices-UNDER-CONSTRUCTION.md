@@ -23,10 +23,20 @@ Shouldn’t change much from the download, unless you want your own deflators, e
 This would include all the inputs in the  attached File_Summary.XLSX with category="LandUse" or "Demog", roughly a dozen files. some sources identified in the attached file summary.  
 
 * Demog:  Pop (GQ optional) & demographic input by azone (county);  
+ODOT UG:  Population Source:  Base year totals of households and associated population (base_hh_pop_inc.csv) can be obtained from Census (block or block group data).  Future year forecasts (pop_by_age_yyyy.csv) should be consistent with but may need to be extrapolated beyond adopted regional plans (e.g., RTP, County and City TSPs).  County-level age distributions from the Oregon Office of Economic Analysis (OEA) long range county population forecasts can be applied to base year district level population totals, if sub-county age information is not available.  Some local governments may have detailed age information generated as part of a Housing Needs Analysis completed for the Periodic Review of the local Comprehensive Plan. If not, future population by age can apply ratios from the base year model set-up.
+
+ODOT UG GQ Source:  Group quarters population data is best obtained from the university administration, by age if possible (group_pop_by_age_yyyy.csv).  Group quarters can be approximated from enrollment data by class year. All other group quarters data (autos owned and income) are difficult to obtain but not of paramount importance to the model, simplifying assumptions are often required (e.g., In CLMPO, income is assumed constant at $10,000 per capita and auto ownership at XX) 
+
+ODOT UG HHsize Source:  These household size values (pop_targets.csv) can be obtained from the 2010 Census block group data and aggregated into divisions (or districts).  HH size should be consistent with the values used in the regional urban travel demand model and assumptions in the local Comprehensive Plan. These two data inputs can be assumed constant in the future, if no other local data is available
+
+ODOT UG PCI Source:  District-level per capita income can be obtained from Census Block Group Data.  If a district includes multiple block groups, the income should be a weighted average based on the number of households in each.  Since the model accounts for inflation, future income can remain the same in future years, or adjusted based on local plans. 
+
+ODOT UG DU Source:  The base year district level dwelling unit data (du_forecasts/du_yyyy.csv) can be assumed to match the base year household counts from 2010 Census data (stratified by RSPM housing types) developed with RSPM demographic inputs.  Future year dwelling units can be obtained from local Comprehensive Plans.  Adjustments may be needed to count only occupied units. District occupancy rates can be obtained from Census block group data, as a starting point. Base and future year dwelling unit counts should be consistent with household assumptions in the region’s travel demand model.
+
 * Land Use: Employment, dwelling unit (& inc quartile), bzone lat-lon, emp, Built Form ‘D’s
 * 3 shaded input files are optional/use defaults of all 1s or all NAs
 ### Defining "Location type" & "Area Type" 
-ODOT develops place type maps from local MPO travel demand model TAZ data for MPO RTP;s base and future year (pop, emp by type, adding acres and 2010 EPA SLD data Built form “D” values). We have a place types R-script we could share if interested that uses TAZ data as input, we are currently adapting the script for the updated VE “D” variables from SLD.  
+ODOT develops p: lace type maps from local MPO travel demand model TAZ data for MPO RTP;s base and future year (pop, emp by type, adding acres and 2010 EPA SLD data Built form “D” values). We have a place types R-script we could share if interested that uses TAZ data as input, we are currently adapting the script for the updated VE “D” variables from SLD.  
 * How do you define “Location Type” (metro, town, rural)?
 Generally we assume land in MPO boundaries to be Metro, urban areas smaller than MPOs land inside their UGB is a town. Everything else is rural.
 Note that if you want to further refine within the MPO, place types can identify low density areas that you might consider “rural” and areas that less accessible/more isolated (don’t have access to broader transit service) as “town”)
@@ -59,7 +69,9 @@ Area type definitions of MArea inputs in VE-State (TDM, parking, CarService)
 * Building place type land use data from local MPO TAZ data, as noted above, you will be able to develop the more aggregate “area type” place-type inputs needed by VE-State.
 
 * How to develop freeway/arterial lane miles by metro area? 
-ODOT uses both state and local roadways as reported by Functional class to HPMS. 
+ODOT UG Rd lane-miles Source:  Freeway and arterial lane miles (fwy_art_growth.csv) should come from the RTP, STIP, or other local and regional plans; financially constrained?
+
+ODOT uses both state and local historic roadways as reported by Functional class to HPMS. 
 We get this information by MPO from ODOT’s HPMS submittal team. We use the lane-length values as lane mile inputs, aggregating as follows:
 * Fwys = "Interstate "& "Other Freeways & Expressways"
 * Arterials = "Other Principal Arterial" & "Minor Arterial" 
