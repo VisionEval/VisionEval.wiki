@@ -180,8 +180,9 @@ Add a matrix that maps the outputs to the "influencing variables", so people kno
 (VETravelPerformance/LoadDefaultRoadDmtValues)
 * DEFINITIONS
 * INPUTS
-
 Something like slide 16 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf). 
+This is confusing as there are multiple options, eg. use defaults by just specifying an area, input on own. VE-State differs from VE-RSPM.  Training notes do a good job of identifying the options.
 * HOW 
-
+Hwy Statistics defaults, self validation -- should be double checked, output VMT matches local HPMS data.
+Other validation discussion: [Training notes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#10-calibration-and-validation)
 * MORE HOW 
