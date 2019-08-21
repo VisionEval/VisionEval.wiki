@@ -33,6 +33,12 @@ ODOT UG PCI Source:  District-level per capita income can be obtained from Censu
 
 ODOT UG DU Source:  The base year district level dwelling unit data (du_forecasts/du_yyyy.csv) can be assumed to match the base year household counts from 2010 Census data (stratified by RSPM housing types) developed with RSPM demographic inputs.  Future year dwelling units can be obtained from local Comprehensive Plans.  Adjustments may be needed to count only occupied units. District occupancy rates can be obtained from Census block group data, as a starting point. Base and future year dwelling unit counts should be consistent with household assumptions in the region’s travel demand model.
 
+When we've used the 2010 EPA SLD data (D4c metric) for Transit and Design D (using the Place Type r-script), we've just used the EPA block group data that the TAZ centroid falls into.  To aggregate to the District, we've simply used an average of the TAZs, whose centroids fall in the Bzone.  We have discussed that using a population-weighted average of the Distict's TAZ values is probably a better approach.
+ 
+Note: We are transitioning away from the EPA dataset in the future to allow us to represent multiple years or alternative scenarios. We're trying to pull items that would be consistent with what we use in the regional travel models (JEMnR or ABM). Below is our thinking so far...welcome any ideas: 
+  * Transit D -- Use GTFS file for each year/scenario (can use Remix), summarize to get fixed route visits at transit stops (use TNExT tool), and apply GIS spatial join to sum transit visits at stops within TAZ of BZone. Resulting in PM peak period visit at stops per hour.   
+  * Design D -- We're looking to use intersection density or non-freeway miles per acre as a surrogate.  However, this would require keeping up an all streets network, since our travel models typically don't include most local streets, and often don't worry about updating local street changes.
+
 * Land Use: Employment, dwelling unit (& inc quartile), bzone lat-lon, emp, Built Form ‘D’s
 * 3 shaded input files are optional/use defaults of all 1s or all NAs
 ### Defining "Location type" & "Area Type" 
