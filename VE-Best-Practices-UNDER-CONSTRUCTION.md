@@ -22,6 +22,8 @@ Shouldn’t change much from the download, unless you want your own deflators, e
 ## Land Use Inputs:  
 This would include all the inputs in the  attached File_Summary.XLSX with category="LandUse" or "Demog", roughly a dozen files. some sources identified in the attached file summary.  
 
+Land use -- land use/demographic input csv files by year, including all the inputs in the VE-RSPM_File_Summary.XLSX (link) with category="LandUse" or "Demog".  roughly a dozen files. Building off the local regional travel demand model TAZ data for the RTP years.  ODOT has a simple R-script that pulls dwelling unit “household income quartile” data from census.
+
 * Demog:  Pop (GQ optional) & demographic input by azone (county);  
 ODOT UG:  Population Source:  Base year totals of households and associated population (base_hh_pop_inc.csv) can be obtained from Census (block or block group data).  Future year forecasts (pop_by_age_yyyy.csv) should be consistent with but may need to be extrapolated beyond adopted regional plans (e.g., RTP, County and City TSPs).  County-level age distributions from the Oregon Office of Economic Analysis (OEA) long range county population forecasts can be applied to base year district level population totals, if sub-county age information is not available.  Some local governments may have detailed age information generated as part of a Housing Needs Analysis completed for the Periodic Review of the local Comprehensive Plan. If not, future population by age can apply ratios from the base year model set-up.
 
@@ -60,6 +62,11 @@ For the design VE-State input, here is the equivalent SLD attribute
 * Design... =  (d3bpo4)
 
 ## Transport Inputs:  
+
+Transport – ODOT develops input tables of default values for local policy inputs as assumed in VE-State, (word doc tables).  MPO works with stakeholders to refine these values and finalize reference scenario inputs that reflect financially constrained adopted plans. These discussions with local staff also start to define more/less ambitious scenarios to include in the multirun sensitivity tests.
+
+State-led action inputs – ODOT develops default input files (CSVs) that apply to all Oregon MPOs (State-led actions like vehicles & fuels, etc as well as context variables like fuel price, etc.). Shared with guidance [add guidance doc?]
+
 
 ### V+F:  
 * ODOT can share our inputs/PowerTrainsAndFuel packages for Oregon legislative policies, they are customized for Oregon (eg packages were built by Brian Gregor here).  Based on our discussion, these are not the same in WA (no Zero Emission Vehicle program with 10-CA-led states; no Low Carbon Fuel Standards policy).  You can borrow our “Reference” for now, but may want to develop WA-version, could benefit from discussion with your DEQ/DOE peers.
