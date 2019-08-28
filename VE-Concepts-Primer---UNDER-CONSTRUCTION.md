@@ -222,6 +222,7 @@ There are no specific inputs to the validation process, as the comparisons are m
     + The user should check the basis used for estimating commercial service DVMT (`ComSvcDvmtGrowthBasis`) and heavy truck DVMT (`HvyTrkDvmtGrowthBasis`).
 
 ## 7.4 Best practices
+[Great to have this in 1 place! Group by Concept?]
 
 The experience to date suggest that several model inputs and assumptions can be changed to better match observed local patterns and trends:
 
