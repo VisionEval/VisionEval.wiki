@@ -112,6 +112,20 @@ _Locate Employment_ Predict the number of workers by age group in each simulated
 Also 3 ways to input fuels -- defaults, composite fuel CI, explicit fuel mix and biofuel shares.
 Non-LDV-HH groups veh modeled in simpler way (on-road "stock" veh mix in 5 yr increments vs. LDV-HH veh built from sales mix and HH attributes, eg. age, income).  LDV-HHs sales mix is buried in package, so not easily changed, alt packages provided over time.]
 
+_Identify number of drivers in each household_
+
+_Identify number of vehicles owned or leased by each household_
+
+_Determine the vehicle type (auto, light truck) of each household vehicle_
+
+_Create and populate a vehicle table_
+
+_Assign a vehicle age to each household vehicle_
+
+_Calculate the cost of owning each household vehicle_
+
+_Adjust household vehicle ownership_ based on the availability and cost of high level car service
+
 
 # 3. Congestion, freight, and emissions  
 (VETravelPerformance, VETravelPerformance-emissions/socCosts, Com+PtranEnergy&Emissions; VETransportSupply) ComSvc,HvyTrk, congestion adj to FC split, ITS/Rd performance, fuel economy adj, emissions
