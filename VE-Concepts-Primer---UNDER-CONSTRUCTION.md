@@ -2,6 +2,9 @@
 
 VisionEval methods differ from traditional travel models.  This **Concepts Primer** is intended to provide a quick study for understanding VE approach. VisionEval is described as a disaggregate demand-aggregate supply model, i.e., it combines rich detail from a synthetic population with aggregate treatments of travel (multi-modal VMT and congestion without explicit trips, or transport networks).  This page is an entry-point for a basic user to understand at a high-level the main model components and overarching key concepts, to assist in developing inputs and evaluating outputs.  Further links will allow the reader to delve into further detail, as they choose.  There are several ways to present this data, but this is one way to get you started.
 
+| **Local policy actions** | [Concepts](#5) | Definitions | Inputs | Best Practices |
+| **Performance Metrics ** | [Concepts](#6)| Definitions | Inputs | Best Practices |
+
 **Outline of VERPSM Concepts**
 
 | Concept |  |  |  |  |
@@ -10,8 +13,6 @@ VisionEval methods differ from traditional travel models.  This **Concepts Prime
 | **Vehicles & Fuels** | [Concepts](#2) | Definitions | Inputs | Best Practices |
 | **Congestion, freight, and emissions** | [Concepts](#3) | Definitions | Inputs | Best Practices |
 | **Budgets & non-auto modes** | [Concepts](#4) | Definitions | Inputs | Best Practices |
-| **Local policy actions** | [Concepts](#5) | Definitions | Inputs | Best Practices |
-| **Performance Metrics ** | [Concepts](#6)| Definitions | Inputs | Best Practices |
 | **Setup & Validation** | [Concepts](#7) | Definitions | Inputs | Best Practices |
 
 [ add graphics such slide 4 & 12 of [April2019 VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), possibly modified to better match organizational structure above?] 
