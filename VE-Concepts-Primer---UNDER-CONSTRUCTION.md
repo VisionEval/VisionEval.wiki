@@ -28,6 +28,10 @@ Each Concept is explored below with details and links covering:
 # 1. Household Synthesis & Land Use
 VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDrivers?
 
+VisionEval takes statewide population inputs, assembles them into households with demographic attributes, and allocates them to input BZone-level dwelling units. Separately BZones are attributed with employment and land use attributes (location type, built form ‘D’ values, mixed use, .  Household members are identified as workers and drivers and number of household vehicles are estimated. Each home and work location is tied to a specific BZone and its associated attributes.
+
+[move this to Policy topic?]Policies are added that apply to each bzone and thus home and work location (e.g, parking restrictions and price, demand management programs, availability of car sharing services. 
+
 ## DEFINITIONS, see [More Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
   * Age groups (for persons and workers)
   * Lifecycle (aggregated NHTS definition) – used in multi-modal travel module
@@ -64,9 +68,6 @@ VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDriver
   * bzone_urban-mixed-use_prop.csv file allows users to establish targets for the proportion of households in each Bzone that are located in urban mixed use neighborhoods. If the value NA is entered, the model will calculate the proportion (see below).
 
 ## HOW ... more how (eg [CreateHouseholds--existing tutorials](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md) or [B. Gregor Apr2019 Training notes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module)
-VisionEval takes statewide population inputs, assembles them into households with demographic attributes, and allocates them to input BZone-level dwelling units. Separately BZones are attributed with employment and land use attributes (location type, built form ‘D’ values, mixed use, .  Household members are identified as workers and drivers and number of household vehicles are estimated. Each home and work location is tied to a specific BZone and its associated attributes.
-
-[move this to Policy topic?]Policies are added that apply to each bzone and thus home and work location (e.g, parking restrictions and price, demand management programs, availability of car sharing services. 
 
 **Synthesize Households**
 
@@ -105,27 +106,36 @@ _Locate Employment_ Predict the number of workers by age group in each simulated
 
 # 2. Vehicles & Fuels 
 (VEHouseholdVehicles, VEPowerTrainsAndFuels, VETravelPerformance-Opcosts&Fee2coverRdcosts)+workers get auto own vs. car svc & own adjustment. AssignDrivers?, veh type, age, costs (own, op)
-* DEFINITIONS
-* INPUTS
-* HOW and [More How-Tutorials](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#6-vehouseholdvehicles-package)
+
+Within each household, VisionEval populates person records with workers, drivers and adds a vehicle access table after determining the number of household owned or leased vehicles. The vehicle access table, adds rows to represent vehicle access for all workers [or drivers?].  It assigns an “own” or CarService designation ("Low" or "High" service levels) to each driver [or workers?]. Eah vehicle is assigned attributes including vehicle type and age. …….Calculates the cost of owning each vehicle, adjust vehicle ownership based on availability and cost of high level car service at their home Azone. 
+
+## DEFINITIONS, see [More Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
+*  Vehicle Type.  Light trucks include pickup trucks, sport utility vehicles, vans, and any other vehicle not classified as a passenger car light trucks. All others are automobiles. Must be consistent with assumptions in VEPowertrainsAndFuels packages.
+*  Vehicle Table. One record for each household of working age [or assigned to be a worker? Driving age?]
+    *  “Owned” for access to vehicles owned or leased by a household. With attributes of Vehicle Type and vehicle age
+    * (workers without a vehicle) “LowCarSvc” or “HighCarSvc” otherwise, based on coverage in home Azone.
+
+## INPUTS
+* (Optional)  driver licensing rate by age group and model year [region_hh_driver_adjust_prop.csv]
+* proportion of household vehicles that are light trucks by Azone and model run year.[ azone_hh_lttrk_prop.csv]
+* car service characteristics by Azone and model run year, including cost per mile of high and low service, average age of car service vehicles, limits on households’ substitutability for owned or leased auto/light trucks    [azone_carsvc_characteristics.csv] – HouseholdVehicles/createVehicleTable module
+* average age of household vehicles by vehicle type (autos and light trucks) by Azone and model run year [azone_hh_veh_mean_age.csv]
+
+## HOW and [More How-Tutorials](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#6-vehouseholdvehicles-package)
 [Add conceptual discussion of input options(see [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 32): major vehicle groups (LDV-HH, LDV-CarSvc, transit, etc. per column in slide table), veh powertrains , fuels and biofuels (rows in slide table).  
 Also 3 ways to input fuels -- defaults, composite fuel CI, explicit fuel mix and biofuel shares.
 Non-LDV-HH groups veh modeled in simpler way (on-road "stock" veh mix in 5 yr increments vs. LDV-HH veh built from sales mix and HH attributes, eg. age, income).  LDV-HHs sales mix is buried in package, so not easily changed, alt packages provided over time.]
 
-_Identify number of drivers in each household_
-
-_Identify number of vehicles owned or leased by each household_
-
-_Determine the vehicle type (auto, light truck) of each household vehicle_
-
-_Create and populate a vehicle table_
-
-_Assign a vehicle age to each household vehicle_
-
-_Calculate the cost of owning each household vehicle_
-
-_Adjust household vehicle ownership_ based on the availability and cost of high level car service
-
+_AssignDrivers Module._  
+Assigns drivers by age group to each household as a function of the numbers of persons and workers by age group, the household income, land use characteristics, and public transit availability. Metropolitan areas also sensitive to transit service level and urban mixed use home location. Optional restriction on drivers by age group and model year, can be used in calibration or to address trends such as lower millennial licensure rates.
+_AssignVehicleOwnership Module_
+determines the number of vehicles owned or leased by each household as a function of household characteristics, land use characteristics, and transportation system characteristics. Metropolitan areas also sensitive to transit service level and urban mixed use home location.  First predicts no vehicle households, and then the number of vehicles owned (up to 6), if any.
+_AssignVehicleType Module._
+Identifies how many household vehicles are light trucks and how many are automobile as a function of number of vehicles, person-to-vehicle and vehicle-to-driver ratios, number of children, dwelling unit type, income, density, and urban mixed use (in metropolitan areas).
+_CreateVehicleTable_
+Creates a vehicle table with a record for every vehicle owned by the household, and additional Vehicle Access records are added to reach the household’s number of workers. Each Vehicle record is populated with household ID and geography fields (azone, marea) and time-to-access vehicle attributes. Each VehicleAccess record is either “own” or (worker without a vehicle) assigned access to a Low or High Car Service, depending upon coverage in the household’s home Azone.
+_AssignVehicleAge_
+Assigns vehicle ages to each household vehicle and Car Service vehicle used by the household as a function of the vehicle type (household vehicles only), household income, and assumed mean vehicle age by vehicle type and Azone. The age model starts with an observed (NHTS2001) vehicle age distribution and relatinoshop between vehicle age and income. Adjustments, based on user average vehicle age inputs (household by auto and light truck, car service overall), use iterative proportional fit methods. 
 
 # 3. Congestion, freight, and emissions  
 (VETravelPerformance, VETravelPerformance-emissions/socCosts, Com+PtranEnergy&Emissions; VETransportSupply) ComSvc,HvyTrk, congestion adj to FC split, ITS/Rd performance, fuel economy adj, emissions
