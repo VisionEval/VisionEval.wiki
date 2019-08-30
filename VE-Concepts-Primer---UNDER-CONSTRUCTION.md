@@ -16,7 +16,10 @@ VisionEval methods differ from traditional travel models.  This **Concepts Prime
 | **Vehicles & Fuels** | [Concepts](#2) | Definitions | Inputs | Best Practices |
 | **Congestion, freight, and emissions** | [Concepts](#3) | Definitions | Inputs | Best Practices |
 | **Budgets & non-auto modes** | [Concepts](#4) | Definitions | Inputs | Best Practices |
-| **Setup & Validation** | [Concepts](#7) | Definitions | Inputs | Best Practices |
+
+| |  |  | 
+| ----------- | ----------- | ----------- |
+| **Setup & Validation** | [Concepts](#7) | Best Practices |
 
 [ add graphics such slide 4 & 12 of [April2019 VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), possibly modified to better match organizational structure above?] 
 
