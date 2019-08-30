@@ -7,7 +7,7 @@ VisionEval methods differ from traditional travel models.  This **Concepts Prime
 | **Local policy actions** | [Concepts](#5)| Best Practices |
 | **Performance Metrics ** | [Concepts](#6)| Best Practices |
 
-**Outline of VERPSM Concepts**
+**Outline of VERSPM Concepts**
 
 | Concept |  |  |  |  |
 | ------ | ----------- | ----------- | ----------- | ----------- |
