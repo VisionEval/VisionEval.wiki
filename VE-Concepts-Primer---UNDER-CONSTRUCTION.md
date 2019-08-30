@@ -128,12 +128,15 @@ Non-LDV-HH groups veh modeled in simpler way (on-road "stock" veh mix in 5 yr in
 
 _AssignDrivers Module._  
 Assigns drivers by age group to each household as a function of the numbers of persons and workers by age group, the household income, land use characteristics, and public transit availability. Metropolitan areas also sensitive to transit service level and urban mixed use home location. Optional restriction on drivers by age group and model year, can be used in calibration or to address trends such as lower millennial licensure rates.
+
 _AssignVehicleOwnership Module_
 determines the number of vehicles owned or leased by each household as a function of household characteristics, land use characteristics, and transportation system characteristics. Metropolitan areas also sensitive to transit service level and urban mixed use home location.  First predicts no vehicle households, and then the number of vehicles owned (up to 6), if any.
 _AssignVehicleType Module._
 Identifies how many household vehicles are light trucks and how many are automobile as a function of number of vehicles, person-to-vehicle and vehicle-to-driver ratios, number of children, dwelling unit type, income, density, and urban mixed use (in metropolitan areas).
+
 _CreateVehicleTable_
 Creates a vehicle table with a record for every vehicle owned by the household, and additional Vehicle Access records are added to reach the household’s number of workers. Each Vehicle record is populated with household ID and geography fields (azone, marea) and time-to-access vehicle attributes. Each VehicleAccess record is either “own” or (worker without a vehicle) assigned access to a Low or High Car Service, depending upon coverage in the household’s home Azone.
+
 _AssignVehicleAge_
 Assigns vehicle ages to each household vehicle and Car Service vehicle used by the household as a function of the vehicle type (household vehicles only), household income, and assumed mean vehicle age by vehicle type and Azone. The age model starts with an observed (NHTS2001) vehicle age distribution and relatinoshop between vehicle age and income. Adjustments, based on user average vehicle age inputs (household by auto and light truck, car service overall), use iterative proportional fit methods. 
 
