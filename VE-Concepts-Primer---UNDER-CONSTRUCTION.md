@@ -52,19 +52,20 @@ VisionEval takes statewide population inputs, assembles them into households wit
   * Bzone-level Built Form “D” variables:  **DENSITY**, **DIVERSITY**, Destination **ACCESSIBILITY**, Pedestrian-oriented network **DESIGN**, Urban **MIXED USE** measures. [based on EPA Smart Location Database definitions]
 
 ## INPUTS..."more Inputs (TBD)" (integrated discussion of inputs that links to current input details/units/rangelimits), [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION) page 
-  * **Pool of Available Households.** Census PUMS data representing actual households and represenative mix of household composition and demographics for your area (rebuild in VESimHousehold package); Oregon default data
-
+  * **Pool of Available Households.** Modelwide, Census PUMS data represents actual households and represenative mix of household composition and demographics for your area it is built into the code (must rebuilt VESimHousehold package for local PUMS data, Oregon data is the default, see [instructions to rebuilt packages])
+ 
   * **Population by Age Control Totals.** Azone-level inputs for
-    (1) regular households and (2) group quarters households (can be 0) include populaton by age (Azone),  average per capita income.  (Optional) constraints on regular households include average household size and proportion of single-person households [[azone_gq_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)][add other files with hyperlinks]
+    (1) regular households and (2) group quarters households (can be 0) include populaton by age (Azone),  average per capita income.  
 
-  * **BZone Employment by type.** Inputs for employment counts by model year of 3 types [total jobs, retail jobs, and service--replace with hyperlink?] in each model year (BZone). (Optional) constraints on aggregated employment rate by age (Azone).[azone_relative_employment.csv][others..]  
+  * **Optional Household adjustments.** (Optional) constraints on regular households include average household size and proportion of single-person households and adjustments to licensure rate for driving age persons. [azone_hh_pop_by_age.csv][[azone_gq_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)][azone_per_cap_inc][azone_hhsize_targets.csv][region_hh_driver_adjust_prop.csv]??
+
+  * **BZone Employment by type.** Inputs for employment counts by model year of 3 types [total jobs, retail jobs, and service--replace with hyperlink?] in each model year (BZone). (Optional) constraints on aggregated employment rate by age (Azone).[bzone_employment.csv][azone_relative_employment.csv] 
      
   * **BZone Dwelling Units.** Bzone-level numbers of dwelling units by model year of 3 types[single-family, multifamily, group quarters] and proportions of each in each Development type [Metropolitan, Town, Rural]. Income quartiles of households in existing dwelling units help VisionEval assign households to a compatible BZone location. [bzone_dwelling_units.csv][bzone_hh_inc_qrtl_prop.csv][bzone_urban-town_du_proportions.csv] 
 
-  * **BZone Land Use.** BZone inputs set the total developable land area (unprotected, removing parks and water), by development type [Urban area, Town area, and Rural area], its location (centroid latitude-longitude) for spatially linking to source data, and defines the built form "Design D" [Pedestrian-oriented intersections are intersections having four or more legs of low-speed roads (<= 30 MPH) which permit pedestrian travel and other pedestrian paths].  These inputs can change by model run year.  
+  * **BZone Land Use.** BZone inputs set the total developable land area (unprotected, removing parks and water), by development type [Urban area, Town area, and Rural area], its location (centroid latitude-longitude) for spatially linking to source data, and defines the built form "Design D" [Pedestrian-oriented intersections are intersections having four or more legs of low-speed roads (<= 30 MPH) which permit pedestrian travel and other pedestrian paths].  These inputs can change by model run year. [bzone_unprotected_area.csv][bzone_lat_lon.csv][bzone_network_design.csv] 
 
-  * **Land Use-Household linkages.** VisionEval assigns a BZone to each household's home and to each household worker's work location, with the associated BZone attributes. The VisionEval calculated "mixed use" character of the BZone can optionally be modified by setting targets for the proportion of households in each Bzone that get assigned to urban mixed use BZone in this process.
-
+  * **Land Use-Household linkages.** VisionEval assigns a BZone to each household's home and to each household worker's work location, with the associated BZone attributes. The VisionEval calculated "mixed use" character of the BZone can optionally be modified by setting targets for the proportion of households in each Bzone that get assigned to urban mixed use BZone in this process.[bzone_urban-mixed-use_prop.csv]
 
 ## HOW ... more how (eg [CreateHouseholds--existing tutorials](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md) or [B. Gregor Apr2019 Training notes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module)
 
@@ -119,6 +120,7 @@ Within each household, VisionEval populates person records with workers, drivers
 * proportion of household vehicles that are light trucks by Azone and model run year.[ azone_hh_lttrk_prop.csv]
 * car service characteristics by Azone and model run year, including cost per mile of high and low service, average age of car service vehicles, limits on households’ substitutability for owned or leased auto/light trucks    [azone_carsvc_characteristics.csv] – HouseholdVehicles/createVehicleTable module
 * average age of household vehicles by vehicle type (autos and light trucks) by Azone and model run year [azone_hh_veh_mean_age.csv]
+[others..]
 
 ## HOW and [More How-Tutorials](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#6-vehouseholdvehicles-package)
 [Add conceptual discussion of input options(see [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 32): major vehicle groups (LDV-HH, LDV-CarSvc, transit, etc. per column in slide table), veh powertrains , fuels and biofuels (rows in slide table).  
