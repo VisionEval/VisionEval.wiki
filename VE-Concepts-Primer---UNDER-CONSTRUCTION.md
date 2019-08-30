@@ -50,32 +50,21 @@ VisionEval takes statewide population inputs, assembles them into households wit
   * Types of dwelling Units:  Single family, multi-family, GQ
   * Home and Work Location Types: Urban, Town, Rural
   * Bzone-level Built Form “D” variables, based on EPA Smart Location Database definitions
-    * **DENSITY**
-    * **DIVERSITY**
-    * Destination **ACCESSIBILITY** 
-    * Pedestrian-oriented network **DESIGN**
-    * Urban **MIXED USE** measure. 
+    **DENSITY**, **DIVERSITY**, Destination **ACCESSIBILITY**, Pedestrian-oriented network **DESIGN**, Urban **MIXED USE** measures. 
 
 ## INPUTS..."more Inputs (TBD)" (integrated discussion of inputs that links to current input details/units/rangelimits), [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION) page 
-  * PUMS data (rebuild in VESimHousehold package); Oregon default data
-  * Azone level forecast number of persons by 6 age groups 
-    * for regular households [[azone_hh_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)]
-    * for group quarters households (can be 0)[[azone_gq_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)]
-  * Optional constraints on regular households (else assume PUMS value?) [filename]
-    * Azone level forecast of average household size for regular households 
-    * Azone level forecast of proportion of regular households that are single-person households 
-  * BZone level forecast emp….[filename]
-  * (Optional) constraints on employment [azone_relative_employment.csv]
-    * employment rate by age and Azone relative to the employment rate for the model 
-  * Azone-level forecast of average per capita income for regular & non-institutional group quarters households [filename]
-  * numbers of single-family dwelling units, multifamily dwelling units, and group quarters units by Bzone and model run year.[ bzone_dwelling_units.csv]
-  * distribution of households by Azone income quartile by Bzone and model run year.[ bzone_hh_inc_qrtl_prop.csv]
-  * bzone_employment.csv file identifies the number of total jobs, retail jobs, and service jobs by Bzone and model run year.
-  * bzone_lat_lon.csv file lists the latitudes and longitudes of the centroids of each Bzone.
+  * **Sample Households.** Census PUMS data representing actual households and represenative mix of household composition and demographics for your area (rebuild in VESimHousehold package); Oregon default data
+  * **Population by Age Control Totals.** Azone-level inputs for
+    (1) regular households and (2) group quarters households (can be 0) include populaton by age (Azone),  average per capita income.  (Optional) constraints on regular households include average household size and proportion of single-person households [[azone_gq_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)][add other files with hyperlinks]
+  * **Employment by type.** Inputs for employment counts by model year of 3 types [total jobs, retail jobs, and service--replace with hyperlink?] in each model year (BZone). (Optional) constraints on aggregated employment rate by age (Azone).[azone_relative_employment.csv][others..]  
+     
+  * **Dwelling Unit.** Bzone-level numbers of dwelling units by model year of 3 types[single-family, multifamily, group quarters]. Income quartiles of households in existing dwelling units help VisionEval assign households to a compatible BZone location. [bzone_dwelling_units.csv][bzone_hh_inc_qrtl_prop.csv]
+ 
   * bzone_urban-town_du_proportions.csv file lists the proportions for single-family, multifamily, and group quarters dwelling units in each Bzone in each model run year that are in Urban locations, and the proportions that are in Townlocations.
-  * bzone_unprotected_area.csv file lists the Urban area, Town area, and Rural area in each Bzone that is developable by model run year. Land that is developable excludes large water bodies and areas that are protected from being developed (e.g. park land).
-  * bzone_network_design.csv file tabulates pedestrian-oriented intersections per square mile by Bzone and model run year. Pedestrian-oriented intersections are intersections having four or more legs of low-speed roads (<= 30 MPH) which permit pedestrian travel and other pedestrian paths.
-  * bzone_urban-mixed-use_prop.csv file allows users to establish targets for the proportion of households in each Bzone that are located in urban mixed use neighborhoods. If the value NA is entered, the model will calculate the proportion (see below).
+
+  * **Land Use.** BZone inputs set the total developable land area (unprotected, removing parks and water), by development type [Urban area, Town area, and Rural area], its location (centroid latitude-longitude) for spatially linking to source data, and defines the built form "Design D" [Pedestrian-oriented intersections are intersections having four or more legs of low-speed roads (<= 30 MPH) which permit pedestrian travel and other pedestrian paths].  These inputs can change by model run year.  
+
+  * **Land Use-Household linkages.** VisionEval estimates the resulting "mixed use" character of the BZone, but users can optionally set targets for the proportion of households in each Bzone that are located in urban mixed use neighborhoods, when VisionEval links each household to a bzone.
 
 ## HOW ... more how (eg [CreateHouseholds--existing tutorials](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md) or [B. Gregor Apr2019 Training notes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module)
 
