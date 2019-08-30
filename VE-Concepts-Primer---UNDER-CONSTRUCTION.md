@@ -79,7 +79,8 @@ _Predict Workers_ The number of workers by age group within each simulated house
 
 _Predict Income_ The income for each simulated household is predicted as a function of the household's worker count by age group, the average per capita income where the household resides, and interactions between age (all and seniors) and income. The models are estimated with Census PUMS data.   
 
-**Land Use Attributes** (assign households to Bzone residence locations and workers to Bzone job locations)
+
+**Land Use Attributes** 
 
 _Calculate 4D Measures_ Several land use built form measures by Bzone are calculated:
    * Density, Diversity, & Destination accessibility are calculated based on BZone population, employment, and dwelling unit datasets and developable land area inputs. 
@@ -88,11 +89,11 @@ _Calculate 4D Measures_ Several land use built form measures by Bzone are calcul
 _Calculate Urban Mixed Use Measure_ An [urban mixed-use measure] for the household is calculated, based on population density of the home Bzone and dwelling unit type. The model is based on 2001 NHTS [VE2001NHTS package]. The model iterates to match an optional input target on household share to locate in mixed use areas.
 
 
-**Land Use-Household interactions** 
+**Land Use-Household Linkages** 
 
-_Assign Location Types_ Assigns households to location types: Urban, Town, Rural. Random assignment based on the household’s housing type and input proportions on the mix of dwelling unit types in each Location type of the Bzone.
+_Assign Location Types_ Households are assigned to land use location types: Urban, Town, Rural. Random assignment based on the household’s housing type and input proportions on the mix of dwelling unit types in each Location type of the Bzone.
 
-_Predict Housing_ This module assigns a dwelling type[SF, MF,GQ] to regular and group quarter households based on the input BZone supply of units by type. Residential households also consider the relative costliness of housing within the AZone (logged ratio of the household’s income relative to the AZone's mean income), household size, oldest age person, and the interaction of size and income ratio. 
+_Predict Housing_ Land Use dwelling type[SF, MF,GQ] are assigned to to regular and group quarter households based on the input BZone supply of units by type. Residential households also consider the relative costliness of housing within the AZone (logged ratio of the household’s income relative to the AZone's mean income), household size, oldest age person, and the interaction of size and income ratio. 
 
 _Locate Employment_ The number of input jobs by Bzone and type [retail, service, total] are scaled so that total jobs equals total household workers within the Marea. A worker table is developed and each worker is assigned to a work Bzone.  The assignment essentially uses a gravity-type model with tabulations of workers and jobs by Bzone (marginal controls) and distance between residence and employment Bzones (IPF seed, inverse of straight-line distances between home and all work BZone centroids). 
 
