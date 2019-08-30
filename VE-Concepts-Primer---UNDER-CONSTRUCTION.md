@@ -5,7 +5,8 @@ VisionEval methods differ from traditional travel models.  This **Concepts Prime
 |Topics of Interest |  |  | 
 | ----------- | ----------- | ----------- |
 | **Local policy actions** | [Concepts](#5)| Best Practices |
-| **Performance Metrics ** | [Concepts](#6)| Best Practices |
+| **Performance Metrics** | [Concepts](#6)| Best Practices |
+| **Scenarios** | [Concepts](#7)| Best Practices |
 
 **Outline of VERSPM Concepts**
 
@@ -206,10 +207,17 @@ ODOT outputs use classification above, like in [RV Strategic Assessment Report](
 
 Add a matrix that maps the outputs to the "influencing variables", so people know what levers to get that outcome, and diagnostics can figure out why expected output did not occur. I've created such a [cheat sheet](https://github.com/VisionEval/VisionEval/wiki/documents/RSPM-TFLmodelVariables_May2017.pdf) for PSU multi-modal model equations (input variables for each equation), but is still too detailed (eg. equations for urban & non-urban and trips & trip length), or maybe keep detailed version for elsewhere, and less detailed version for here.  There is also the Q of how to represent secondary effects,eg. income impacts auto-ownership, which indirectly impacts bike usage. Alternatively could just discuss each topic and influencing factors in text.  
 
-# 7. Setup & Validation
+# 7. Scenarios
+What is a scenario, [what to do with results]
+spin-off from reference scenario(s)
+one dimensional vs. multi (household synthsis run in all runs), 
+VEGUI with multiruns
+Best Practices/Use case
+
+# 8. Setup & Validation
 (VETravelPerformance/LoadDefaultRoadDmtValues)
 
-## 7.1 Concepts
+## 8.1 Concepts
 
 Validation is the assessment of a model's suitability for its intended purpose, often informed by comparisons against information not used in its original development. In traditional transportation planning models the comparison of observed versus modeled link flows is often a key component of validation. [VisionEval is a data-driven model in that most of its inputs values are exogenously defined rather than emergent behavior from complex mathematical equations.] Its aggregate representation of travel demand dictates that it be validated at the same level, with an emphasis on a wider number of comparisons than many traditional models.
 
@@ -223,11 +231,11 @@ There are several options for making adjustments in order to calibrate and valid
 
 The main validation targets have historically included household income, vehicle ownership, vehicle miles of travel, and fuel consumption. The number of workers and drivers within each geography have recently become more widely used. These statistical comparisons can be made for the modeled area as a whole or for large geographies nested within them (e.g., Azones, Mareas). 
 
-## 7.2 Definitions
+## 8.2 Definitions
 [Group last 3 "concepts" policy levers, perf measures, Valication, that don't have def'n, inputs, outputs?]
 There are no definitions that are unique to validation beyond the conceptual considerations noted above. However, the hierarchical nature of [geography in VisionEval](https://github.com/visioneval/visioneval/wiki/VERSPM-Training/VE-RSPM_Inputs_by_Geo.pdf) must be kept in mind, as many of the optional inputs that can used to influence validation outcomes described in the next section are coded at different levels of geography.
 
-## 7.3 Inputs
+## 8.3 Inputs
 
 There are no specific inputs to the validation process, as the comparisons are made to aggregate model outputs. Instead, adjustments can be made to specific modules within each package:
 
@@ -251,7 +259,7 @@ There are no specific inputs to the validation process, as the comparisons are m
     + The user must also provide a regional estimate of heavy truck DVMT (`HvyTrkDvmt`) in the [region_base_year_dvmt.csv]() that is consistent with the urbanized area heavy truck DVMT estimates.
     + The user should check the basis used for estimating commercial service DVMT (`ComSvcDvmtGrowthBasis`) and heavy truck DVMT (`HvyTrkDvmtGrowthBasis`).
 
-## 7.4 Best practices
+## 8.4 Best practices
 [Great to have this in 1 place! Group by Concept?]
 
 The experience to date suggest that several model inputs and assumptions can be changed to better match observed local patterns and trends:
