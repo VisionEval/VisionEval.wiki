@@ -13,6 +13,39 @@ A set of sample inputs for VERSPM can be found [here](https://github.com/VisionE
 # 1. Inputs -- Household Synthesis
 [repeat intro from Concepts page]VisionEval takes statewide population inputs, assembles them into households with demographic attributes, and allocates them to input BZone-level dwelling units. Separately BZones are attributed with employment and land use attributes (location type, built form ‘D’ values, mixed use, .  Household members are identified as workers and drivers and number of household vehicles are estimated. Each home and work location is tied to a specific BZone and its associated attributes.
 
+## Household Attributes
+  * PUMS data (rebuild in VESimHousehold package); Oregon default data
+  * Azone level forecast number of persons by 6 age groups 
+    * for regular households [[azone_hh_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)]
+    * for group quarters households (can be 0)[[azone_gq_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)]
+  * Azone-level forecast of average per capita income for regular & non-institutional group quarters households [filename]
+  * Optional constraints on regular households (else assume PUMS value?) [filename]
+    * Azone level forecast of average household size for regular households 
+    * Azone level forecast of proportion of regular households that are single-person households 
+## Land Use Attributes
+  * bzone_unprotected_area.csv file lists the Urban area, Town area, and Rural area in each Bzone that is developable by model run year. Land that is developable excludes large water bodies and areas that are protected from being developed (e.g. park land).
+  * bzone_network_design.csv file tabulates pedestrian-oriented intersections per square mile by Bzone and model run year. Pedestrian-oriented intersections are intersections having four or more legs of low-speed roads (<= 30 MPH) which permit pedestrian travel and other pedestrian paths.
+  * BZone level employment  identifies the number of total jobs, retail jobs, and service jobs by Bzone and model run year.[bzone_employment.csv]
+  * (Optional) constraints on employment. employment rate by age and Azone relative to the employment rate for the model  [azone_relative_employment.csv]
+  * numbers of single-family dwelling units, multifamily dwelling units, and group quarters units by Bzone and model run year.[ bzone_dwelling_units.csv]
+  * Costliness of housing.  distribution of households by Azone income quartile by Bzone and model run year.[bzone_hh_inc_qrtl_prop.csv]
+  * bzone_lat_lon.csv file lists the latitudes and longitudes of the centroids of each Bzone.
+
+## Land Use-Household linkages
+  * bzone_urban-town_du_proportions.csv file lists the proportions for single-family, multifamily, and group quarters dwelling units in each Bzone in each model run year that are in Urban locations, and the proportions that are in Townlocations.
+  * bzone_urban-mixed-use_prop.csv file allows users to establish targets for the proportion of households in each Bzone that are located in urban mixed use neighborhoods. If the value NA is entered, the model will calculate the proportion .
+
+## Policy Levers
+* bzone_parking.csv file identifies for each Bzone and model run year
+  * Average number of free parking spaces per single-family dwelling
+  * Average number of free parking spaces per multifamily dwelling unit
+  * Average number of free parking spaces per group quarters resident
+  * Proportion of workers working in the Bzone who pay for parking
+  * Proportion of workers paying for parking who are part of a cash-out program
+  * Average daily cost for long-term parking
+* bzone_carsvc_availability.csv file identifies the level of car service (high or low) by Bzone and model run year.
+* bzone_travel_demand_mgt.csv file identifies by Bzone and model run year the proportion of workers working in the Bzone who participate in a strong employee commute options program and the proportion of households residing the the Bzone who participate 
+
 Table below identifies the inputs used in this concept. 
 
 [from [filesummary.xls](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) -- what columns to keep?]
