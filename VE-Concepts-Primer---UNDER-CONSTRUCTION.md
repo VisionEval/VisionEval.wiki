@@ -234,14 +234,10 @@ There are several options for making adjustments in order to calibrate and valid
 
 The main validation targets have historically included household income, vehicle ownership, vehicle miles of travel, and fuel consumption. The number of workers and drivers within each geography have recently become more widely used. These statistical comparisons can be made for the modeled area as a whole or for large geographies nested within them (e.g., Azones, Mareas). 
 
-## 8.2 Definitions
-[Group last 3 "concepts" policy levers, perf measures, Valication, that don't have def'n, inputs, outputs?]
-There are no definitions that are unique to validation beyond the conceptual considerations noted above. However, the hierarchical nature of [geography in VisionEval](https://github.com/visioneval/visioneval/wiki/VERSPM-Training/VE-RSPM_Inputs_by_Geo.pdf) must be kept in mind, as many of the optional inputs that can used to influence validation outcomes described in the next section are coded at different levels of geography.
+## 8.3 More How
+Adjustments can be made to specific modules within each package:
 
-## 8.3 Inputs
-
-There are no specific inputs to the validation process, as the comparisons are made to aggregate model outputs. Instead, adjustments can be made to specific modules within each package:
-
+Essential...vs. fine tuning
 [using local PUMS is necessary, PowertrainsAndFuels is good practice, most others are fine-tuning]
 [can we put more meat in 7.1, classify by importance, show more detail on necessary, and have this be a drill-down detail on another page?]
 [Can we group these by the concepts, or by the bulleted types in 7.1?  "package" organization are obtuse for basic user]
@@ -262,7 +258,7 @@ There are no specific inputs to the validation process, as the comparisons are m
     + The user must also provide a regional estimate of heavy truck DVMT (`HvyTrkDvmt`) in the [region_base_year_dvmt.csv]() that is consistent with the urbanized area heavy truck DVMT estimates.
     + The user should check the basis used for estimating commercial service DVMT (`ComSvcDvmtGrowthBasis`) and heavy truck DVMT (`HvyTrkDvmtGrowthBasis`).
 
-## 8.4 Best practices
+## 8.2 Key Considerations
 [Great to have this in 1 place! Group by Concept?]
 
 The experience to date suggest that several model inputs and assumptions can be changed to better match observed local patterns and trends:
@@ -281,3 +277,7 @@ The experience to date suggest that several model inputs and assumptions can be 
     + Lower employment rates, especially in certain age groups, should be reflected in [azone_relative_employment.csv]()
     + The reduction in driver licensing rates among young drivers should be accounted for in the [region_hh_driver_adjust_prop.csv]() file
  
+## 8.3 Best practices
+## 8.2 Definitions -- DELETE???
+[Group last 3 "concepts" policy levers, perf measures, Valication, that don't have def'n, inputs, outputs?]
+There are no definitions that are unique to validation beyond the conceptual considerations noted above. However, the hierarchical nature of [geography in VisionEval](https://github.com/visioneval/visioneval/wiki/VERSPM-Training/VE-RSPM_Inputs_by_Geo.pdf) must be kept in mind, as many of the optional inputs that can used to influence validation outcomes described in the next section are coded at different levels of geography.
