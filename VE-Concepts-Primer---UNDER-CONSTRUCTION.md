@@ -10,6 +10,8 @@ VisionEval methods differ from traditional travel models.  This **Concepts Prime
 
 **Outline of VERSPM Concepts**
 
+Preface of killer app vs. ABMs -- Disaggregate HH Synth & Aggreagate TRavel (given HH attributes, simply estimates VMT without trip purpose,....Especially important in uncertain future. Can no longer be simply precise about a single future, need scatter show of range of futures to "think better"...HH sythesis gives us veh detail/GHG. Budgets.
+
 | Concept |  |  |  |  |
 | ------ | ----------- | ----------- | ----------- | ----------- |
 | **Household Synthesis & Land Use** | [Concepts](#1) | [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION) |
@@ -35,6 +37,7 @@ Each Concept is explored below with details and links covering:
 # 1. Household Synthesis & Land Use
 VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDrivers?
 
+Preface with why this is valuable/powerful and integral VE element borrowing from ABM, get rich input (policies by HH,eg TDM) and disaggregate output. 
 VisionEval takes statewide population inputs, assembles them into households with demographic attributes, and allocates them to input BZone-level dwelling units. Separately BZones are attributed with employment and land use attributes (location type, built form ‘D’ values, mixed use, .  Household members are identified as workers and drivers and number of household vehicles are estimated. Each home and work location is tied to a specific BZone and its associated attributes.
 
 [move this to Policy topic?]Policies are added that apply to each bzone and thus home and work location (e.g, parking restrictions and price, demand management programs, availability of car sharing services. 
