@@ -23,7 +23,7 @@ Preface of killer app vs. ABMs -- Disaggregate HH Synth & Aggreagate TRavel (giv
 | ----------- | ----------- | ----------- |
 | **Setup & Validation** | [Concepts](#7) | Best Practices |
 
-[ add graphics such slide 4 & 12 of [April2019 VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), possibly modified to better match organizational structure above?] 
+[add graphics such slide 4 & 12 of [April2019 VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), possibly modified to better match organizational structure above?] 
 
 
 Each Concept is explored below with details and links covering: 
@@ -55,11 +55,11 @@ VisionEval takes statewide population inputs, assembles them into households wit
   * **Pool of Available Households.** Modelwide, Census PUMS data represents actual households and represenative mix of household composition and demographics for your area it is built into the code (must rebuilt VESimHousehold package for local PUMS data, Oregon data is the default, see [instructions to rebuilt packages])
  
   * **Population by Age Control Totals.** Azone-level inputs for
-    (1) regular households and (2) group quarters households (can be 0) include populaton by age (Azone),  average per capita income.  
+    (1) regular households and (2) group quarters households (can be 0) include population by age, average per capita income.[azone_hh_pop_by_age.csv][[azone_gq_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)] 
 
-  * **Optional Household adjustments.** (Optional) constraints on regular households include average household size and proportion of single-person households and adjustments to licensure rate for driving age persons. [azone_hh_pop_by_age.csv][[azone_gq_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)][azone_per_cap_inc][azone_hhsize_targets.csv][region_hh_driver_adjust_prop.csv]??
+  * **Optional Household adjustments.** (Optional) constraints on regular households include average household size and proportion of single-person households and adjustments to licensure rate for driving age persons. [azone_per_cap_inc][azone_hhsize_targets.csv][region_hh_driver_adjust_prop.csv]??
 
-  * **BZone Employment by type.** Inputs for employment counts by model year of 3 types [total jobs, retail jobs, and service--replace with hyperlink?] in each model year (BZone). (Optional) constraints on aggregated employment rate by age (Azone).[bzone_employment.csv][azone_relative_employment.csv] 
+  * **BZone Employment by type.** Inputs for employment counts by model year of 3 types [total jobs, retail jobs, and service] in each model year (BZone). (Optional) constraints on aggregated employment rate by age (Azone).[bzone_employment.csv][azone_relative_employment.csv] 
      
   * **BZone Dwelling Units.** Bzone-level numbers of dwelling units by model year of 3 types[single-family, multifamily, group quarters] and proportions of each in each Development type [Metropolitan, Town, Rural]. Income quartiles of households in existing dwelling units help VisionEval assign households to a compatible BZone location. [bzone_dwelling_units.csv][bzone_hh_inc_qrtl_prop.csv][bzone_urban-town_du_proportions.csv] 
 
@@ -67,7 +67,7 @@ VisionEval takes statewide population inputs, assembles them into households wit
 
   * **Land Use-Household linkages.** VisionEval assigns a BZone to each household's home and to each household worker's work location, with the associated BZone attributes. The VisionEval calculated "mixed use" character of the BZone can optionally be modified by setting targets for the proportion of households in each Bzone that get assigned to urban mixed use BZone in this process.[bzone_urban-mixed-use_prop.csv]
 
-## HOW ... more how (eg [CreateHouseholds--existing tutorials](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md) or [B. Gregor Apr2019 Training notes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module)
+## HOW ... more how (eg [CreateHouseholdsTutorials](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md) or [CreateHouseholdsTraining notes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module)
 
 **Synthesize Households**
 
