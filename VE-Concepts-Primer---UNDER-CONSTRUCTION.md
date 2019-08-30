@@ -71,38 +71,30 @@ VisionEval takes statewide population inputs, assembles them into households wit
 
 **Synthesize Households**
 
-_Create Households_ (PUMS-identified types of households are expanded to meet user inputs)  Census PUMS (public use micro-sample) data provide probabilities that a person in one of the 6 age groups would be found in each of hundreds of household types.
-   * Regular households: the module uses a iterative matrix balancing process to allocate persons by age to each of the PUMS household types matching input totals and optional constraints. 
-   * Non-institutional group quarters households are simulated as single-person households
+_Create Households_ PUMS-identified types of sample households are expanded to meet user control totals and other demographic inputs. Census PUMS (public use micro-sample) data provide probabilities that a person in one of the 6 age groups would be found in each of hundreds of household types.
+   * Regular households: the module uses a matrix balancing process to allocate persons by age to each of the PUMS household types, in a way that matches input control totals and optional constraints. 
+   * Non-institutional group quarters households are simulated as single-person households.
 
-_Predict Workers_ Predict the number of workers by age group in each simulated household using Census PUMS probabilities
+_Predict Workers_ The number of workers by age group within each simulated household is predicted using Census PUMS probabilities.
 
-_Predict Income_ Predict the income for each simulated household given the number of workers in each age group and the average per capita income for the Azone where the household resides.
-   * Household income models are estimated for regular households and for group quarters households using PUMS data.  Linear regression models based on district-level (AZone) per capita income, number of workers by age, and interactions between age (all and seniors) and income. 
+_Predict Income_ The income for each simulated household is predicted as a function of the household's worker count by age group, the average per capita income where the household resides, and interactions between age (all and seniors) and income. The models are estimated with Census PUMS data.   
 
-**Land Use** (assign households to Bzone residence locations and workers to Bzone job locations)
+**Land Use Attributes** (assign households to Bzone residence locations and workers to Bzone job locations)
 
-_Predict Housing_ This module assigns a housing type, to regular households based on the respective supplies of SF and MF dwelling units in the Azone where the household resides. Binomial logit model using PUMS data based on household’s oldest age person, logged income ratio, household size, interaction of logged income ratio and household size.
+_Calculate 4D Measures_ Several land use built form measures by Bzone are calculated:
+   * Density, Diversity, & Destination accessibility are calculated based on BZone population, employment, and dwelling unit datasets and developable land area inputs. 
+   * Design is a user input.
 
-Assigns each household to a Bzone based on:
-   * Regular households: supply of housing units by type in each Bzone and the relative costliness of housing (see below).
-   * Group quarters households: supply of group quarters units by Bzone.
+_Calculate Urban Mixed Use Measure_ An [urban mixed-use measure] for the household is calculated, based on population density of the home Bzone and dwelling unit type. The model is based on 2001 NHTS [VE2001NHTS package]. The model iterates to match an optional input target on household share to locate in mixed use areas.
 
-_Locate Employment_ Places employment in Bzones based on input assumptions of employment by type and Bzone. Employment numbers adjusted to balance with user input on regional worker totals. 
 
-Assigns household workers to Bzone employment locations as a function of the number of jobs in each Bzone and the inverse of distance (crow-flies, centroid lat-lon distance) between residence and employment Bzones. IPF with job total marginal and distance seed matrix.
+**Land Use-Household interactions** 
 
 _Assign Location Types_ Assigns households to location types: Urban, Town, Rural. Random assignment based on the household’s housing type and input proportions on the mix of dwelling unit types in each Location type of the Bzone.
 
-_Calculate 4D Measures_ Calculates several 4D measures by Bzone. 
-   * Density, Diversity, & Accessibility are calculated based on BZone population, employment, and housing datasets and developable area inputs. 
-   * Design is an input
+_Predict Housing_ This module assigns a dwelling type[SF, MF,GQ] to regular and group quarter households based on the input BZone supply of units by type. Residential households also consider the relative costliness of housing within the AZone (logged ratio of the household’s income relative to the AZone's mean income), household size, oldest age person, and the interaction of size and income ratio. 
 
-_Calculate Urban Mixed Use Measure_ - calculate land use attributes that are used in other modules. Calculates an urban mixed-use measure for the household, based on population density of the home Bzone and housing type. A binary logit model is used based on 2001 NHTS (VE2001NHTS package, w/SLD?). a binary search algorithm iterates to match an optional targeted household share in mixed use areas.
-
-_Locate Employment_ Predict the number of workers by age group in each simulated household
-
-
+_Locate Employment_ The number of input jobs by Bzone and type [retail, service, total] are scaled so that total jobs equals total household workers within the Marea. A worker table is developed and each worker is assigned to a work Bzone.  The assignment essentially uses a gravity-type model with tabulations of workers and jobs by Bzone (marginal controls) and distance between residence and employment Bzones (IPF seed, inverse of straight-line distances between home and all work BZone centroids). 
 
 # 2. Vehicles & Fuels 
 (VEHouseholdVehicles, VEPowerTrainsAndFuels, VETravelPerformance-Opcosts&Fee2coverRdcosts)+workers get auto own vs. car svc & own adjustment. AssignDrivers?, veh type, age, costs (own, op)
