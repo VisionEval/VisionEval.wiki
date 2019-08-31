@@ -286,19 +286,3 @@ The experience to date suggest that several model inputs and assumptions can be 
 ## 8.2 Definitions -- DELETE???
 [Group last 3 "concepts" policy levers, perf measures, Valication, that don't have def'n, inputs, outputs?]
 There are no definitions that are unique to validation beyond the conceptual considerations noted above. However, the hierarchical nature of [geography in VisionEval](https://github.com/visioneval/visioneval/wiki/VERSPM-Training/VE-RSPM_Inputs_by_Geo.pdf) must be kept in mind, as many of the optional inputs that can used to influence validation outcomes described in the next section are coded at different levels of geography.
-
-•	Vehicles & Fuels (VEHouseholdVehicles, VEPowerTrainsAndFuels, VETravelPerformance-Opcosts&Fee2coverRdcosts)+workers get auto own vs. car svc & own adjustment. AssignDrivers?, veh type, age, costs (own, op)
-•	VEHouseholdVehicles/AssignVehicleType – Auto vs. L:tTrk
-•	VEHouseholdVehicles/CreateVehicleTable
-•	VEHouseholdVehicles/ AssignVehicleAge
-•	VEHouseholdVehicles/CalculateVehicleOwnCost
-•	VEHouseholdVehicles/AdjustVehicleOwnership
-•	VETravelPerformance/CalculateVehicleOperatingCost + carsvc access + pricing
-•	Budgets & non-auto modes (VEHouseholdTravel, VETravelPerformance-budget), HH VMT estim+trips, alt mode trips/diversion, TDM/IMP methods? 
-•	VEHouseholdTravel\ CalculateHouseholdDvmt
-•	VEHouseholdTravel\ CalculateAltModeTrips
-•	VEHouseholdTravel\ CalculateVehicleTrips
-•	VEHouseholdTravel\ DivertSovTravel
-•	VEHouseholdTravel\ ApplyDvmtReductions (TDM/IMP, SOV diversion, )
-•	VETravelPerformance \BudgetHouseholdDvmt
-
