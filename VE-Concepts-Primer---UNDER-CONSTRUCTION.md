@@ -222,10 +222,10 @@ This module calculates average daily vehicle trips for households consistent wit
 
 In the first step, average trip length are estimated on the survey day and applied stochastically over 1000 days to capture variation day-to-day before an averages is estimated. All households are sensitive to the households number of drivers and non-drivers, income, auto insufficiency (drivers<autos) and neighborhood population density, and interactions between income and drivers/non-driver counts.  Metropolitan areas are also influenced by living in urban mixed-use neighborhoods, freeway supply, and the interaction of mixed-use and population density.
 
-VEHouseholdTravel\ [_ApplyDvmtReductions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#75-applydvmtreductions-module>) (TDM/IMP, SOV diversion, )
-This module applies travel changes from various policies. Household DVMT is reduced due input [Travel Demand Management program]() participation as well as input [SOV diversion]() to bikes. the SOV diversion also increases bike trips (diverted SOV DVMT divided by SOV average trip length).
+VEHouseholdTravel\[_ApplyDvmtReductions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#75-applydvmtreductions-module>) 
+Each household's DVMT is adjusted for their [Travel Demand Management program(s)]() participation. if any, as well as input from metropolitan-area [SOV diversion]() goals. The SOV diversion also increases bike trips (diverted SOV DVMT divided by SOV average trip length).
 
-### **Household Vehicle Travel (including budget/other adjustments)**
+### **Household Non-vehicle Travel**
 
 VEHouseholdTravel\ [_DivertSovTravel_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#74-divertsovtravel-module>)
 Household single-occupant vehicle (SOV) travel is reduced to achieve micro-transportation input policy goals, i.e., for diverting a portion of SOV travel within a 20-mile tour distance (round trip distance). This allows evaluating the potential for light-weight vehicles (e.g. bicycles, electric bikes, electric scooters) and infrastructure to support their use, in reducing SOV travel.
