@@ -168,7 +168,9 @@ Capacity is adjusted by Fwy-Art ITS policies (other than speed smoothing). Conge
 (VEHouseholdTravel, VETravelPerformance-budget), HH VMT estim+trips, alt mode trips/diversion, TDM/IMP methods? 
 How household travel trips/trip lengths are generated.  How various pricing policies impact HH VMT & CarSvc. Adjustment for TDM/IMP and SOV diversion.
 
-Travel of various modes by households (vehicle, transit, bike, and walk modes) is simply estimated as a function of the rich demographic and land use attributes tied to each household [concept #1]. In metropolitan areas, travel is also influenced by inputs on transport supply on a per capita basis, i.e., available roadway capacity and bus-equivalent transit service levels. Compared to traditional travel models, these are simple regression models for the most part to estimate trips and miles (linked by average trip lengths). Adjustments are made to account for input policies on TDM (home & work-based) and short trip SOV diversion.
+Travel of various modes by households (vehicle, transit, bike, and walk modes) is simply estimated as a function of the rich demographic and land use attributes tied to each household [concept #1]. In metropolitan areas, travel is also influenced by inputs on transport supply on a per capita basis, i.e., available roadway capacity and bus-equivalent transit service levels. Compared to traditional travel models, these are simple regression models for the most part to estimate trips and miles (linked by average trip lengths). 
+
+In order to respond to pricing policies and energy costs, VisionEval imposes a budget limitation, a maximum share of annual household income that annual vehicle operating costs must stay below. After the budget limitation, Household VMT is further adjusted for household participation in TDM (home & work-based) and short trip SOV diversion, before calculating household trips for all modes. The household's bike miles are also adjusted to reflect SOV diversion input. 
 
 ## DEFINITIONS, see [more definitions]()
   * term (summary list only)
