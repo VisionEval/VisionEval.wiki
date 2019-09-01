@@ -64,8 +64,18 @@ CAUTION:  The model assumes high-caliber TDM programs are in place that produce 
 (VETravelPerformance, VETravelPerformance-emissions/socCosts, Com+PtranEnergy&Emissions; VETransportSupply) ComSvc,HvyTrk, congestion adj to FC split, ITS/Rd performance, fuel economy adj, emissions
 
 
-# 4. Budgets & non-auto modes 
+# 4. Household Travel & Budgets 
 (VEHouseholdTravel, VETravelPerformance-budget), HH VMT estim+trips, alt mode trips/diversion, TDM/IMP methods? 
+
+  * Transit D:  Weekday PM Peak Period visits by transit service within 0.25 miles."EPA analyzed GTFS data to calculate the frequency of service for each transit route between 4:00 and 7:00 PM on a weekday. Then, for each block group, EPA identified transit routes with service that stops within 0.4 km (0.25 miles). Finally EPA summed total aggregate service frequency by block group. Values for this metric are expressed as service frequency per hour of service."
+  * Transit Service Modes: Transit Service is characterized by 8 modes (as defined in the National Transit Database) 
+    * VP = Vanpool and similar
+    * MB = Standard motor bus
+    * RB = Bus rapid transit and commuter bus
+    * MG = Monorail/automated guideway
+    * SR = Streetcar/trolley bus/inclined plane
+    * HR = Heavy Rail/Light Rail
+    * CR = Commuter Rail/Hybrid Rail/Cable Car/Aerial Tramway
 
 
 # 5. Local policy actions 
