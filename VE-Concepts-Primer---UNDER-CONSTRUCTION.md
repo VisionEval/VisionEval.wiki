@@ -17,7 +17,7 @@ Preface of killer app vs. ABMs -- Disaggregate HH Synth & Aggreagate TRavel (giv
 | **Household Synthesis & Land Use** | [Concepts](#1) | [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION) |
 | **Vehicles & Fuels** | [Concepts](#2) | Definitions | Inputs | Best Practices |
 | **Congestion, freight, and emissions** | [Concepts](#3) | Definitions | Inputs | Best Practices |
-| **Budgets & non-auto modes** | [Concepts](#4) | Definitions | Inputs | Best Practices |
+| **Household Travel (all modes) & Budgets** | [Concepts](#4) | Definitions | Inputs | Best Practices |
 
 | |  |  | 
 | ----------- | ----------- | ----------- |
@@ -46,7 +46,7 @@ Policies are added that apply to each bzone and thus to households via their ass
   * Demand management programs (home and work-based)
   * Availability of car sharing services. 
 
-## DEFINITIONS, see [More Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
+## DEFINITIONS, see [more definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
   * Age groups (for persons and workers)
   * Lifecycle (aggregated NHTS definition) – used in multi-modal travel module
   * Annual income
@@ -57,11 +57,11 @@ Policies are added that apply to each bzone and thus to households via their ass
    * Worker parking cash-out program.xxx
    * Car service:  Low and High service, including taxis, car sharing services (e.g. Car-To-Go, Zipcar), and future automated taxi services. 
 
-## INPUTS...[more Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)  [Best Practices-inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION)  
-  * **Pool of Available Households.** Modelwide, Census PUMS data represents actual households and represenative mix of household composition and demographics for your area it is built into the code (must rebuilt VESimHousehold package for local PUMS data, Oregon data is the default, see [instructions to rebuilt packages])
+## INPUTS...[more inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)  [best practices-inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION)  
+  * **Pool of Available Households.** Modelwide, Census PUMS data represents actual households and representative mix of household composition and demographics for your area it is built into the code (must rebuilt VESimHousehold package for local PUMS data, Oregon data is the default, see [instructions to rebuilt packages])
  
   * **Population by Age Control Totals.** Azone-level inputs for
-    (1) regular households and (2) group quarters households (can be 0) include population by age, average per capita income.[azone_hh_pop_by_age.csv][[azone_gq_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)] 
+    (1) regular households and (2) group quarters households (can be 0) include population by age, average per capita income.[azone_hh_pop_by_age.csv][azone_gq_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds) 
 
   * **Optional Household adjustments.** (Optional) constraints on regular households include average household size and proportion of single-person households and adjustments to licensure rate for driving age persons. [azone_per_cap_inc][azone_hhsize_targets.csv][region_hh_driver_adjust_prop.csv]??
 
@@ -73,7 +73,7 @@ Policies are added that apply to each bzone and thus to households via their ass
 
   * **Land Use-Household linkages.** VisionEval assigns a BZone to each household's home and to each household worker's work location, with the associated BZone attributes. The VisionEval calculated "mixed use" character of the BZone can optionally be modified by setting targets for the proportion of households in each Bzone that get assigned to urban mixed use BZone in this process.[bzone_urban-mixed-use_prop.csv]
 
-## HOW ... more how (eg [CreateHouseholdsTutorials](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md) or [CreateHouseholdsTraining notes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module)
+## HOW ... more how, [CreateHouseholdsTutorials](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md) or [CreateHouseholdsTraining notes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module)
 
 ### **Synthesize Households**
 
@@ -164,8 +164,12 @@ How non-HH vehicles are added to enable congestion model (need full VMT vs. lane
 Capacity is adjusted by Fwy-Art ITS policies (other than speed smoothing). Congestion model iterates to balance generalized cost btwn Fwy & Arterials (initial plit is provide in set-up inputs, HH able to move more than other vehicles). Speeds used to adjust MPG (varies by powertrain).  MPG are further adjusted by efficiency measures -- ecodrive & speed-smoothing. 
 * MORE HOW 
 
-# 4. Budgets & non-auto modes 
+# 4. Household Travel (all modes) & Budgets 
 (VEHouseholdTravel, VETravelPerformance-budget), HH VMT estim+trips, alt mode trips/diversion, TDM/IMP methods? 
+How household travel trips/trip lengths are generated.  How various pricing policies impact HH VMT & CarSvc. Adjustment for TDM/IMP and SOV diversion.
+
+Travel of various modes by households (trips and miles) is simply estimated as a function of the rich demographic and land use attributes tied to each household [concept #1].  Compared to traditional travel models, these are simple regression models for the most part, with adjustments to account for input policies on TDM (home & work-based) and short trip SOV diversion. 
+
 * DEFINITIONS
 * Household DVMT by percentile. In addition to average day (7 days), VisionEval estimates DVMT for each 5% percentile (e.g. 5th percentile, 10th percentile, 15th percentile, etc.) as well as the 99th percentile. This is used to help identify whether an EV vehicle is feasible for this households typical travel
 
@@ -173,29 +177,36 @@ SOV diversion] qualifying SOV tours (i.e. round trip tours 20 miles or less in l
 
 Travel Demand Management program]() participation 
 
+Household VMT - (auto and car share)
+
 * INPUTS
 Outline all possible pricing policies in one place...
 azone_prop_sov_dvmt_diverted.csv file identifies goals for the proportion of household DVMT in single occupant vehicle tours with round-trip distances of 20 miles or less be diverted to bicycling or other slow speed modes of travel.
 
-* HOW 
-How various pricing policies impact HH VMT & CarSvc. How alt mode trips/trip lengths are generated.  Adjustment for TDM/IMP.
-## AltMode Travel
-•  VEHouseholdTravel\ [_CalculateHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#71-calculatehouseholddvmt-module>)
+Roads -- transport supply
+
+Transit service level -- transport supply
+
+## HOW more how, [**Tutorials](),or [**TrainingNotes]()
+
+### **Household Travel (all modes)**
+
+* VEHouseholdTravel\ [_CalculateHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#71-calculatehouseholddvmt-module>)
 Household average daily vehicle miles traveled (VMT) is estimated as a function of household characteristics, vehicle ownership, and attributes of the neighborhood and metropolitan area where the household resides. It also calculates household DVMT percentiles which are used by other modules to calculate whether a household is like to an an electric vehicle (EV) and to calculate the proportions of plug-in hybrid electric vehicles (PHEV) DVMT powered by electricity. Uses NHTS2001 data (VE2001NHTS package)
 
 First  households with no DVMT on the travel day are identified as a function of the home neighborhood population density, and household attributes including income, auto ownership (esp is no autos), number of workers, kids, and drivers. Metropolitan households are also influenced by whether they live in urban mixed-use areas and the metro-area's transit service level. For those that do travel, DMVT (distribution and dispersion models) is estimated as a function of the same variables but substituting freeway lane-miles for transit service (in metropolitan areas) and more variables on auto ownership (esp 0 or 1 vehicle). Average and DVMT quantiles are estimated to reflect day-to-day variance that helps identify whether an EV vehicle is feasible for this households typical travel. To eliminate unreasonable predictions, average household DVMT is capped at the 99th percentile value for average DVMT of households in the region.
 
-•  VEHouseholdTravel\ [_CalculateAltModeTrips_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#72-calculatealtmodetrips-module>)
+*  VEHouseholdTravel\ [_CalculateAltModeTrips_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#72-calculatealtmodetrips-module>)
 This module calculates household transit trips, walk trips, and bike trips. The models are sensitive to household DVMT so they are run after all household DVMT adjustments (e.g. to account for cost on household DVMT) are made. Twelve models estimate trips for the 3 modes in metropolitan and non-metropolitan areas, in 2-steps each. The first step determines whether a household has any altmode trips and the second part determines the number of trips.  All of the models include terms for household variables (size-esp 20-20yrs, decreases with income, number of persons by age group) and DVMT (decreases with higher veh travel).  Neighborhood population density factors in the all but bike trip models. For households in metropolitan areas transit service level has an impact as well, with transit also sensitive to when residents live in urban mixed-use neighborhoods.
 
-•  VEHouseholdTravel\ [_DivertSovTravel_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#74-divertsovtravel-module>)
+*  VEHouseholdTravel\ [_DivertSovTravel_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#74-divertsovtravel-module>)
 Household single-occupant vehicle (SOV) travel is reduced to achieve micro-transportation input policy goals, i.e., for diverting a portion of SOV travel within a 20-mile tour distance (round trip distance). This allows evaluating the potential for light-weight vehicles (e.g. bicycles, electric bikes, electric scooters) and infrastructure to support their use, in reducing SOV travel.
 
 VisionEal first estimates the amount of each household's DVMT that occurs in SOV tours having round trip distances of 20 miles or less, and secondly the average trip length within those tours. Both models are sensitive to household's neighborhood density, number of drivers, auto sufficiency (less vehicles than drivers), and income. The household's qualifying SOV trips is also sensitive to the dwelling type, number of kids, and the household's overall DVMT, while the trip length of diverted trips is sensitive to number of non-drivers, and in metropolitan areas, urban mixed-use and freeway supply.  Both models have multiple stages, including stochastic simulations to capture day-to-day variations.  
 
 The diversion of these short trips is assumed to only apply in urban and town [location types]().  The DVMT reductions are allocated to households as a function of the household's SOV DVMT and (the inverse of) SOV trip length. In other words, it is assumed that households having more qualifying SOV travel and households having shorter SOV trips will be more likely to divert SOV travel to bicycle-like modes.The results (%diverted DVMT, average trip length of diverted DVMT) are implemented elsewhere (ApplyDvmtReductions module) to reduce DMVT and increase bike trips  Zero vehicle households are not allowed to divert SOV travel. Census PUMS data is used to estimate the models (VE2001NHTS package) 
 
-•  VEHouseholdTravel\ [_ApplyDvmtReductions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#75-applydvmtreductions-module>) (TDM/IMP, SOV diversion, )
+*  VEHouseholdTravel\ [_ApplyDvmtReductions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#75-applydvmtreductions-module>) (TDM/IMP, SOV diversion, )
 This module applies travel changes from various policies. Household DVMT is reduced due input [Travel Demand Management program]() participation as well as input [SOV diversion]() to bikes. the SOV diversion also increases bike trips (diverted SOV DVMT divided by SOV average trip length).
 
 
