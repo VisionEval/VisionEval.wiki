@@ -194,8 +194,9 @@ Household VMT - (auto and car share)
 Outline all possible pricing policies in one place...
 azone_prop_sov_dvmt_diverted.csv file identifies goals for the proportion of household DVMT in single occupant vehicle tours with round-trip distances of 20 miles or less be diverted to bicycling or other slow speed modes of travel.
 
-  * **Transport Supply(metropolitan areas only).**  paragraph.[files] 
-  Inputs define roadway capacity (lane-miles of arterials and freeways) and transit service levels (annual revenue service miles for each of the 8 transit modes) for the urbanized area portion of each Marea by model run year. A separate Bzone-level input sets neighborhood transit accessibility or [Transit D]().  [marea_lane_miles.csv]()[marea_transit_service.csv]()[bzone_transit_service.csv]()
+  * **Transport Supply(metropolitan areas only).**
+Inputs define roadway capacity (lane-miles of arterials and freeways) and transit service levels (annual revenue service miles for each of the 8 transit modes) for the urbanized area portion of each Marea by model run year. A separate Bzone-level input sets neighborhood transit accessibility or [Transit D]().  [marea_lane_miles.csv]()[marea_transit_service.csv]()[bzone_transit_service.csv]()
+  * **Household Budget.**  US BLS CES data is used to estimate the maximum proportion of income the household is willing to pay for vehicle operations. The proportion varies with income.
 
 ## HOW more how, [**Tutorials](),or [**TrainingNotes]()
 
@@ -214,7 +215,7 @@ Household average daily vehicle miles traveled (VMT) is estimated as a function 
 
 First  households with no DVMT on the travel day are identified as a function of the home neighborhood population density, and household attributes including income, auto ownership (esp is no autos), number of workers, kids, and drivers. Metropolitan households are also influenced by whether they live in urban mixed-use areas and the metro-area's transit service level. For those that do travel, DMVT (distribution and dispersion models) is estimated as a function of the same variables but substituting freeway lane-miles for transit service (in metropolitan areas) and more variables on auto ownership (esp 0 or 1 vehicle). Average and DVMT quantiles are estimated to reflect day-to-day variance that helps identify whether an EV vehicle is feasible for this households typical travel. To eliminate unreasonable predictions, average household DVMT is capped at the 99th percentile value for average DVMT of households in the region.
 
-VETravelPerformance \[_BudgetHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#98-budgethouseholddvmt-module>).  
+VETravelPerformance\ [_BudgetHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#98-budgethouseholddvmt-module>).  
 Household DVMT is adjusted to keep within the household's vehicle operating cost budget. The maximum proportion of income the household is willing to pay for vehicle operations is estimated based CES data, where the proportions vary with income. The household's DMVT is then reduced as needed to keep annual vehicle operating cost within that share of the household's annual income. Annual vehicle operating costs include the household's DVMT times their own [per mile vehicle costs](), adding credits for selected annual payments (annual work parking fee if in a [work parking cash-out program](), annual vehicle insurance if in a [PAYD insurance program](), and annual auto ownership costs if [car service program]() reduced auto ownership). The module relies on aggregate survey data from the U.S. Bureau of Labor Statistics (BLS) Consumer Expenditure Survey (CES) for years 2003-2015.
 
 VEHouseholdTravel\ [_CalculateVehicleTrips_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#73-calculatevehicletrips-module>)
@@ -222,7 +223,7 @@ This module calculates average daily vehicle trips for households consistent wit
 
 In the first step, average trip length are estimated on the survey day and applied stochastically over 1000 days to capture variation day-to-day before an averages is estimated. All households are sensitive to the households number of drivers and non-drivers, income, auto insufficiency (drivers<autos) and neighborhood population density, and interactions between income and drivers/non-driver counts.  Metropolitan areas are also influenced by living in urban mixed-use neighborhoods, freeway supply, and the interaction of mixed-use and population density.
 
-VEHouseholdTravel\[_ApplyDvmtReductions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#75-applydvmtreductions-module>) 
+VEHouseholdTravel\ [_ApplyDvmtReductions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#75-applydvmtreductions-module>) 
 Each household's DVMT is adjusted for their [Travel Demand Management program(s)]() participation. if any, as well as input from metropolitan-area [SOV diversion]() goals. The SOV diversion also increases bike trips (diverted SOV DVMT divided by SOV average trip length).
 
 ### **Household Non-vehicle Travel**
