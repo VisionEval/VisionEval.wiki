@@ -6,7 +6,7 @@ A set of sample inputs for VERSPM can be found [here](https://github.com/VisionE
  * [Household Synthesis](#1)
  * [Vehicles & Fuels](#2)
  * [Congestion, freight, and emissions](#3)
- * [Budgets & non-auto modes](#4)
+ * [Household Travel & Budgets](#4)
  * [Local policy actions](#5)
  * [Setup & Validation](#6)
 
@@ -67,6 +67,11 @@ Table below identifies the inputs used in this concept.
 |VELandUse/Calculate4DMeasures|land use|bzone_unprotected_area.csv|Land Area (water and large protected lands removed) by location type (Urban, Town, Rural) by year by Bzone|
 |VELandUse /LocateEmployment|land use|bzone_lat_lon.csv	Bzone Centroid Latitute/Longitude by year by Bzone|
 |VELandUse/CalculateUrbanMixMeasure|land use|bzone_urban-mixed-use_prop.csv|(optional) Share of HHs in Urban Mixed Use Neighborhoods by Year and Bzone [NHTS Claritas Urban Mixed Use definition]|
+
+# 4. Household Travel 7 Budgets Inputs 
+  * bzone_transit_service.csv: Input within metropolitan areas, that defines the neighborhood (Bzone) transit accessibility and service frequency, or [Transit D](). CAUTION: Needs to be consistent with overall marea_transit_service.csv. 
+  * marea_transit_service.csv file identifies the annual revenue service miles for each of the 8 transit modes listed above by Marea and model run year.
+  * marea_lane_miles.csv file identifies the lane-miles of freeways and lane-miles of arterials in the urbanized area portion of each Marea by model run year.
 
 # 5. Inputs -- Pricing [Add table like in ODOT UG, maybe better in best practices?]
 Pricing is one of the most effective and market-based policy in reducing vehicle miles travelled, promoting healthy active modes, and reducing energy use and emissions.  In VE the following pricing types combine to make up the travel costs faced by households relative to household budget:
