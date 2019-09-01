@@ -164,13 +164,15 @@ How non-HH vehicles are added to enable congestion model (need full VMT vs. lane
 Capacity is adjusted by Fwy-Art ITS policies (other than speed smoothing). Congestion model iterates to balance generalized cost btwn Fwy & Arterials (initial plit is provide in set-up inputs, HH able to move more than other vehicles). Speeds used to adjust MPG (varies by powertrain).  MPG are further adjusted by efficiency measures -- ecodrive & speed-smoothing. 
 * MORE HOW 
 
-# 4. Household Travel (all modes) & Budgets 
+# 4. Household Travel (all modes), Costs, & Budgets 
 (VEHouseholdTravel, VETravelPerformance-budget), HH VMT estim+trips, alt mode trips/diversion, TDM/IMP methods? 
 How household travel trips/trip lengths are generated.  How various pricing policies impact HH VMT & CarSvc. Adjustment for TDM/IMP and SOV diversion.
 
 Travel of various modes by households (vehicle, transit, bike, and walk modes) is simply estimated as a function of the rich demographic and land use attributes tied to each household [concept #1]. In metropolitan areas, travel is also influenced by inputs on transport supply on a per capita basis, i.e., available roadway capacity and bus-equivalent transit service levels. Compared to traditional travel models, these are simple regression models for the most part to estimate trips and miles (linked by average trip lengths). 
 
-In order to respond to pricing policies and energy costs, VisionEval imposes a budget limitation, a maximum share of annual household income that annual vehicle operating costs must stay below. After the budget limitation, Household VMT is further adjusted for household participation in TDM (home & work-based) and short trip SOV diversion, before calculating household trips for all modes. The household's bike miles are also adjusted to reflect SOV diversion input. 
+In order to respond to pricing policies and energy costs, VisionEval imposes a budget limitation, a maximum share of annual household income that annual vehicle operating costs must stay below. A household-specific average(across vehicles?) vehicle operating costs per mile of travel is calculated based on .... 
+
+After the budget limitation, Household VMT is further adjusted for household participation in TDM (home & work-based) and short trip SOV diversion, before calculating household trips for all modes. The household's bike miles are also adjusted to reflect SOV diversion input. 
 
 ## DEFINITIONS, see [more definitions]()
   * term (summary list only)
@@ -185,17 +187,20 @@ NOTE: This module estimates household vehicle travel regardless of where is occu
 
 SOV diversion] qualifying SOV tours (i.e. round trip tours 20 miles or less in length). allows evaluating the potential for light-weight vehicles (e.g. bicycles, electric bikes, electric scooters) and infrastructure to support their use, in reducing SOV travel.  Bikes represent this diversion in the outputs, but could be other light-weight vehicle modes.  
 
-Travel Demand Management program]() participation 
+  * Travel Demand Management program]() participation  - TDM/IMP
 
-Household VMT - (auto and car share)
+  * Household VMT - (auto and car share)
+
+  * Vehicle Operating Cost. Vehicle operating costs used in household budget limitations include the following components:
+    * **In Owned Vehicles** (owned or leased by the household): Fuel (energy), Veh operations (Maintenance, tires and repairs, Pay-as-you-drive insurance mileage fee), per mile fees (Gas and Road use taxes, Pollution taxes (e.g. carbon tax)) and Parking charges.
+    * **In CarService Vehicles** (owned or leased by the household): Car Service mileage fee, Fuel (energy), per mile fees (Gas and Road use taxes, Pollution taxes (e.g. carbon tax)).
 
 ## INPUTS, see [more inputs]() and [best practices]()
-
 Outline all possible pricing policies in one place...
-azone_prop_sov_dvmt_diverted.csv file identifies goals for the proportion of household DVMT in single occupant vehicle tours with round-trip distances of 20 miles or less be diverted to bicycling or other slow speed modes of travel.
 
   * **Transport Supply(metropolitan areas only).**
 Inputs define roadway capacity (lane-miles of arterials and freeways) and transit service levels (annual revenue service miles for each of the 8 transit modes) for the urbanized area portion of each Marea by model run year. A separate Bzone-level input sets neighborhood transit accessibility or [Transit D]().  [marea_lane_miles.csv]()[marea_transit_service.csv]()[bzone_transit_service.csv]()
+  * **Alt Modes.**  Use policies for transit, bike and walk modes include: transit service levels and transit accessibility ([Transit D]()) [per Transit Supply above]; Goals for the proportion of SOV diversion (20 miles or less round-trip); while walk is dependent upon....[azone_prop_sov_dvmt_diverted.csv] 
   * **Household Budget.**  US BLS CES data is used to estimate the maximum proportion of income the household is willing to pay for vehicle operations. The proportion varies with income.
 
 ## HOW more how, [**Tutorials](),or [**TrainingNotes]()
