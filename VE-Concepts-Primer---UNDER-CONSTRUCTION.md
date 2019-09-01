@@ -168,10 +168,17 @@ Capacity is adjusted by Fwy-Art ITS policies (other than speed smoothing). Conge
 (VEHouseholdTravel, VETravelPerformance-budget), HH VMT estim+trips, alt mode trips/diversion, TDM/IMP methods? 
 How household travel trips/trip lengths are generated.  How various pricing policies impact HH VMT & CarSvc. Adjustment for TDM/IMP and SOV diversion.
 
-Travel of various modes by households (trips and miles) is simply estimated as a function of the rich demographic and land use attributes tied to each household [concept #1].  Compared to traditional travel models, these are simple regression models for the most part, with adjustments to account for input policies on TDM (home & work-based) and short trip SOV diversion. 
+Travel of various modes by households (trips and miles) is simply estimated as a function of the rich demographic and land use attributes tied to each household [concept #1]. In metropolitan areas, this is influenced by inputs on transport supply on a per capita basis, i.e., available roadway capacity and bus-equivalent transit service levels. Compared to traditional travel models, these are simple regression models for the most part, with adjustments to account for input policies on TDM (home & work-based) and short trip SOV diversion.
 
 * DEFINITIONS
-* Household DVMT by percentile. In addition to average day (7 days), VisionEval estimates DVMT for each 5% percentile (e.g. 5th percentile, 10th percentile, 15th percentile, etc.) as well as the 99th percentile. This is used to help identify whether an EV vehicle is feasible for this households typical travel
+  * term (summary list only)
+  * Transit D:  Weekday PM Peak Period visits by transit service within 0.25 miles.
+  * Transit Service Modes: Transit Service is characterized by 8 modes. Demand responsive (DR), Vanpool (VP), Buses (standard motor bus MB, Rapid-Commuter RB), Rail (Monorail MG, Streetcar SR, Heavy-Light Rail HR).  
+  * Transit Vehicle Types: van (modes DR, VP), bus (modes MB, RB), and rail (modes MG, SR, HR).
+  * Transit Revenue miles:  In-service revenue miles, as defined by National Transit Database.  VisionEval estimates dead-heading when not in service, which are added to cover all miles when estimating emissions and congestion. 
+  * Transit Bus equivalent-miles: Revenue miles are adjusted to bus-equivalent (i.e. mode MB) miles (e.g. ratio of , to better reflect the service level experienced by a transit rider (i.e., light rail attracts more riders per in-service mile than demand-responsive service)  
+
+  * Household DVMT by percentile. In addition to average day (7 days), VisionEval estimates DVMT for each 5% percentile (e.g. 5th percentile, 10th percentile, 15th percentile, etc.) as well as the 99th percentile. This is used to help identify whether an EV vehicle is feasible for this households typical travel
 
 SOV diversion] qualifying SOV tours (i.e. round trip tours 20 miles or less in length). allows evaluating the potential for light-weight vehicles (e.g. bicycles, electric bikes, electric scooters) and infrastructure to support their use, in reducing SOV travel.  Bikes represent this diversion in the outputs, but could be other light-weight vehicle modes.  
 
@@ -183,11 +190,18 @@ Household VMT - (auto and car share)
 Outline all possible pricing policies in one place...
 azone_prop_sov_dvmt_diverted.csv file identifies goals for the proportion of household DVMT in single occupant vehicle tours with round-trip distances of 20 miles or less be diverted to bicycling or other slow speed modes of travel.
 
-Roads -- transport supply
-
-Transit service level -- transport supply
+  * **Transport Supply.**  paragraph.[files]
+  * bzone_transit_service.csv: Input within metropolitan areas, that defines the neighborhood (Bzone) transit accessibility and service frequency, or [Transit D](). CAUTION: Needs to be consistent with overall marea_transit_service.csv. 
+  * marea_transit_service.csv file identifies the annual revenue service miles for each of the 8 transit modes listed above by Marea and model run year.
+  * marea_lane_miles.csv file identifies the lane-miles of freeways and lane-miles of arterials in the urbanized area portion of each Marea by model run year.
 
 ## HOW more how, [**Tutorials](),or [**TrainingNotes]()
+
+### **Household Travel (all modes)**
+VEHTransportSupply\ [_Assign Transit Service_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#51-assigntransitservice-module)
+In Metropolitan areas, transit service levels are input.  to the metropolitan area (Marea) and neighborhoods (Bzones). MArea-wide annual revenue-miles (i.e. transit miles in revenue service) by [8 transit mode types]() are read from inputs [best practices relies on NTD history]. A bzone-level T[ransit D]() attribute establishes metropolitan household's access to transit (not yet work access), based on inputs on relative transit accessibility. Using factors derived from the National Transit Database (NTD), input annual [transit revenue miles]() of each of the [8 transit mode]() are converted to [bus-equivalent-miles]() by [3 transit vehicle types]() (van, bus, and rail). Computes the relative transit supply, bus-equivalent lane-miles per capita.
+
+VEHTransportSupply\ [_Assign Road Miles_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#52-assignroadmiles-module). Stores input on the numbers of freeway lane-miles and arterial lane-miles by Marea and year. Computes the relative roadway supply, arterial and freeway lane-miles per capita.
 
 ### **Household Travel (all modes)**
 
