@@ -170,7 +170,7 @@ How household travel trips/trip lengths are generated.  How various pricing poli
 
 Travel of various modes by households (vehicle, transit, bike, and walk modes) is simply estimated as a function of the rich demographic and land use attributes tied to each household [concept #1]. In metropolitan areas, travel is also influenced by inputs on transport supply on a per capita basis, i.e., available roadway capacity and bus-equivalent transit service levels. Compared to traditional travel models, these are simple regression models for the most part to estimate trips and miles (linked by average trip lengths). Adjustments are made to account for input policies on TDM (home & work-based) and short trip SOV diversion.
 
-* DEFINITIONS
+## DEFINITIONS, see [more definitions]()
   * term (summary list only)
   * Transit D:  Weekday PM Peak Period visits by transit service within 0.25 miles.
   * Transit Service Modes: Transit Service is characterized by 8 modes. Demand responsive (DR), Vanpool (VP), Buses (standard motor bus MB, Rapid-Commuter RB), Rail (Monorail MG, Streetcar SR, Heavy-Light Rail HR).  
@@ -179,6 +179,7 @@ Travel of various modes by households (vehicle, transit, bike, and walk modes) i
   * Transit Bus equivalent-miles: Revenue miles are adjusted to bus-equivalent (i.e. mode MB) miles (e.g. ratio of , to better reflect the service level experienced by a transit rider (i.e., light rail attracts more riders per in-service mile than demand-responsive service)
 
   * Household DVMT by percentile. In addition to average day (7 days), VisionEval estimates DVMT for each 5% percentile (e.g. 5th percentile, 10th percentile, 15th percentile, etc.) as well as the 99th percentile. This is used to help identify whether an EV vehicle is feasible for this households typical travel
+NOTE: This module estimates household vehicle travel regardless of where is occurs (i.e. outside the model region as well as inside the model region). The calculations of DVMT on roadways within urbanized areas, for the purpose of calculating congestion and its effects, are carried out by the CalculateRoadDvmt module in the VETravelPerformance package. Household vehicle travel includes travel using car services.
 
 SOV diversion] qualifying SOV tours (i.e. round trip tours 20 miles or less in length). allows evaluating the potential for light-weight vehicles (e.g. bicycles, electric bikes, electric scooters) and infrastructure to support their use, in reducing SOV travel.  Bikes represent this diversion in the outputs, but could be other light-weight vehicle modes.  
 
@@ -186,7 +187,8 @@ Travel Demand Management program]() participation
 
 Household VMT - (auto and car share)
 
-* INPUTS
+## INPUTS, see [more inputs]() and [best practices]()
+
 Outline all possible pricing policies in one place...
 azone_prop_sov_dvmt_diverted.csv file identifies goals for the proportion of household DVMT in single occupant vehicle tours with round-trip distances of 20 miles or less be diverted to bicycling or other slow speed modes of travel.
 
@@ -195,15 +197,17 @@ azone_prop_sov_dvmt_diverted.csv file identifies goals for the proportion of hou
 
 ## HOW more how, [**Tutorials](),or [**TrainingNotes]()
 
-### **Household Travel (all modes)**
+### **Transport Supply (Metropolitan areas only)**
 VEHTransportSupply\ [_Assign Transit Service_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#51-assigntransitservice-module)
 In Metropolitan areas, transit service levels are input.  to the metropolitan area (Marea) and neighborhoods (Bzones). MArea-wide annual revenue-miles (i.e. transit miles in revenue service) by [8 transit mode types]() are read from inputs [best practices relies on NTD history]. A bzone-level T[ransit D]() attribute establishes metropolitan household's access to transit (not yet work access), based on inputs on relative transit accessibility. Using factors derived from the National Transit Database (NTD), input annual [transit revenue miles]() of each of the [8 transit mode]() are converted to [bus-equivalent-miles]() by [3 transit vehicle types]() (van, bus, and rail). Computes the relative transit supply, bus-equivalent lane-miles per capita.
 
 VEHTransportSupply\ [_Assign Road Miles_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#52-assignroadmiles-module). Stores input on the numbers of freeway lane-miles and arterial lane-miles by Marea and year. Computes the relative roadway supply, arterial and freeway lane-miles per capita.
 
-### **Household Travel (all modes)**
 
-* VEHouseholdTravel\ [_CalculateHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#71-calculatehouseholddvmt-module>)
+### **Household Vehicle Travel (including budget/other adjustments)**
+The actions are performed in this sequence: (1) CalculateHouseholdDvmt with adj (cashout, payd, carSvc)  (2) CalculateVehicleOperatingCost (3) Adjust it to fit within BudgetHouseholdDvmt (4) ApplyDvmtReductions due to TDM/IIMP and SOV diversion. (5) 'CalculateVehicleTrips' and 'CalculateAltModeTrips'. 
+
+VEHouseholdTravel\ [_CalculateHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#71-calculatehouseholddvmt-module>)
 Household average daily vehicle miles traveled (VMT) is estimated as a function of household characteristics, vehicle ownership, and attributes of the neighborhood and metropolitan area where the household resides. It also calculates household DVMT percentiles which are used by other modules to calculate whether a household is like to an an electric vehicle (EV) and to calculate the proportions of plug-in hybrid electric vehicles (PHEV) DVMT powered by electricity. Uses NHTS2001 data (VE2001NHTS package)
 
 First  households with no DVMT on the travel day are identified as a function of the home neighborhood population density, and household attributes including income, auto ownership (esp is no autos), number of workers, kids, and drivers. Metropolitan households are also influenced by whether they live in urban mixed-use areas and the metro-area's transit service level. For those that do travel, DMVT (distribution and dispersion models) is estimated as a function of the same variables but substituting freeway lane-miles for transit service (in metropolitan areas) and more variables on auto ownership (esp 0 or 1 vehicle). Average and DVMT quantiles are estimated to reflect day-to-day variance that helps identify whether an EV vehicle is feasible for this households typical travel. To eliminate unreasonable predictions, average household DVMT is capped at the 99th percentile value for average DVMT of households in the region.
@@ -211,14 +215,15 @@ First  households with no DVMT on the travel day are identified as a function of
 VETravelPerformance \[_BudgetHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#98-budgethouseholddvmt-module>).  
 Household DVMT is adjusted to keep within the household's vehicle operating cost budget. The maximum proportion of income the household is willing to pay for vehicle operations is estimated based CES data, where the proportions vary with income. The household's DMVT is then reduced as needed to keep annual vehicle operating cost within that share of the household's annual income. Annual vehicle operating costs include the household's DVMT times their own [per mile vehicle costs](), adding credits for selected annual payments (annual work parking fee if in a [work parking cash-out program](), annual vehicle insurance if in a [PAYD insurance program](), and annual auto ownership costs if [car service program]() reduced auto ownership). The module relies on aggregate survey data from the U.S. Bureau of Labor Statistics (BLS) Consumer Expenditure Survey (CES) for years 2003-2015.
 
-The actions are performed in this sequence: (1) CalculateHouseholdDvmt with adj (cashout, payd, carSvc)  (2) CalculateVehicleOperatingCost (3) Adjust it to fit within BudgetHouseholdDvmt (4) ApplyDvmtReductions due to TDM/IIMP and SOV diversion. (5) 'CalculateVehicleTrips' and 'CalculateAltModeTrips'. 
-
 VEHouseholdTravel\ [_CalculateVehicleTrips_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#73-calculatevehicletrips-module>)
 This module calculates average daily vehicle trips for households consistent with the household DVMT. An average trip length model is applied to estimate average length of household trips reflecting the characteristics of the household and the place where they live. The average trip length is divided into the average household DVMT to get an estimate of average number of daily vehicle trips. 
 
 In the first step, average trip length are estimated on the survey day and applied stochastically over 1000 days to capture variation day-to-day before an averages is estimated. All households are sensitive to the households number of drivers and non-drivers, income, auto insufficiency (drivers<autos) and neighborhood population density, and interactions between income and drivers/non-driver counts.  Metropolitan areas are also influenced by living in urban mixed-use neighborhoods, freeway supply, and the interaction of mixed-use and population density.
-VEHouseholdTravel\ [_CalculateAltModeTrips_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#72-calculatealtmodetrips-module>)
-This module calculates household transit trips, walk trips, and bike trips. The models are sensitive to household DVMT so they are run after all household DVMT adjustments (e.g. to account for cost on household DVMT) are made. Twelve models estimate trips for the 3 modes in metropolitan and non-metropolitan areas, in 2-steps each. The first step determines whether a household has any altmode trips and the second part determines the number of trips.  All of the models include terms for household variables (size-esp 20-20yrs, decreases with income, number of persons by age group) and DVMT (decreases with higher veh travel).  Neighborhood population density factors in the all but bike trip models. For households in metropolitan areas transit service level has an impact as well, with transit also sensitive to when residents live in urban mixed-use neighborhoods.
+
+VEHouseholdTravel\ [_ApplyDvmtReductions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#75-applydvmtreductions-module>) (TDM/IMP, SOV diversion, )
+This module applies travel changes from various policies. Household DVMT is reduced due input [Travel Demand Management program]() participation as well as input [SOV diversion]() to bikes. the SOV diversion also increases bike trips (diverted SOV DVMT divided by SOV average trip length).
+
+### **Household Vehicle Travel (including budget/other adjustments)**
 
 VEHouseholdTravel\ [_DivertSovTravel_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#74-divertsovtravel-module>)
 Household single-occupant vehicle (SOV) travel is reduced to achieve micro-transportation input policy goals, i.e., for diverting a portion of SOV travel within a 20-mile tour distance (round trip distance). This allows evaluating the potential for light-weight vehicles (e.g. bicycles, electric bikes, electric scooters) and infrastructure to support their use, in reducing SOV travel.
@@ -227,8 +232,8 @@ VisionEal first estimates the amount of each household's DVMT that occurs in SOV
 
 The diversion of these short trips is assumed to only apply in urban and town [location types]().  The DVMT reductions are allocated to households as a function of the household's SOV DVMT and (the inverse of) SOV trip length. In other words, it is assumed that households having more qualifying SOV travel and households having shorter SOV trips will be more likely to divert SOV travel to bicycle-like modes.The results (%diverted DVMT, average trip length of diverted DVMT) are implemented elsewhere (ApplyDvmtReductions module) to reduce DMVT and increase bike trips  Zero vehicle households are not allowed to divert SOV travel. Census PUMS data is used to estimate the models (VE2001NHTS package) 
 
-VEHouseholdTravel\ [_ApplyDvmtReductions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#75-applydvmtreductions-module>) (TDM/IMP, SOV diversion, )
-This module applies travel changes from various policies. Household DVMT is reduced due input [Travel Demand Management program]() participation as well as input [SOV diversion]() to bikes. the SOV diversion also increases bike trips (diverted SOV DVMT divided by SOV average trip length).
+VEHouseholdTravel\ [_CalculateAltModeTrips_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#72-calculatealtmodetrips-module>)
+This module calculates household transit trips, walk trips, and bike trips. The models are sensitive to household DVMT so they are run after all household DVMT adjustments (e.g. to account for cost on household DVMT) are made. Twelve models estimate trips for the 3 modes in metropolitan and non-metropolitan areas, in 2-steps each. The first step determines whether a household has any altmode trips and the second part determines the number of trips.  All of the models include terms for household variables (size-esp 20-20yrs, decreases with income, number of persons by age group) and DVMT (decreases with higher veh travel).  Neighborhood population density factors in the all but bike trip models. For households in metropolitan areas transit service level has an impact as well, with transit also sensitive to when residents live in urban mixed-use neighborhoods.
 
 
 # 5. Local policy actions  -- are these describing modules not yet discussed, or repeated from above?
