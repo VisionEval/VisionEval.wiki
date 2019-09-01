@@ -5,6 +5,7 @@
 * [Best Practices for VE-State inputs](#2) 
 * [Common errors:](#3)
 
+
 ODOT Application, clean us slides 35-45 from [Apr2019 VE Training](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf)
 
 # 1. Best Practices for selected inputs
@@ -113,3 +114,9 @@ Input files in different modules need to be consistent.
 Input file rules:  Something like slide 17 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf). 
 overall pieces to running:  Something like slide 15 & 7 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf). 
 
+========
+CUSTOMiZED USER PACKAGES
+
+PACKAGE MAINTENANCE
+BudgetHouseholdDvmt Ext_data:  The CES data used to estimate the BudgetHouseholdDvmt model are included in 'ces_vehicle_op-cost.csv' with documentation in 'ces_vehicle_op-cost.txt'. The 'ces.R' R script file contains the code used to download the raw CES dataset from the BLS website and process it to produce the dataset in the 'ces_vehicle_op-cost.csv' file. CES data for the years 2003 to 2015 are used in model estimation. 2003 being the first year that the BLS included income subcategories for incomes greater than $70,000. 2015 being the last year of complete data when the model was estimated.  
+=========
