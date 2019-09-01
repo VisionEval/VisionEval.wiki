@@ -202,6 +202,7 @@ Outline all possible pricing policies in one place...
 Inputs define roadway capacity (lane-miles of arterials and freeways) and transit service levels (annual revenue service miles for each of the 8 transit modes) for the urbanized area portion of each Marea by model run year. A separate Bzone-level input sets neighborhood transit accessibility or [Transit D]().  [marea_lane_miles.csv]()[marea_transit_service.csv]()[bzone_transit_service.csv]()
   * **Alt Modes.**  Use policies for transit, bike and walk modes include: transit service levels and transit accessibility ([Transit D]()) [per Transit Supply above]; Goals for the proportion of SOV diversion (20 miles or less round-trip); while walk is dependent upon....[azone_prop_sov_dvmt_diverted.csv] 
   * **Household Budget.**  US BLS CES data is used to estimate the maximum proportion of income the household is willing to pay for vehicle operations. The proportion varies with income.
+  * **Household Vehicle Costs.**
 
 ## HOW more how, [**Tutorials](),or [**TrainingNotes]()
 
@@ -211,6 +212,7 @@ In Metropolitan areas, transit service levels are input.  to the metropolitan ar
 
 VEHTransportSupply\ [_Assign Road Miles_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#52-assignroadmiles-module). Stores input on the numbers of freeway lane-miles and arterial lane-miles by Marea and year. Computes the relative roadway supply, arterial and freeway lane-miles per capita.
 
+### **Household Vehicle Cost**
 
 ### **Household Vehicle Travel (including budget/other adjustments)**
 The actions are performed in this sequence: (1) CalculateHouseholdDvmt with adj (cashout, payd, carSvc)  (2) CalculateVehicleOperatingCost (3) Adjust it to fit within BudgetHouseholdDvmt (4) ApplyDvmtReductions due to TDM/IIMP and SOV diversion. (5) 'CalculateVehicleTrips' and 'CalculateAltModeTrips'. 
