@@ -170,7 +170,9 @@ How household travel trips/trip lengths are generated.  How various pricing poli
 
 Travel of various modes by households (vehicle, transit, bike, and walk modes) is simply estimated as a function of the rich demographic and land use attributes tied to each household [concept #1]. In metropolitan areas, travel is also influenced by inputs on transport supply on a per capita basis, i.e., available roadway capacity and bus-equivalent transit service levels. Compared to traditional travel models, these are simple regression models for the most part to estimate trips and miles (linked by average trip lengths). 
 
-In order to respond to pricing policies and energy costs, VisionEval imposes a budget limitation, a maximum share of annual household income that annual vehicle operating costs must stay below.  A household-specific average annual vehicle operating costs is calculated, including [out-of-pocket per mile costs]() for each household owned and CarService vehicles used by the household, as well as time-equivalent cost (input access times, estimates of VMT  at congested speeds, and value-of-time input). Operating costs determine the proportional split of DVMT among household vehicles. Out-of-pocket costs include the energy, MRT, road use taxes (including EV surcharge and optional calculation of fee to fully recover road costs), work/non-work parking, PAYD insurance, input share of carbon and other social costs, as well as CarService fees by the household. Vehicle ownership costs are also calculated (financing, depreciation, insurance--unless in PAYD program, annual registration fees, residential parking fees).[[ but do not affect budget limitations?]]
+[[Prior to these travel estimates,?]] [Auto ownership costs]() are calculated and an adjustment is made to the number of household owned autos if the costs are less than switching to a 'High' Car Service, where available (subject to input limits on substitutability). Vehicle ownership costs include financing, depreciation, insurance (unless in PAYD program), annual registration fees, and residential parking fees).
+
+Additionally, in order to respond to pricing policies and energy costs, VisionEval imposes a budget limitation, a maximum share of annual household income that annual vehicle operating costs must stay below, that may reduce a household's VMT.  A household-specific average annual vehicle operating costs is first calculated, including [out-of-pocket per mile costs]() for each household owned and CarService vehicles used by the household, as well as time-equivalent cost (input access times, estimates of VMT  at congested speeds, and value-of-time input). Operating costs determine the proportional split of DVMT among household vehicles. Out-of-pocket costs include the energy, MRT, road use taxes (including EV surcharge and optional calculation of fee to fully recover road costs), work/non-work parking, PAYD insurance, input share of carbon and other social costs, as well as CarService fees by the household. 
 
 After the budget limitation, Household VMT is further adjusted for household participation in TDM (home & work-based) and short trip SOV diversion, before calculating household trips for all modes. The household's bike miles are also adjusted to reflect SOV diversion input. 
 
@@ -198,9 +200,12 @@ SOV diversion] qualifying SOV tours (i.e. round trip tours 20 miles or less in l
 
   * Vehicle ownership costs. Includes financing, depreciation, insurance--unless in PAYD program, annual registration fees, residential parking fees.
 
+  * CarService substitution probability. Average likelihood that an owner would substitute car services for a household vehicle (separate values by [Vehicle Type]().  For example, if the user assumes that only a quarter of light truck owners would substitute car services for owning a light truck (e.g. because car services wouldn't enable them to use their light truck as they intend, such as towing a trailer), then the light truck substitution probability would be 0.25.
+
   * Passenger car equivalent (PCE) for heavy trucks. PCE indicates the number of light-duty vehicles a heavy truck is equivalent to in calculating road capacity.
 
   * Value of Time 
+  * For TDM, Parking, PAYD?, Car Service inputs -- see Concept #1
 
 ## INPUTS, see [more inputs]() and [best practices]()
 Outline all possible pricing policies in one place...
@@ -215,11 +220,11 @@ Inputs define roadway capacity (lane-miles of arterials and freeways) and transi
 [azone_vehicle_access_times.csv][azone_fuel_power_cost.csv][azone_veh_use_taxes.csv][region_prop_externalities_paid.csv]
 [Optional region_co2e_costs.csv]
 
-  * **Ownership costs.** Azone inputs by year includes annual vehicle fees (flat fee and/or tax on vehicle value), and PAYD participation rates that are added to model-estimated ownership costs  [azone_hh_veh_own_taxes.csv] [azone_payd_insurance_prop.csv]
+  * **Vehicle Ownership costs.** Azone inputs by year includes annual vehicle fees (flat fee and/or tax on vehicle value), and PAYD participation rates, residential parking limitations, that are combined with model-estimated ownership costs (financing, depreciation, insurance)  [azone_hh_veh_own_taxes.csv] [azone_payd_insurance_prop.csv]+ Concept#1[Payd][res pkg]
 
-* **Household Vehicle Costs.** [[-- OWN COST???]]
+  * **CarService**.  ..... substitution probability. Concept#1[carSvc inputs]
 
-## HOW more how, [**Tutorials](),or [**TrainingNotes]()
+## HOW more how, [Tutorials](),or [TrainingNotes]()
 
 ### **Transport Supply (Metropolitan areas only)**
 VEHTransportSupply\ [_Assign Transit Service_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#51-assigntransitservice-module)
@@ -228,6 +233,14 @@ In Metropolitan areas, transit service levels are input.  to the metropolitan ar
 VEHTransportSupply\ [_Assign Road Miles_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#52-assignroadmiles-module). Stores input on the numbers of freeway lane-miles and arterial lane-miles by Marea and year. Computes the relative roadway supply, arterial and freeway lane-miles per capita.
 
 ### **Household Vehicle Costs & Budgets**
+VETravelPerformance\ [_CalculateVehicleOwnCost_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#66-calculatevehicleowncost>).
+Average vehicle ownership costs are calculated for each vehicle based on the vehicle type,  age, and annual VMT (financing, depreciation, and insurance), annual registration fees (flat and ad valorum),  combined with any residential parking fees (if household exceeds free parking limits). To do so, PAYD insurance participation is assigned based on household characteristics (drivers by age, annual mileage, income, location type, vehicle type and age) and input PAYD insurance program participation.The ownership cost is converted into an average vehicle-specific ownership cost per mile by dividing by estimated household DVMT per vehicle.
+
+NOTE:  PAYD insurance does not affect the cost of vehicle ownership when determining whether a household will substitute car services for one or more of their vehicles. It does affect the out-of-pocket operating cost used in budget limitations on household VMT.
+
+VETravelPerformance\ [_AdjustVehicleOwnership_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#67-adjustvehicleownership>).
+Household vehicle ownership is adjusted based on a comparison of the cost of owning versus 'high' car service per mile rates[Concept #2], where available. The module identifies all household vehicles in a 'High' car service area, where the car service mileage rate exceeds the household's estimated [vehicle ownership cost]() per annual househld VMT. The Household's [VehicleAccess table]() entry changes from 'Own' to 'HighCarSvc' for these vehicles, randomly limited by input assumptions regarding the average likelihood that an owner would substitute car services for a household vehicle (separate values are specified by [Vehicle Type]()). Other auto ownership values are also updated (insurance, autos total vehicles, etc.).
+
 VETravelPerformance\ [_CalculateVehicleOperatingCost Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#97-calculatevehicleoperatingcost-module>).
 A composite per mile costs are calculated as out-of-pocket cost for various household and CarService vehicle VMT (see below) is combined with cost equivalent of travel time (access and VMT times average speed). Total costs result from applying this vehicle-specific cost rate to each vehicle's DVMT, where DVMT is split among household vehicles (including car services used by household members) as a (reciprocal) function of this vehicle-specific composite cost rate:
 * **Vehicle maintenance, repair, and tire cost** [(MRT)]() is calculated as a function of the [vehicle type](), [vehicle powertrain] and vehicle age is calculated based on data from the American Automobile Association (AAA) and the Bureau of Labor Statistics (BLS). 
@@ -244,12 +257,6 @@ NOTE:  Residential parking costs are included in the vehicle ownership not per m
 VETravelPerformance\ [_BalanceRoadCostsAndRevenues_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#99-balanceroadcostsandrevenues-module>).
 Optionally, an extra mileage tax ($/mile) for household vehicles needed to make up any difference in the cost of constructing, maintaining, and operating roadways and the revenues from fuel, VMT, and congestion taxes.
 Optionally, an additional mileage fee ($/mile) on household travel is calculated that would fully pay for roadway costs attributable to household vehicle travel. The cost of existing and new freeway and arterial lane-miles by Marea is calculated from the difference in input lane-miles relative to the base year and input unit road costs (constructing, maintaining, and operating). Reductions in lane-miles are ignored. The proportion of road costs attributable to households is set as the ratio of household DVMT divided by the sum of household (including CarService), commercial service, and car-equivalent heavy truck DVMT (multiply by [PCE]()).  [[Average road taxes collected per household vehicle mile are calculated as a weighted average of the average road tax per mile of each household (calculated by the 'CalculateVehicleOperatingCost' module) using the household DVMT (calculated by the 'BudgetHouseholdDvmt' module) as the weight. -- Doesn't annual veh reg fee also contribute?]]
-
-VETravelPerformance\ [_CalculateVehicleOwnCost_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#66-calculatevehicleowncost>).
-Average vehicle ownership costs are calculated for each vehicle based on the vehicle type,  age, and annual VMT (financing, depreciation, and insurance), annual registration fees (flat and ad valorum),  combined with any residential parking fees (if household exceeds free parking limits). To do so, PAYD insurance participation is assigned based on household characteristics (drivers by age, annual mileage, income, location type, vehicle type and age) and input PAYD insurance program participation.The ownership cost is converted into an average vehicle-specific ownership cost per mile by dividing by estimated household DVMT per vehicle.
-
-[[move PAYD to Concept #1?]]  
-NOTE:  PAYD insurance does not affect the cost of vehicle ownership when determining whether a household will substitute car services for one or more of their vehicles. It does affect the out-of-pocket operating cost used in budget limitations on household VMT.
 
 VETravelPerformance\ [_BudgetHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#98-budgethouseholddvmt-module>).  
 Household DVMT is adjusted to keep within the household's vehicle operating cost budget. The maximum proportion of income the household is willing to pay for vehicle operations is estimated based CES data, where the proportions vary with income. The household's DMVT is then reduced as needed to keep annual vehicle operating cost within that share of the household's annual income. Annual vehicle operating costs include the household's DVMT times their own [per mile vehicle costs](), adding credits for selected annual payments (annual work parking fee if in a [work parking cash-out program](), annual vehicle insurance if in a [PAYD insurance program](), and annual auto ownership costs if [car service program]() reduced auto ownership). The module relies on aggregate survey data from the U.S. Bureau of Labor Statistics (BLS) Consumer Expenditure Survey (CES) for years 2003-2015.
