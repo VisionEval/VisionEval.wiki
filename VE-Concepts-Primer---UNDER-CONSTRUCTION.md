@@ -191,9 +191,10 @@ SOV diversion] qualifying SOV tours (i.e. round trip tours 20 miles or less in l
 
   * Household VMT - (auto and car share)
 
-  * Vehicle Operating Cost. Vehicle operating costs used in household budget limitations include the following components:
-    * **In Owned Vehicles** (owned or leased by the household): Fuel (energy), Veh operations (Maintenance, tires and repairs, Pay-as-you-drive insurance mileage fee), per mile fees (Gas and Road use taxes, Pollution taxes (e.g. carbon tax)) and Parking charges.
-    * **In CarService Vehicles** (owned or leased by the household): Car Service mileage fee, Fuel (energy), per mile fees (Gas and Road use taxes, Pollution taxes (e.g. carbon tax)).
+  * Vehicle Operating Cost. Vehicle operating costs include Out-of-pocket costs (used in household budget model) including....While composite operating costs add time-equivalent cost of travel: Fuel (energy), Veh operations (Maintenance, tires and repairs, Pay-as-you-drive insurance mileage fee), per mile fees (Gas and Road use taxes, Pollution taxes (e.g. carbon tax)), Parking charges, and car service fees. Some new terms include:
+    * Access Time. average amount of time spent on each end of the vehicle trip (owned or Car Service) to get from the origin to the vehicle and from the vehicle to the destination
+    * Social Costs, including Cost of Carbon and other social costs. Input identifies portion paid by drivers.
+    * Electric Vehicle surcharge tax. Input identifies portion paid by PH/EV vehicle miles.
 
 ## INPUTS, see [more inputs]() and [best practices]()
 Outline all possible pricing policies in one place...
@@ -203,6 +204,9 @@ Inputs define roadway capacity (lane-miles of arterials and freeways) and transi
   * **Alt Modes.**  Use policies for transit, bike and walk modes include: transit service levels and transit accessibility ([Transit D]()) [per Transit Supply above]; Goals for the proportion of SOV diversion (20 miles or less round-trip); while walk is dependent upon....[azone_prop_sov_dvmt_diverted.csv] 
   * **Household Budget.**  US BLS CES data is used to estimate the maximum proportion of income the household is willing to pay for vehicle operations. The proportion varies with income.
   * **Household Vehicle Costs.**
+ * **Per Mile Vehicle Costs.**  paragraph.....
+[azone_vehicle_access_times.csv][azone_fuel_power_cost.csv][azone_veh_use_taxes.csv][region_prop_externalities_paid.csv]
+[Optional region_co2e_costs.csv]
 
 ## HOW more how, [**Tutorials](),or [**TrainingNotes]()
 
@@ -213,6 +217,18 @@ In Metropolitan areas, transit service levels are input.  to the metropolitan ar
 VEHTransportSupply\ [_Assign Road Miles_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#52-assignroadmiles-module). Stores input on the numbers of freeway lane-miles and arterial lane-miles by Marea and year. Computes the relative roadway supply, arterial and freeway lane-miles per capita.
 
 ### **Household Vehicle Cost**
+VETravelPerformance\ [_CalculateVehicleOperatingCost Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#97-calculatevehicleoperatingcost-module>).
+A composite per mile costs are calculated as out-of-pocket cost for various household and CarService vehicle VMT (see below) is combined with cost equivalent of travel time (access and VMT times average speed). Total costs result from applying this vehicle-specific cost rate to each vehicle's DVMT, where DVMT is split among household vehicles (including car services used by household members) as a (reciprocal) function of this vehicle-specific composite cost rate:
+* **Vehicle maintenance, repair, and tire cost** [(MRT)]() is calculated as a function of the [vehicle type](), [vehicle powertrain] and vehicle age is calculated based on data from the American Automobile Association (AAA) and the Bureau of Labor Statistics (BLS). 
+* **Fuel and energy costs** are calculated as energy rates time average fuel efficiency (miles per gallon or Kwhr electricity). 
+* **Gas taxes** ($/gallon or EV vehicle surcharge tax)  .....
+* **Other Road Cost Recovery taxes** (i.e. VMT tax) is a user input. If the (optional) [BalanceRoadCostsAndRevenues module]() is run, an extra VMT tax is calculated that recovers household share of road costs, consistent across all model households.
+* **Congestion fees** is calculated from the average congestion price ($/mile) calculated for travel in urban roads in the Marea multiplied by the proportion of household travel occurring on urban roads[what is this?]. 
+* **Carbon tax** & **other social cost fees**: Carbon cost per mile is calculated as the input price of carbon times the average household emissions rate (grams/mile), a DVMT-weighting of all vehicles in the household.  Of the other social costs, some are per gallon (non-EV vehicle miles) others per mile (regarless of powertrain).  The full per mile costs are discounted to only reflect the input [proportion of social cost paid by user]().
+* **Parking costs**: Daily parking costs from work parking costs (workers who pay for parking) and other parking cost (cost of parking for shopping, etc.) are summed and divided by the household DMVT. [move from Concept 1?]
+NOTE:  Residential parking costs are included in the vehicle ownership not per mile cost calculations. 
+* **Pay-as-you-drive (PAYD) insurance**: For participating households the sum of the annual insurance cost for all the household vehicles is divided by the annual household VMT.
+* **Car-service costs**: The cost of using a car service (dollars/mile) is a user input by car service level (low, high).
 
 ### **Household Vehicle Travel (including budget/other adjustments)**
 The actions are performed in this sequence: (1) CalculateHouseholdDvmt with adj (cashout, payd, carSvc)  (2) CalculateVehicleOperatingCost (3) Adjust it to fit within BudgetHouseholdDvmt (4) ApplyDvmtReductions due to TDM/IIMP and SOV diversion. (5) 'CalculateVehicleTrips' and 'CalculateAltModeTrips'. 
