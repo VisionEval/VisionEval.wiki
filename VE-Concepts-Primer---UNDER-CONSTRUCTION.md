@@ -213,6 +213,8 @@ Inputs define roadway capacity (lane-miles of arterials and freeways) and transi
 [azone_vehicle_access_times.csv][azone_fuel_power_cost.csv][azone_veh_use_taxes.csv][region_prop_externalities_paid.csv]
 [Optional region_co2e_costs.csv]
 
+  * **Ownership costs.** Azone inputs by year includes annual vehicle fees (flat fee and/or tax on vehicle value), and PAYD participation rates that are added to model-estimated ownership costs  [azone_hh_veh_own_taxes.csv] [azone_payd_insurance_prop.csv]
+
 * **Household Vehicle Costs.** [[-- OWN COST???]]
 
 ## HOW more how, [**Tutorials](),or [**TrainingNotes]()
@@ -240,6 +242,12 @@ NOTE:  Residential parking costs are included in the vehicle ownership not per m
 VETravelPerformance\ [_BalanceRoadCostsAndRevenues_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#99-balanceroadcostsandrevenues-module>).
 Optionally, an extra mileage tax ($/mile) for household vehicles needed to make up any difference in the cost of constructing, maintaining, and operating roadways and the revenues from fuel, VMT, and congestion taxes.
 Optionally, an additional mileage fee ($/mile) on household travel is calculated that would fully pay for roadway costs attributable to household vehicle travel. The cost of existing and new freeway and arterial lane-miles by Marea is calculated from the difference in input lane-miles relative to the base year and input unit road costs (constructing, maintaining, and operating). Reductions in lane-miles are ignored. The proportion of road costs attributable to households is set as the ratio of household DVMT divided by the sum of household (including CarService), commercial service, and car-equivalent heavy truck DVMT (multiply by [PCE]()).  [[Average road taxes collected per household vehicle mile are calculated as a weighted average of the average road tax per mile of each household (calculated by the 'CalculateVehicleOperatingCost' module) using the household DVMT (calculated by the 'BudgetHouseholdDvmt' module) as the weight. -- Doesn't annual veh reg fee also contribute?]]
+
+VETravelPerformance\ [_CalculateVehicleOwnCost_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#66-calculatevehicleowncost>).
+Average vehicle ownership costs are calculated for each vehicle based on the vehicle type,  age, and annual VMT (financing, depreciation, and insurance), annual registration fees (flat and ad valorum),  combined with any residential parking fees (if household exceeds free parking limits). To do so, PAYD insurance participation is assigned based on household characteristics (drivers by age, annual mileage, income, location type, vehicle type and age) and input PAYD insurance program participation.The ownership cost is converted into an average vehicle-specific ownership cost per mile by dividing by estimated household DVMT per vehicle.
+
+[[move PAYD to Concept #1?]]  
+NOTE:  PAYD insurance does not affect the cost of vehicle ownership when determining whether a household will substitute car services for one or more of their vehicles. It does affect the out-of-pocket operating cost used in budget limitations on household VMT.
 
 VETravelPerformance\ [_BudgetHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#98-budgethouseholddvmt-module>).  
 Household DVMT is adjusted to keep within the household's vehicle operating cost budget. The maximum proportion of income the household is willing to pay for vehicle operations is estimated based CES data, where the proportions vary with income. The household's DMVT is then reduced as needed to keep annual vehicle operating cost within that share of the household's annual income. Annual vehicle operating costs include the household's DVMT times their own [per mile vehicle costs](), adding credits for selected annual payments (annual work parking fee if in a [work parking cash-out program](), annual vehicle insurance if in a [PAYD insurance program](), and annual auto ownership costs if [car service program]() reduced auto ownership). The module relies on aggregate survey data from the U.S. Bureau of Labor Statistics (BLS) Consumer Expenditure Survey (CES) for years 2003-2015.
