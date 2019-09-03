@@ -34,15 +34,13 @@ Each Concept is explored below with details and links covering:
 
 ====TEMPLATE===
 # 1. Concept 
-Paragraph summary of methods by How Topic and applic (vs. traditional tools? why this is valuable/powerful and integral VE element vs. other tools) and list? of policies addressed
+Paragraph summary of methods by How Topic and applic (vs. traditional tools? why this is valuable/powerful and integral VE element vs. other tools) and list? of policies addressed.  How to deal with inputs in one concept that are implemented in later concepts.  Identify which concept for border topics (e.g., CarSvc auto own adj in concept #2 or #3?)
 ## DEFINITIONS, see [more definitions]()
   * term (summary list only)
 ## INPUTS, see [more inputs]() and [best practices]()
   * **Input Topic.**  paragraph.[files]
-  * Outline all possible pricing policies in one place...
 ## HOW more how, [**Tutorials](),or [**TrainingNotes]()
-notes on packages
-
+_Module_. quick summary of steps (packages may split across concepts)
 ### **How Topic**
 =====END of TEMPLATE===
 
