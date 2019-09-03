@@ -32,6 +32,20 @@ Each Concept is explored below with details and links covering:
 * HOW 
 * MORE HOW 
 
+====TEMPLATE===
+# 1. Concept 
+Paragraph summary of methods by How Topic and applic (vs. traditional tools? why this is valuable/powerful and integral VE element vs. other tools) and list? of policies addressed
+## DEFINITIONS, see [more definitions]()
+  * term (summary list only)
+## INPUTS, see [more inputs]() and [best practices]()
+  * **Input Topic.**  paragraph.[files]
+  * Outline all possible pricing policies in one place...
+## HOW more how, [**Tutorials](),or [**TrainingNotes]()
+notes on packages
+
+### **How Topic**
+=====END of TEMPLATE===
+
 [add over-arching methods, eg. sampling approach to identify HHs participating in varous policies, [PAYD example](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#what-the-module-does-19)?]
 
 # 1. Household Synthesis & Land Use
