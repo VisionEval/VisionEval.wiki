@@ -6,7 +6,7 @@ A set of sample inputs for VERSPM can be found [here](https://github.com/VisionE
  * [Household Synthesis](#1)
  * [Vehicles & Fuels](#2)
  * [Congestion, freight, and emissions](#3)
- * [Household Travel & Budgets](#4)
+ * [Household Travel, Costs, & Budgets](#4)
  * [Local policy actions](#5)
  * [Setup & Validation](#6)
 
@@ -166,3 +166,36 @@ Electric Emissions Rate (Co2e lbs/ kwhr) of electricity consumed
 
 Since electricity generation varies across the state, a local input to the model is the average cost and GHG emission rates of the local area.  The average cost of electricity per kilowatt hour (kWh) in dollars across the metropolitan study area is included in the file costs.csv, while the emissions rate (in average pounds of CO2 equivalents generated per kilowatt hour of electricity consumed by the end user) by district and forecast year is found in a separate input file (power_co2.csv).  Statewide default values for these inputs are available, if no local source is obtained.
 
+
+## 4 Household Travel, Costs, & Budgets
+azone_vehicle_access_times.csv file contains user inputs regarding the average access times for owned vehicles and car service vehicles by Azone and model run year. Access time includes the time to get from the origin to the vehicle (or in the case of taxi or TNC, the time for the vehicle to get to the traveler) and the time to get from the vehicle to the destination (including time to park the vehicle). The input fields are:
+
+OwnedVehAccessTime: Average amount of time in minutes required for access to and egress from a household-owned vehicle for a trip.
+
+HighCarSvcAccessTime: Average amount of time in minutes required for access to and egress from a high service level car service for a trip.
+
+LowCarSvcAccessTime: Average amount of time in minutes required for access to and egress from a low service level car service for a trip.
+
+azone_fuel_power_cost.csv file contains user inputs regarding the unit cost of vehicle fuel and electrical power. The input fields are:
+
+FuelCost: Retail cost of fuel per gas gallon equivalent in dollars.
+
+PowerCost: Retail cost of electric power per kilowatt-hour in dollars.
+
+azone_veh_use_taxes.csv file contains user inputs regarding vehicle use taxes including fuel tax and VMT (mileage) tax. It also includes input for levying a fuel-equivalent tax on travel by plug-in vehicles. The input fields are:
+
+FuelTax: Tax per gas gallon equivalent of fuel in dollars.
+
+VmtTax: Tax per mile of vehicle travel in dollars.
+
+PevSurchgTaxProp: Proportion of equivalent gas tax per mile paid by hydrocarbon fuel consuming vehicles to be charged to plug-in electric vehicles per mile of travel powered by electricity.
+
+region_prop_externalities_paid.csv file contains user inputs regarding the proportion of vehicle externality costs (climate change costs, other costs) that are paid by vehicle users. The input fields are:
+
+PropClimateCostPaid: Proportion of climate change costs paid by users (i.e. ratio of carbon taxes to climate change costs).
+
+PropOtherExtCostPaid: Proportion of other social costs paid by users.
+
+Optional region_co2e_costs.csv file allows users to specify a different cost of carbon pollution than the cost included as a model parameter. Note that this is the cost imposed on society and future generations, not the cost to the vehicle user. To calculate the user cost, this cost is multiplied by the PropClimateCostPaid.
+
+CO2eCost: Environmental and social cost of CO2e emissions per metric ton.
