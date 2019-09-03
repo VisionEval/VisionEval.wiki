@@ -4,7 +4,7 @@
  * [Household Synthesis](#1)
  * [Vehicles & Fuels](#2)
  * [Congestion, freight, and emissions](#3)
- * [Budgets & non-auto modes](#4)
+ * [Household Travel, Costs & Budgets](#4)
  * [Local policy actions](#5)
  * [Setup & Validation](#6)
 
@@ -64,7 +64,7 @@ CAUTION:  The model assumes high-caliber TDM programs are in place that produce 
 (VETravelPerformance, VETravelPerformance-emissions/socCosts, Com+PtranEnergy&Emissions; VETransportSupply) ComSvc,HvyTrk, congestion adj to FC split, ITS/Rd performance, fuel economy adj, emissions
 
 
-# 4. Household Travel & Budgets 
+# 4. Household Travel, Costs & Budgets 
 (VEHouseholdTravel, VETravelPerformance-budget), HH VMT estim+trips, alt mode trips/diversion, TDM/IMP methods? 
 
   * Transit D:  Weekday PM Peak Period visits by transit service within 0.25 miles."EPA analyzed GTFS data to calculate the frequency of service for each transit route between 4:00 and 7:00 PM on a weekday. Then, for each block group, EPA identified transit routes with service that stops within 0.4 km (0.25 miles). Finally EPA summed total aggregate service frequency by block group. Values for this metric are expressed as service frequency per hour of service."
@@ -82,6 +82,19 @@ CAUTION:  The model assumes high-caliber TDM programs are in place that produce 
   * more Transit Bus equivalent-miles: Bus equivalent factors for each of the 8 modes is calculated on the basis of the average productivity of each mode as measured by the ratio of passenger miles to revenue miles. The bus-equivalency factor of each mode is the ratio of the average productivity of the mode to the average productivity of the bus (MB) mode.
 
 VMT NOTE: This module estimates household vehicle travel regardless of where is occurs (i.e. outside the model region as well as inside the model region). The calculations of DVMT on roadways within urbanized areas, for the purpose of calculating congestion and its effects, are carried out by the CalculateRoadDvmt module in the VETravelPerformance package. Household vehicle travel includes travel using car services.
+
+**Vehicle Operating Cost**. Vehicle operating costs used in household budget limitations include the following components:
+    * **In Owned Vehicles** (owned or leased by the household): Fuel (energy), Veh operations (Maintenance, tires and repairs, Pay-as-you-drive insurance mileage fee), per mile fees (Gas and Road use taxes, Pollution taxes (e.g. carbon tax)) and Parking charges.
+    * **In CarService Vehicles** (owned or leased by the household): Car Service mileage fee, Fuel (energy), per mile fees (Gas and Road use taxes, Pollution taxes (e.g. carbon tax)).
+
+**AccessTime** is the average amount of time spent on each end of the vehicle trip (owned or Car Service) to get from the origin to the vehicle and from the vehicle to the destination
+**Social costs** are costs borne by present and future generations due to the impacts of transportation. VisonEval uses a 2011 ODOT white paper that identifies values for various social costs, such as transportation emissions increase the incidence of asthma and other lung diseases and impose costs to affected individuals in terms of reduced life expectancy, reduced quality of life (noise and safety), increased medical treatments, and national security. Typically drivers do not compensate society for these vehicle costs, but increasingly economists and others interested in transportation policy are proposing that social costs be included in vehicle pricing to reduce unwanted outcomes. For example, carbon pricing has been proposed at the state and federal level to reduce carbon-dioxide emissions which are increasing global temperatures and causing increased damages from extreme weather, flooding, drought, etc. As such, VisionEval distinguishes climate change separate from other social costs. 
+   * **Climate Change Cost**: VisionEval estimates default climate change costs by year are based on a 3% discount rate per Interagency Working Group on Social Cost of Greenhouse Gases, August 2016 report. Users can also override the default with optional inputs. 
+   * **Other Social Coat**: Values for other social costs are derived from an  white paper prepared for the Oregon Department of Transportation (ODOT) to support the development of ODOT's statewide transportation strategy for reducing greenhouse gas emissions from the transportation sector. This paper is included as the 'STS_White_Paper_on_External_Costs_9-21-2011.pdf' file in the 'inst/extdata/sources' directory of this package. The included social cost categories are air pollution, other resource pollution, energy security, safety, and noise.
+
+**Maintenance, Tire, and Repair (MRT) Cost**
+
+* **Electric vehicle surcharge tax proportion** From the input gas tax per mile paid by fuel-consuming vehicles, an equivalent per mile surcharge tax rate (average MPG of all vehicles) is calculated.  The user can identify what proportion of the PH/EV [both?] vehicles pay this per mile surcharge (0 to 1=100%).
 
 # 5. Local policy actions 
 (various), MArea attributes (VETransportSupply), rds, transit,res pkg restrictions, TDM/IMP, CarSvc?,   ITS & Fuel economy/ecodrive adj?
