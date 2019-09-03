@@ -168,34 +168,31 @@ Since electricity generation varies across the state, a local input to the model
 
 
 ## 4 Household Travel, Costs, & Budgets
-azone_vehicle_access_times.csv file contains user inputs regarding the average access times for owned vehicles and car service vehicles by Azone and model run year. Access time includes the time to get from the origin to the vehicle (or in the case of taxi or TNC, the time for the vehicle to get to the traveler) and the time to get from the vehicle to the destination (including time to park the vehicle). The input fields are:
+* azone_vehicle_access_times.csv file contains user inputs regarding the average access times for owned vehicles and car service vehicles by Azone and model run year. Access time includes the time to get from the origin to the vehicle (or in the case of taxi or TNC, the time for the vehicle to get to the traveler) and the time to get from the vehicle to the destination (including time to park the vehicle). The input fields are:
+  * OwnedVehAccessTime: Average amount of time in minutes required for access to and egress from a household-owned vehicle for a trip.
+  * HighCarSvcAccessTime: Average amount of time in minutes required for access to and egress from a high service level car service for a trip.
+  * LowCarSvcAccessTime: Average amount of time in minutes required for access to and egress from a low service level car service for a trip.
 
-OwnedVehAccessTime: Average amount of time in minutes required for access to and egress from a household-owned vehicle for a trip.
+* azone_fuel_power_cost.csv file contains user inputs regarding the unit cost of vehicle fuel and electrical power. The input fields are:
+  * FuelCost: Retail cost of fuel per gas gallon equivalent in dollars.
+  * PowerCost: Retail cost of electric power per kilowatt-hour in dollars.
 
-HighCarSvcAccessTime: Average amount of time in minutes required for access to and egress from a high service level car service for a trip.
+* azone_veh_use_taxes.csv file contains user inputs regarding vehicle use taxes including fuel tax and VMT (mileage) tax. It also includes input for levying a fuel-equivalent tax on travel by plug-in vehicles. The input fields are:
+  * FuelTax: Tax per gas gallon equivalent of fuel in dollars.
+  * VmtTax: Tax per mile of vehicle travel in dollars.
+  * PevSurchgTaxProp: Proportion of equivalent gas tax per mile paid by hydrocarbon fuel consuming vehicles to be charged to plug-in electric vehicles per mile of travel powered by electricity.
 
-LowCarSvcAccessTime: Average amount of time in minutes required for access to and egress from a low service level car service for a trip.
+* region_prop_externalities_paid.csv file contains user inputs regarding the proportion of vehicle externality costs (climate change costs, other costs) that are paid by vehicle users. The input fields are:
+  * PropClimateCostPaid: Proportion of climate change costs paid by users (i.e. ratio of carbon taxes to climate change costs).
+  * PropOtherExtCostPaid: Proportion of other social costs paid by users.
 
-azone_fuel_power_cost.csv file contains user inputs regarding the unit cost of vehicle fuel and electrical power. The input fields are:
+* Optional region_co2e_costs.csv file allows users to specify a different cost of carbon pollution than the cost included as a model parameter. Note that this is the cost imposed on society and future generations, not the cost to the vehicle user. To calculate the user cost, this cost is multiplied by the PropClimateCostPaid.
+  * CO2eCost: Environmental and social cost of CO2e emissions per metric ton.
 
-FuelCost: Retail cost of fuel per gas gallon equivalent in dollars.
-
-PowerCost: Retail cost of electric power per kilowatt-hour in dollars.
-
-azone_veh_use_taxes.csv file contains user inputs regarding vehicle use taxes including fuel tax and VMT (mileage) tax. It also includes input for levying a fuel-equivalent tax on travel by plug-in vehicles. The input fields are:
-
-FuelTax: Tax per gas gallon equivalent of fuel in dollars.
-
-VmtTax: Tax per mile of vehicle travel in dollars.
-
-PevSurchgTaxProp: Proportion of equivalent gas tax per mile paid by hydrocarbon fuel consuming vehicles to be charged to plug-in electric vehicles per mile of travel powered by electricity.
-
-region_prop_externalities_paid.csv file contains user inputs regarding the proportion of vehicle externality costs (climate change costs, other costs) that are paid by vehicle users. The input fields are:
-
-PropClimateCostPaid: Proportion of climate change costs paid by users (i.e. ratio of carbon taxes to climate change costs).
-
-PropOtherExtCostPaid: Proportion of other social costs paid by users.
-
-Optional region_co2e_costs.csv file allows users to specify a different cost of carbon pollution than the cost included as a model parameter. Note that this is the cost imposed on society and future generations, not the cost to the vehicle user. To calculate the user cost, this cost is multiplied by the PropClimateCostPaid.
-
-CO2eCost: Environmental and social cost of CO2e emissions per metric ton.
+* region_road_cost.csv file includes unit costs for freeway and arterial operation, preservation, modernization, and other costs. Following are the input fields:
+  * RoadBaseModCost: Average base modernization cost per light-duty vehicle mile traveled (dollars per vehicle mile). Base modernization includes roadway improvements exclusive of addition of lanes.
+  * RoadPresOpMaintCost: Average road preservation, operations, and maintenance cost per light-duty vehicle mile traveled (dollars per vehicle mile).
+  * RoadOtherCost: Average other road cost (e.g. administration, planning, project development, safety) per light-duty vehicle mile traveled (dollars per vehicle mile).
+  * FwyLnMiCost: Average cost to build one freeway lane-mile (dollars per lane-mile).
+  * ArtLnMiCost: Average cost to build one arterial lane-mile (dollars per lane-mile).
+  * HvyTrkPCE: Passenger car equivalent (PCE) for heavy trucks. PCE indicates the number of light-duty vehicles a heavy truck is equivalent to in calculating road capacity.
