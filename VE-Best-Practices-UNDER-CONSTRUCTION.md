@@ -5,7 +5,6 @@
 * [Best Practices for VE-State inputs](#2) 
 * [Common errors:](#3)
 
-
 ODOT Application, clean us slides 35-45 from [Apr2019 VE Training](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf)
 
 # 1. Best Practices for selected inputs
