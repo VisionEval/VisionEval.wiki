@@ -14,7 +14,7 @@ Preface of killer app vs. ABMs -- Disaggregate HH Synth & Aggreagate TRavel (giv
 
 | Concept |  |  |  |  |
 | ------ | ----------- | ----------- | ----------- | ----------- |
-| **Household Synthesis & Land Use** | [Concepts](#1) | [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION) |
+| **Household Synthesis & Land Use** | [Concepts](#1.) | [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION) |
 | **Vehicles & Fuels** | [Concepts](#2) | Definitions | Inputs | Best Practices |
 | **Congestion, freight, and emissions** | [Concepts](#3) | Definitions | Inputs | Best Practices |
 | **Household Travel (all modes) & Budgets** | [Concepts](#4) | Definitions | Inputs | Best Practices |
@@ -46,7 +46,7 @@ _Module_. quick summary of steps (packages may split across concepts)
 
 [add over-arching methods, eg. sampling approach to identify HHs participating in varous policies, [PAYD example](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#what-the-module-does-19)?]
 
-#1. Household Synthesis & Land Use
+# 1. Household Synthesis & Land Use
 VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDrivers?
 
 Preface with why this is valuable/powerful and integral VE element borrowing from ABM, get rich input (policies by HH,eg TDM) and disaggregate output. 
