@@ -118,6 +118,8 @@ overall pieces to running:  Something like slide 15 & 7 of [VE Training Slides](
 CUSTOMiZED USER PACKAGES
 * PUMS
 * PowertrainsAndFuels
+VETravelPerformance/[_LoadDefaultRoadDvmtValues_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#91-loaddefaultroaddvmtvalues) datasets from the 2010 Highway Statistics reports are used to calculate state and urbanized area travel statistics as described below. A data from the Transportation Energy Databook (Edition 31) are used to calculate the ratio of commercial service vehicle DVMT with household DVMT. These datasets are in the "inst/extdata" folder of the package. Documentation for these datasets are included. Advanced users may update the datasets if desired.
+Various [VETravelPerformance default files](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#advanced-user-inputs>) are included in the inst/extdata directory of the PowertrainsAndFuels package. Each file is documented with a correspondingly named text file. Advanced users may modify these files to create other default scenarios. 
 
 PACKAGE MAINTENANCE
 * BudgetHouseholdDvmt Ext_data:  The CES data used to estimate the BudgetHouseholdDvmt model are included in 'ces_vehicle_op-cost.csv' with documentation in 'ces_vehicle_op-cost.txt'. The 'ces.R' R script file contains the code used to download the raw CES dataset from the BLS website and process it to produce the dataset in the 'ces_vehicle_op-cost.csv' file. CES data for the years 2003 to 2015 are used in model estimation. 2003 being the first year that the BLS included income subcategories for incomes greater than $70,000. 2015 being the last year of complete data when the model was estimated.
@@ -129,4 +131,6 @@ PACKAGE MAINTENANCE
 * VETravelPerformance\CalculateVehicleOperatingCost Module: **Non-Carbon Social Costs**: Values for other social costs are derived from an  white paper prepared for the Oregon Department of Transportation (ODOT) to support the development of ODOT's statewide transportation strategy for reducing greenhouse gas emissions from the transportation sector. This paper is included as the 'STS_White_Paper_on_External_Costs_9-21-2011.pdf' file in the 'inst/extdata/sources' directory of this package. The included social cost categories are air pollution, other resource pollution, energy security, safety, and noise.
 
 * VETravelPerformance\BalanceRoadCostsAndRevenues Module: **region_road_cost.csv** file includes unit costs for freeway and arterial operation, preservation, modernization, and other costs.  Based on values in original GreenSTEP model (ODOT, 2012). 
+
+
 =========
