@@ -68,7 +68,7 @@ Table below identifies the inputs used in this concept.
 |VELandUse /LocateEmployment|land use|bzone_lat_lon.csv	Bzone Centroid Latitute/Longitude by year by Bzone|
 |VELandUse/CalculateUrbanMixMeasure|land use|bzone_urban-mixed-use_prop.csv|(optional) Share of HHs in Urban Mixed Use Neighborhoods by Year and Bzone [NHTS Claritas Urban Mixed Use definition]|
 
-# 4. Household Travel 7 Budgets Inputs 
+# 4. Household Travel & Budgets Inputs 
   * bzone_transit_service.csv: Input within metropolitan areas, that defines the neighborhood (Bzone) transit accessibility and service frequency, or [Transit D](). CAUTION: Needs to be consistent with overall marea_transit_service.csv. 
   * marea_transit_service.csv file identifies the annual revenue service miles for each of the 8 transit modes listed above by Marea and model run year.
   * marea_lane_miles.csv file identifies the lane-miles of freeways and lane-miles of arterials in the urbanized area portion of each Marea by model run year.
