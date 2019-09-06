@@ -50,7 +50,7 @@ _Module_. quick summary of steps (packages may split across concepts)
 
 One of the strengths of VisionEval is the rich detail on individual households. This allows for household specific policies, travel behavior can respond to specific household costs and attributes, and outputs can be mined for differences by population groups.  The approach of building on a sythesized set of each household borrows from the most recent activity based travel demand models. 
  
-VisionEval takes user input statewide population by [`age group'](), assembles them into households with demographic attributes (Lifecycle`](), [`income`]()) and allocates them to BZone-level [`dwelling units`]() inputs. Separately BZones are attributed with employment and land use attributes ([`location type`](), [`built form ‘D’ values`](), [`mixed use`](), [`employment by type`]()).  Household members are identified as workers and/or drivers and number of household vehicles are estimated. Each home and work location is tied to a specific Bzone with its associated attributes.
+VisionEval takes user input statewide population by [`age group`](), assembles them into households with demographic attributes ([`Lifecycle`](), [`Income`]()) and allocates them to BZone-level [`dwelling units`]() inputs. Separately BZones are attributed with employment and land use attributes ([`location type`](), [`built form ‘D’ values`](), [`mixed use`](), [`employment by type`]()).  Household members are identified as workers and/or drivers and number of household vehicles are estimated. Each home and work location is tied to a specific Bzone with its associated attributes.
 
 Policies are added that apply to each Bzone and thus to households via their assigned home and work location Bzone:
   * Parking restrictions (work and nonwork) === ALSO WITH PRICING
@@ -76,7 +76,7 @@ Policies are added that apply to each Bzone and thus to households via their ass
   * **Population by Age Control Totals.** Azone-level inputs for
     (1) regular households and (2) group quarters households (can be 0) include population by age, average per capita income.[azone_hh_pop_by_age.csv][azone_gq_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds) 
 
-  * **Optional Household adjustments.** (Optional) constraints on regular households include average household size and proportion of single-person households and adjustments to licensure rate for driving age persons. [azone_per_cap_inc][azone_hhsize_targets.csv][region_hh_driver_adjust_prop.csv]??
+  * **Optional Household adjustments.** (Optional) constraints on regular households include average household size and proportion of single-person households and adjustments to licensure rate for driving age persons. [azone_per_cap_inc][azone_hhsize_targets.csv][region_hh_driver_adjust_prop.csv]
 
   * **BZone Employment by type.** Inputs for employment counts by model year of 3 types [total jobs, retail jobs, and service] in each model year (BZone). (Optional) constraints on aggregated employment rate by age (Azone).[bzone_employment.csv][azone_relative_employment.csv] 
      
@@ -103,6 +103,13 @@ _Predict Workers_ The number of workers by age group within each simulated house
 [_AssignLifeCyle_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#33-assignlifecycle-module>). Categorizes households into 6 [`lifecycle categories`]() given household age mix and employment status.
 
 _Predict Income_ The income for each simulated household is predicted as a function of the household's worker count by age group, the average per capita income where the household resides, and interactions between age (all and seniors) and income. The models are estimated with Census PUMS data.   
+
+### **Household Drivers and Autos**
+VEHouseholdVehicles/ [_AssignDrivers Module._](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#61-assigndrivers-module>)  
+Assigns drivers by age group to each household as a function of the numbers of persons and workers by age group, the household income, land use characteristics, and public transit availability. Metropolitan areas also sensitive to transit service level and urban mixed use home location. Optional restriction on drivers by age group and model year, can be used in calibration or to address trends such as lower millennial licensure rates.
+
+VEHouseholdVehicles/ [_AssignVehicleOwnership Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#62-assignvehicleownership-module>)
+determines the number of vehicles owned or leased by each household as a function of household characteristics, land use characteristics, and transportation system characteristics. Metropolitan areas also sensitive to transit service level and urban mixed use home location.  First predicts no vehicle households, and then the number of vehicles owned (up to 6), if any.
 
 
 ### **Land Use Attributes** 
@@ -135,15 +142,15 @@ CAUTION:  The model assumes high-caliber TDM programs are in place that produce 
 [_AssignCarSvcAvailability Module._](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#48-assigncarsvcavailability-module) Car service level is assigned to each household based on the input car service coverage for where the household resides (Bzone). High Car Service availability can have an impact on the auto ownership and cost to travel that affect VMT.
 
 # 2. Vehicles & Fuels & Emissions
-(VEHouseholdVehicles, VEPowerTrainsAndFuels)+workers get auto own vs. car svc & own adjustment. AssignDrivers, HH V+F (veh type, age, default sales mix by year); 
 
-Within each household, VisionEval populates person records with workers, drivers and adds a vehicle access table after determining the number of household owned or leased vehicles. The vehicle access table, adds rows to represent vehicle access for all workers [or drivers?].  It assigns an “own” or CarService designation ("Low" or "High" service levels) to each driver [or workers?]. Eah vehicle is assigned attributes including vehicle type and age. …….Calculates the cost of owning each vehicle, adjust vehicle ownership based on availability and cost of high level car service at their home Azone. 
+Within each household, VisionEval populates person records with workers, drivers and adds a [`vehicle access table`]() after determining the number of household owned or leased vehicles. The vehicle access table, adds rows to represent vehicle access for all workers [or drivers?].  It assigns an “own” or [`CarService level`]() to each driver [or workers?]. Each vehicle is assigned attributes including vehicle type and age. 
 
 Identifying Powertrain and fuels, and associated emissions for all the VisionEval travel modes are some of the most complex datasets used in VisionEval models. To simplify for the user, default datasets are included in the package and are processed when the package is built. The user can then use these defaults as is, or work with a simpler set of input files to develop alternative scenarios.  This does, however constrain the factors that the user can vary without rebuilding the package. Over time this limitation will diminish as variants of the VEPowertrainsAndFuels package are developed representing different default datasets or policy options. For example, one package dataset may represent a base scenario of federal standards, while another package represents a California zero-emissions vehicle (ZEV) rules and low carbon fuel policy scenario. These different default scenario can be made by altering files in the inst/extdata directory of the source package and rebuilding the package. The user chooses which package to use in any model run, via  script[xxx name script files]. In addition several user inputs are available for specifying vehicle and fuel parameters for public transit vehicles, average fuel carbon intensity, etc. 
 
 Household [`powertrains`]() are built from individual vehicles and sales mix assumptions by vehicle manufacturing yea.  Household vehicles are initially assigned an age based on....and a [`vehicle type`]() based on...Using the age of the vehicle, the mix of vehicles in that sales year is obtained from the package defaults with associated fuel efficiency (MPG and MPKwhr).  Each household  vehicle is assigned these attributes consistent with these probabilities. The [powertrain mix]() of non-household vehicles - car service, commercial service, transit, and heavy trucks --  is applied to VMT (rather than individual vehicles) in the scenario year (rather than sales year).  There is some input adjustment for average vehicle age and commercial vehicle [`vehicle type`]() share.
 
 Fuels for all vehicle groups has options...provide composite carbon intensity of all gallons of fuel used, or provide the fuel mix, biofuel additive share, and the associated lifecycle (well-to-wheels) carbon intensity for the individual fuels.  These carbon itensity per gallon are applied to gallons generated from VMT and vehicle fuel efficiency assumptions (adjusted for congestion and programs). 
+Congestion and EcoDrive programs adjust the fuel efficiency of the VMT.
 
 ## DEFINITIONS, see [More Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
 *  Vehicle Type.  Light trucks include pickup trucks, sport utility vehicles, vans, and any other vehicle not classified as a passenger car light trucks. All others are automobiles. Must be consistent with assumptions in VEPowertrainsAndFuels packages.
@@ -156,7 +163,6 @@ Note: Fuel consumption and emissions from car services (e.g. taxi, Uber, Lyft) a
 Note: Energy consumption for ICEV and HEV vehicles is calculated in gas gallon equivalents (GGE) while energy consumption for BEV and EV vehicles are in kilowatt hours (KWH). Convert to equivalent megajoule (MJ) values. 
 
 ## INPUTS
-* (Optional)  driver licensing rate by age group and model year [region_hh_driver_adjust_prop.csv]
 * proportion of household vehicles that are light trucks by Azone and model run year.[ azone_hh_lttrk_prop.csv]
 * car service characteristics by Azone and model run year, including cost per mile of high and low service, average age of car service vehicles, limits on households’ substitutability for owned or leased auto/light trucks    [azone_carsvc_characteristics.csv] – HouseholdVehicles/createVehicleTable module
 * average age of household vehicles by vehicle type (autos and light trucks) by Azone and model run year [azone_hh_veh_mean_age.csv]
@@ -181,13 +187,6 @@ Note: Energy consumption for ICEV and HEV vehicles is calculated in gas gallon e
 [Add conceptual discussion of input options(see [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 32): major vehicle groups (LDV-HH, LDV-CarSvc, transit, etc. per column in slide table), veh powertrains , fuels and biofuels (rows in slide table).  
 Also 3 ways to input fuels -- defaults, composite fuel CI, explicit fuel mix and biofuel shares.
 Non-LDV-HH groups veh modeled in simpler way (on-road "stock" veh mix in 5 yr increments vs. LDV-HH veh built from sales mix and HH attributes, eg. age, income).  LDV-HHs sales mix is buried in package, so not easily changed, alt packages provided over time.]
-
-### **Household Drivers and Autos**
-VEHouseholdVehicles/ [_AssignDrivers Module._](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#61-assigndrivers-module>)  
-Assigns drivers by age group to each household as a function of the numbers of persons and workers by age group, the household income, land use characteristics, and public transit availability. Metropolitan areas also sensitive to transit service level and urban mixed use home location. Optional restriction on drivers by age group and model year, can be used in calibration or to address trends such as lower millennial licensure rates.
-
-VEHouseholdVehicles/ [_AssignVehicleOwnership Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#62-assignvehicleownership-module>)
-determines the number of vehicles owned or leased by each household as a function of household characteristics, land use characteristics, and transportation system characteristics. Metropolitan areas also sensitive to transit service level and urban mixed use home location.  First predicts no vehicle households, and then the number of vehicles owned (up to 6), if any.
 
 ### **Household Vehicle Attributes**
 VEHouseholdVehicles/ [_AssignVehicleType Module._}(<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#63-assignvehicletype>)
@@ -214,7 +213,7 @@ VEPowertrainsAndFuels\ [_CalculatePtranEnergyAndEmissions_](<https://github.com/
 
 VEPowertrainsAndFuels\ [_CalculateComEnergyAndEmissions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#910-calculatecomenergyandemissions-module>). This module calculates the energy consumption and carbon emissions of heavy trucks and light-duty commercial service VMT (no vehicles) by on-road (not sales) year. VMT shares of Commercial Service [`powertrains`]() by [`vehicle type`]() and Heavy truck [`powertrains`]() are calculated (package default or user input). Apply any fuel efficiency (MPG and MPKWH) adjustments due to ecodriving, ITS speed-smoothing and congestion (including ITS effects). Ecodriving applies only to ICE vehicles, and ITS and congestion apply only in Mareas, and vary by Marea and [`powertrain`]() and for commericial vehicles, [`vehicle type`](). Apply fuel efficiency to VMT to estimate fuel and electricity usage. Calculate commercial service and Heavy truck fuel carbon intensity by Marea and region. Apply to fuel & electricity usage to estimate CO2e production.
 
-# 3. Congestion, freight, and emissions  
+# 3. Congestion  
 (VETravelPerformance, VETravelPerformance-emissions/socCosts, Com+PtranEnergy&Emissions; VETransportSupply) ComSvc,HvyTrk, congestion adj to FC split, ITS/Rd performance, fuel economy adj, emissions
 
 [These are grouped because HH VMT is added to VMT generated by other vehicles (ComSvc, HD Trucks) so total VMT can be compared to capacity (Fwy & Art Lane miles)]  
@@ -331,7 +330,7 @@ Optionally, an additional mileage fee ($/mile) on household travel is calculated
 VETravelPerformance\ [_BudgetHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#98-budgethouseholddvmt-module>).  
 Household DVMT is adjusted to keep within the household's vehicle operating cost budget. The maximum proportion of income the household is willing to pay for vehicle operations is estimated based CES data, where the proportions vary with income. The household's DMVT is then reduced as needed to keep annual vehicle operating cost within that share of the household's annual income. Annual vehicle operating costs include the household's DVMT times their own [`per mile vehicle costs`](), adding credits for selected annual payments (annual work parking fee if in a [`work parking cash-out program`](), annual vehicle insurance if in a [`PAYD insurance program`](), and annual auto ownership costs if [`car service program`]() reduced auto ownership). The module relies on aggregate survey data from the U.S. Bureau of Labor Statistics (BLS) Consumer Expenditure Survey (CES) for years 2003-2015.
 
-### **Household Vehicle Travel (including budget/other adjustments)**
+### **Household Vehicle Travel**
 The actions are performed in this sequence: (1) CalculateHouseholdDvmt with adj (cashout, payd, carSvc)  (2) CalculateVehicleOperatingCost (3) Adjust it to fit within BudgetHouseholdDvmt (4) ApplyDvmtReductions due to TDM/IIMP and SOV diversion. (5) 'CalculateVehicleTrips' and 'CalculateAltModeTrips'. 
 
 VEHouseholdTravel\ [_CalculateHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#71-calculatehouseholddvmt-module>)
@@ -344,17 +343,19 @@ This module calculates average daily vehicle trips for households consistent wit
 
 In the first step, average trip length are estimated on the survey day and applied stochastically over 1000 days to capture variation day-to-day before an averages is estimated. All households are sensitive to the households number of drivers and non-drivers, income, auto insufficiency (drivers<autos) and neighborhood population density, and interactions between income and drivers/non-driver counts.  Metropolitan areas are also influenced by living in urban mixed-use neighborhoods, freeway supply, and the interaction of mixed-use and population density.
 
-VEHouseholdTravel\ [_ApplyDvmtReductions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#75-applydvmtreductions-module>) 
-Each household's DVMT is adjusted for their [`Travel Demand Management program(s`)]() participation. if any, as well as input from metropolitan-area [`SOV diversion`]() goals. The SOV diversion also increases bike trips (diverted SOV DVMT divided by SOV average trip length).
-
-### **Household Non-vehicle Travel**
+### **Household Travel Policy Adjustment**
 
 VEHouseholdTravel\ [_DivertSovTravel_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#74-divertsovtravel-module>)
 Household single-occupant vehicle (SOV) travel is reduced to achieve micro-transportation input policy goals, i.e., for diverting a portion of SOV travel within a 20-mile tour distance (round trip distance). This allows evaluating the potential for light-weight vehicles (e.g. bicycles, electric bikes, electric scooters) and infrastructure to support their use, in reducing SOV travel.
 
-VisionEal first estimates the amount of each household's DVMT that occurs in SOV tours having round trip distances of 20 miles or less, and secondly the average trip length within those tours. Both models are sensitive to household's neighborhood density, number of drivers, auto sufficiency (less vehicles than drivers), and income. The household's qualifying SOV trips is also sensitive to the dwelling type, number of kids, and the household's overall DVMT, while the trip length of diverted trips is sensitive to number of non-drivers, and in metropolitan areas, urban mixed-use and freeway supply.  Both models have multiple stages, including stochastic simulations to capture day-to-day variations.  
+VisionEval first estimates the amount of each household's DVMT that occurs in SOV tours having round trip distances of 20 miles or less, and secondly the average trip length within those tours. Both models are sensitive to household's neighborhood density, number of drivers, auto sufficiency (less vehicles than drivers), and income. The household's qualifying SOV trips is also sensitive to the dwelling type, number of kids, and the household's overall DVMT, while the trip length of diverted trips is sensitive to number of non-drivers, and in metropolitan areas, urban mixed-use and freeway supply.  Both models have multiple stages, including stochastic simulations to capture day-to-day variations.  
 
 The diversion of these short trips is assumed to only apply in urban and town [`location types`]().  The DVMT reductions are allocated to households as a function of the household's SOV DVMT and (the inverse of) SOV trip length. In other words, it is assumed that households having more qualifying SOV travel and households having shorter SOV trips will be more likely to divert SOV travel to bicycle-like modes.The results (%diverted DVMT, average trip length of diverted DVMT) are implemented elsewhere (ApplyDvmtReductions module) to reduce DMVT and increase bike trips  Zero vehicle households are not allowed to divert SOV travel. Census PUMS data is used to estimate the models (VE2001NHTS package) 
+
+VEHouseholdTravel\ [_ApplyDvmtReductions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#75-applydvmtreductions-module>) 
+Each household's DVMT is adjusted for their [`Travel Demand Management program(s`)]() participation. if any, as well as input from metropolitan-area [`SOV diversion`]() goals. The SOV diversion also increases bike trips (diverted SOV DVMT divided by SOV average trip length).
+
+### **Household Non-vehicle Travel**
 
 VEHouseholdTravel\ [_CalculateAltModeTrips_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#72-calculatealtmodetrips-module>)
 This module calculates household transit trips, walk trips, and bike trips. The models are sensitive to household DVMT so they are run after all household DVMT adjustments (e.g. to account for cost on household DVMT) are made. Twelve models estimate trips for the 3 modes in metropolitan and non-metropolitan areas, in 2-steps each. The first step determines whether a household has any altmode trips and the second part determines the number of trips.  All of the models include terms for household variables (size-esp 20-20yrs, decreases with income, number of persons by age group) and DVMT (decreases with higher veh travel).  Neighborhood population density factors in the all but bike trip models. For households in metropolitan areas transit service level has an impact as well, with transit also sensitive to when residents live in urban mixed-use neighborhoods.
