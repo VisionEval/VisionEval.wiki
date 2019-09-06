@@ -63,53 +63,58 @@ Policies are added that apply to each Bzone and thus to households via their ass
   * [`Lifecycle`]() (aggregated NHTS definition) – used in multi-modal travel module
   * Annual Household income
   * [`Household Types`]() of : Regular & Group Quarters
-  * [`Types of Dwelling Unit Type`]():  Single family, multi-family, GQ
-  * Home and Work [`Location Types`](): Urban, Town, Rural
-  * Bzone-level [`Built Form 'D' variables`]():  **DENSITY**, **DIVERSITY**, Destination **ACCESSIBILITY**, Pedestrian-oriented network **DESIGN**, Urban **MIXED USE** measures. [based on EPA Smart Location Database definitions]
+  * [`Dwelling Unit Types`]():  Single family, multi-family, GQ
+  * [`Location Types`]() for Home and Work: Urban, Town, Rural
+  * [`Built Form 'D' variables`](): Bzone-level attributes of **DENSITY**, **DIVERSITY**, Destination **ACCESSIBILITY**, Pedestrian-oriented network **DESIGN**, Urban **MIXED USE** measures. [based on EPA Smart Location Database definitions]
    * [`Worker parking cash-out program`]().xxx
-   * [`Car service`]:  Low and High service, including taxis, car sharing services (e.g. Car-To-Go, Zipcar), and future automated taxi services. 
-   * [`Employment Types`]: Total, Retail, Service
+   * [`Car service`]():  Low and High service, including taxis, car sharing services (e.g. Car-To-Go, Zipcar), and future automated taxi services. 
+   * [`Employment Types`](): Total, Retail, Service
+   * [`Employment Rate`]()
+   * [`Licensure Rate`]()
+   * [`developable land area`]() (unprotected, removing parks and water)
+   * [`Census PUMS`]() public use datasets for the local area
+   * [`2001 National Household Travel Survey`] public use datasets for the local area
 
 ## INPUTS...[more inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)  [best practices-inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION)  
   * **Pool of Available Households.** Modelwide, Census PUMS data represents actual households and representative mix of household composition and demographics for your area it is built into the code (must rebuilt VESimHousehold package for local PUMS data, Oregon data is the default, see [instructions to rebuilt packages])
  
   * **Population by Age Control Totals.** Azone-level inputs for
-    (1) regular households and (2) group quarters households (can be 0) include population by age, average per capita income.[azone_hh_pop_by_age.csv][azone_gq_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds) 
+    (1) regular households and (2) group quarters households (can be 0) include population by [`age group`](), average per capita income.[azone_hh_pop_by_age.csv][azone_gq_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)[azone_per_cap_inc] 
 
-  * **Optional Household adjustments.** (Optional) constraints on regular households include average household size and proportion of single-person households and adjustments to licensure rate for driving age persons. [azone_per_cap_inc][azone_hhsize_targets.csv][region_hh_driver_adjust_prop.csv]
+  * **Optional Household adjustments.** (Optional) constraints on regular households include average household size and proportion of single-person households, adjustments to [`licensure rate`]() for driving age persons. [azone_hhsize_targets.csv][region_hh_driver_adjust_prop.csv]
 
-  * **BZone Employment by type.** Inputs for employment counts by model year of 3 types [total jobs, retail jobs, and service] in each model year (BZone). (Optional) constraints on aggregated employment rate by age (Azone).[bzone_employment.csv][azone_relative_employment.csv] 
+  * **BZone Employment by type.** Inputs for count of [`employment by type`]() in each model year (BZone). (Optional) constraints on aggregated [employment rate`]() for working age persons (Azone). [bzone_employment.csv][azone_relative_employment.csv]
      
-  * **BZone Dwelling Units.** Bzone-level numbers of dwelling units by model year of 3 types[single-family, multifamily, group quarters] and proportions of each in each Development type [Metropolitan, Town, Rural]. Income quartiles of households in existing dwelling units help VisionEval assign households to a compatible BZone location. [bzone_dwelling_units.csv][bzone_hh_inc_qrtl_prop.csv][bzone_urban-town_du_proportions.csv] 
+  * **BZone Dwelling Units.** Bzone-level numbers of [`dwelling units by type`]() in each model year and proportions of each in each [`Development type`](). Income quartiles tied to households in dwelling units help VisionEval assign households to a compatible BZone location. [bzone_dwelling_units.csv][bzone_hh_inc_qrtl_prop.csv][bzone_urban-town_du_proportions.csv] 
 
-  * **BZone Land Use.** BZone inputs set the total developable land area (unprotected, removing parks and water), by development type [Urban area, Town area, and Rural area], its location (centroid latitude-longitude) for spatially linking to source data, and defines the built form ["Design D"].  These inputs can change by model run year. [bzone_unprotected_area.csv][bzone_lat_lon.csv][bzone_network_design.csv] 
+  * **BZone Land Use.** BZone inputs set the total [`developable land area`](), by [`development type`](), its location (centroid latitude-longitude) for spatially linking to source data, and input assumptions on the built form [`Design 'D'`]().  These inputs can change by model run year. [bzone_unprotected_area.csv][bzone_lat_lon.csv][bzone_network_design.csv] 
 
-  * **Land Use-Household linkages.** VisionEval assigns a BZone to each household's home and to each household worker's work location, with the associated BZone attributes. The VisionEval calculated "mixed use" character of the BZone can optionally be modified by setting targets for the proportion of households in each Bzone that get assigned to urban mixed use BZone in this process.[bzone_urban-mixed-use_prop.csv]
+  * **Land Use-Household linkages.** VisionEval assigns a BZone to each household's home and to each household worker's work location, with the associated BZone attributes. The VisionEval-calculated [`urban mixed use`]() designation of the BZone can optionally be modified by input targets on the proportion of households assigned that designation in each Bzone  in this process.[bzone_urban-mixed-use_prop.csv]
 
-## HOW ... more how, [CreateHouseholdsTutorials](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md) or [CreateHouseholdsTraining notes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module)
+## HOW ... more how, [HouseholdsTutorials](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md) or [HouseholdsTrainingNotes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module)
 
 ### **Synthesize Households**
 
-_Customize PUMS Dataset_. MUST BE DONE BEFORE RUNNING A MODEL. Prepares a household dataset from Census PUMS public use datasets for the local area. The default data in the VESimHousehold package is for Oregon. PUMs data for other regions may be used instead, if when the package is built, the tabulation(?) reflects their region.
+_Customize PUMS Dataset_. MUST BE DONE BEFORE RUNNING A MODEL. Prepares a household dataset from [`Census PUMS`]() for the local area. The default data in the VESimHousehold package is for Oregon. PUMs data for other regions may be used instead, if when the package is built, the tabulation(?) reflects their region.
 
-_Load NHTS2001 Dataset_. RUNS BEFORE MODEL RUN. Prepares a household dataset from 2001 National Household Travel Survey public use datasets for the local area. Used in estimating household DVMT, Vehicle trips, policies that require trip length distributions, TDM and SOVDiversion, urban mixed use designation, and vehicle age.
+_Load NHTS2001 Dataset_. RUNS BEFORE MODEL RUN. Prepares a household dataset from [`2001 National Household Travel Survey`] public use datasets for the local area. Used in estimating household DVMT, Vehicle trips, policies that require trip length distributions, [`TDM`]() and [`SOV Diversion`](), [`urban mixed use`]() designation, and vehicle age.
 
 _Create Households_ PUMS-identified types of sample households are expanded to meet user control totals and other demographic inputs. Census PUMS (public use micro-sample) data provide probabilities that a person in one of the 6 age groups would be found in each of hundreds of household types.
-   * Regular households: the module uses a matrix balancing process to allocate persons by age to each of the PUMS household types, in a way that matches input control totals and optional constraints. 
-   * Non-institutional group quarters households are simulated as single-person households.
+   * [`Regular households`](): the module uses a matrix balancing process to allocate persons by age to each of the PUMS household types, in a way that matches input control totals and optional constraints. 
+   * [`Non-institutional group quarters`]() households are simulated as single-person households.
 
-_Predict Workers_ The number of workers by age group within each simulated household is predicted using Census PUMS probabilities.
+_Predict Workers_ The number of workers by [`age group`]() within each simulated household is predicted using [`Census PUMS`]() probabilities.
 
 [_AssignLifeCyle_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#33-assignlifecycle-module>). Categorizes households into 6 [`lifecycle categories`]() given household age mix and employment status.
 
-_Predict Income_ The income for each simulated household is predicted as a function of the household's worker count by age group, the average per capita income where the household resides, and interactions between age (all and seniors) and income. The models are estimated with Census PUMS data.   
+_Predict Income_ The annual income for each simulated household is predicted as a function of the household's worker count by age group, the average per capita income where the household resides, and interactions between age (all and seniors) and income. The models are estimated with [`Census PUMS`]() data.   
 
 ### **Household Drivers and Autos**
 VEHouseholdVehicles/ [_AssignDrivers Module._](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#61-assigndrivers-module>)  
-Assigns drivers by age group to each household as a function of the numbers of persons and workers by age group, the household income, land use characteristics, and public transit availability. Metropolitan areas also sensitive to transit service level and urban mixed use home location. Optional restriction on drivers by age group and model year, can be used in calibration or to address trends such as lower millennial licensure rates.
+Assigns drivers by [`age group`]() to each household as a function of the numbers of persons and workers by age group, the household income, land use characteristics, and public transit availability. Metropolitan areas are also sensitive to transit service level and [`urban mixed use`]() home location. Optional restriction on drivers by age group, can be used in calibration or to address trends such as lower millennial [`licensure rates`]()].
 
 VEHouseholdVehicles/ [_AssignVehicleOwnership Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#62-assignvehicleownership-module>)
-determines the number of vehicles owned or leased by each household as a function of household characteristics, land use characteristics, and transportation system characteristics. Metropolitan areas also sensitive to transit service level and urban mixed use home location.  First predicts no vehicle households, and then the number of vehicles owned (up to 6), if any.
+Determines the number of vehicles owned or leased by each household as a function of household characteristics, land use characteristics, and transportation system characteristics. Households in metropolitan areas are also sensitive to transit service level and [`urban mixed use`]() home location.  First predicts no vehicle households, and then the number of vehicles owned (up to 6), if any.
 
 
 ### **Land Use Attributes** 
