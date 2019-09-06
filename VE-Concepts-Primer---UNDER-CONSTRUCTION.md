@@ -47,27 +47,28 @@ _Module_. quick summary of steps (packages may split across concepts)
 [add over-arching methods, eg. sampling approach to identify HHs participating in varous policies, [PAYD example](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#what-the-module-does-19)?]
 
 # 1. Household Synthesis & Land Use
-VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDrivers?
 
-Preface with why this is valuable/powerful and integral VE element borrowing from ABM, get rich input (policies by HH,eg TDM) and disaggregate output. 
-VisionEval takes statewide population inputs, assembles them into households with demographic attributes, and allocates them to input BZone-level dwelling units. Separately BZones are attributed with employment and land use attributes (location type, built form ‘D’ values, mixed use,employment).  Household members are identified as workers and drivers and number of household vehicles are estimated. Each home and work location is tied to a specific BZone and its associated attributes.
+One of the strengths of VisionEval is the rich detail on individual households. This allows for household specific policies, travel behavior can respond to specific household costs and attributes, and outputs can be mined for differences by population groups.  The approach of building on a sythesized set of each household borrows from the most recent activity based travel demand models. 
+ 
+VisionEval takes user input statewide population by [`age group'](), assembles them into households with demographic attributes (Lifecycle`](), [`income`]()) and allocates them to BZone-level [`dwelling units`]() inputs. Separately BZones are attributed with employment and land use attributes ([`location type`](), [`built form ‘D’ values`](), [`mixed use`](), [`employment by type`]()).  Household members are identified as workers and/or drivers and number of household vehicles are estimated. Each home and work location is tied to a specific Bzone with its associated attributes.
 
-Policies are added that apply to each bzone and thus to households via their assigned home and work location:
-  * Parking restrictions (work and nonwork)
-  * Price (??)
-  * Demand management programs (home and work-based)
-  * Availability of car sharing services. 
+Policies are added that apply to each Bzone and thus to households via their assigned home and work location Bzone:
+  * Parking restrictions (work and nonwork) === ALSO WITH PRICING
+  * [`Travel Demand Management`]() programs (home and work-based)
+  * [`CarService`]() availability === ALSO WITH PRICING
+  * [`EcoDrive`]() participation ===MOVE HERE FROM CONGESTION?
 
 ## DEFINITIONS, see [more definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
-  * Age groups (for persons and workers)
-  * Lifecycle (aggregated NHTS definition) – used in multi-modal travel module
-  * Annual income
-  * Types of households: Regular & Group Quarters
-  * Types of dwelling Units:  Single family, multi-family, GQ
-  * Home and Work Location Types: Urban, Town, Rural
-  * Bzone-level Built Form “D” variables:  **DENSITY**, **DIVERSITY**, Destination **ACCESSIBILITY**, Pedestrian-oriented network **DESIGN**, Urban **MIXED USE** measures. [based on EPA Smart Location Database definitions]
-   * Worker parking cash-out program.xxx
-   * Car service:  Low and High service, including taxis, car sharing services (e.g. Car-To-Go, Zipcar), and future automated taxi services. 
+  * [`Age groups`]() (for persons and workers)
+  * [`Lifecycle`]() (aggregated NHTS definition) – used in multi-modal travel module
+  * Annual Household income
+  * [`Household Types`]() of : Regular & Group Quarters
+  * [`Types of Dwelling Unit Type`]():  Single family, multi-family, GQ
+  * Home and Work [`Location Types`](): Urban, Town, Rural
+  * Bzone-level [`Built Form 'D' variables`]():  **DENSITY**, **DIVERSITY**, Destination **ACCESSIBILITY**, Pedestrian-oriented network **DESIGN**, Urban **MIXED USE** measures. [based on EPA Smart Location Database definitions]
+   * [`Worker parking cash-out program`]().xxx
+   * [`Car service`]:  Low and High service, including taxis, car sharing services (e.g. Car-To-Go, Zipcar), and future automated taxi services. 
+   * [`Employment Types`]: Total, Retail, Service
 
 ## INPUTS...[more inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)  [best practices-inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION)  
   * **Pool of Available Households.** Modelwide, Census PUMS data represents actual households and representative mix of household composition and demographics for your area it is built into the code (must rebuilt VESimHousehold package for local PUMS data, Oregon data is the default, see [instructions to rebuilt packages])
@@ -89,11 +90,17 @@ Policies are added that apply to each bzone and thus to households via their ass
 
 ### **Synthesize Households**
 
+_Customize PUMS Dataset_. MUST BE DONE BEFORE RUNNING A MODEL. Prepares a household dataset from Census PUMS public use datasets for the local area. The default data in the VESimHousehold package is for Oregon. PUMs data for other regions may be used instead, if when the package is built, the tabulation(?) reflects their region.
+
+_Load NHTS2001 Dataset_. RUNS BEFORE MODEL RUN. Prepares a household dataset from 2001 National Household Travel Survey public use datasets for the local area. Used in estimating household DVMT, Vehicle trips, policies that require trip length distributions, TDM and SOVDiversion, urban mixed use designation, and vehicle age.
+
 _Create Households_ PUMS-identified types of sample households are expanded to meet user control totals and other demographic inputs. Census PUMS (public use micro-sample) data provide probabilities that a person in one of the 6 age groups would be found in each of hundreds of household types.
    * Regular households: the module uses a matrix balancing process to allocate persons by age to each of the PUMS household types, in a way that matches input control totals and optional constraints. 
    * Non-institutional group quarters households are simulated as single-person households.
 
 _Predict Workers_ The number of workers by age group within each simulated household is predicted using Census PUMS probabilities.
+
+[_AssignLifeCyle_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#33-assignlifecycle-module>). Categorizes households into 6 [`lifecycle categories`]() given household age mix and employment status.
 
 _Predict Income_ The income for each simulated household is predicted as a function of the household's worker count by age group, the average per capita income where the household resides, and interactions between age (all and seniors) and income. The models are estimated with Census PUMS data.   
 
