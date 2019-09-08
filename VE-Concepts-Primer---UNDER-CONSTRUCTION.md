@@ -78,10 +78,11 @@ Policies are added that apply to each Bzone and thus to households via their ass
    * [`Short Trip diversion`]()
    * [`AZone mean income`]()
    * [`Auto ownership cost`]()
+   * [`Transit service level`]()
    * [`Parking restrictions`]() & [`Parking Fees`](), including workplace [`parking cash-out-buy-back program`]()
    * [`Developable land area`]() (unprotected, removing parks and water)
    * [`Census PUMS`]() public use datasets for the local area
-   * [`2001 National Household Travel Survey`] public use datasets for the local area
+   * [`2001 National Household Travel Survey`]() public use datasets for the local area
 
 ## INPUTS...[more inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)  [best practices-inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION)  
   * **Pool of Available Households.** Modelwide, Census PUMS data represents actual households and representative mix of household composition and demographics for your area it is built into the code (must rebuilt VESimHousehold package for local PUMS data, Oregon data is the default, see [instructions to rebuilt packages])
@@ -122,7 +123,7 @@ _Load NHTS2001 Dataset_. RUNS BEFORE MODEL RUN. Prepares a household dataset fro
 Assigns drivers by [`age group`]() to each household as a function of the numbers of persons and workers by age group, the household income, land use characteristics, and public transit availability. [`Metropolitan areas`]() are also sensitive to transit service level and [`urban mixed use`]() home location. Optional restriction on drivers by age group, can be used in calibration or to address trends such as lower millennial [`licensure rates`]()].
 
 [_AssignVehicleOwnership Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#62-assignvehicleownership-module>).
-Determines the number of vehicles owned or leased by each household as a function of household characteristics, land use characteristics, and transportation system characteristics. Households in [`metropolitan areas`] are also sensitive to [`transit service level`] and [`urban mixed use`]() home location.  First predicts no vehicle households, and then the number of vehicles owned (up to 6), if any.
+Determines the number of vehicles owned or leased by each household as a function of household characteristics, land use characteristics, and transportation system characteristics. Households in [`metropolitan areas`]() are also sensitive to [`transit service level`]() and [`urban mixed use`]() home location.  First predicts no vehicle households, and then the number of vehicles owned (up to 6), if any.
 
 
 ### **Land Use Attributes** 
