@@ -52,28 +52,34 @@ _Module_. quick summary of steps (packages may split across concepts)
 
 One of the strengths of VisionEval is the rich detail on individual households. This allows for household specific policies, travel behavior can respond to specific household costs and attributes, and outputs can be mined for differences by population groups.  The approach of building on a sythesized set of each household borrows from the most recent activity based travel demand models. 
  
-VisionEval takes user input statewide population by [`age group`](), assembles them into households with demographic attributes ([`lifecycle`](), [`income`]()) and allocates them to BZone-level [`dwelling units`]() inputs. Separately BZones are attributed with employment and land use attributes ([`location type`](), [`built form ‘D’ values`](), [`mixed use`](), [`employment by type`]()).  Household members are identified as workers and/or drivers and number of household vehicles are estimated. Each home and work location is tied to a specific Bzone with its associated attributes.
+VisionEval takes user input statewide population by [`age group`](), assembles them into households with demographic attributes ([`lifecycle`](), [`per capita income`]()) and allocates them to BZone-level [`dwelling units`]() inputs. Separately BZones are attributed with employment and land use attributes ([`location type`](), [`built form ‘D’ values`](), [`mixed use`](), [`employment by type`]()).  Household members are identified as workers and/or drivers and number of household vehicles are estimated. Each home and work location is tied to a specific Bzone with its associated attributes.
 
 Policies are added that apply to each Bzone and thus to households via their assigned home and work location Bzone:
-  * Parking restrictions (work and nonwork) === ALSO WITH PRICING
+  * Parking restrictions (work and nonwork) 
   * [`Travel Demand Management`]() programs (home and work-based)
-  * [`CarService`]() availability === ALSO WITH PRICING
-  * [`EcoDrive`]() participation ===MOVE HERE FROM CONGESTION?
+  * [`CarService`]() program availability 
 
 ## DEFINITIONS, see [more definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
   * [`Age groups`]() (for persons and workers)
   * [`Lifecycle`]() (aggregated NHTS definition) – used in multi-modal travel module
-  * Annual Household income
-  * [`Household Types`]() of : Regular & Group Quarters
+  * Annual Household [`Per Capita Income`]()
+  * [`Household Types`]() of : Regular & Non-instutional Group Quarters
   * [`Dwelling Unit Types`]():  Single family, multi-family, GQ
-  * [`Location Types`]() for Home and Work: Urban, Town, Rural
-  * [`Built Form 'D' variables`](): Bzone-level attributes of **DENSITY**, **DIVERSITY**, Destination **ACCESSIBILITY**, Pedestrian-oriented network **DESIGN**, Distance to **TRANSIT**, Urban **MIXED USE** measures. [based on EPA Smart Location Database definitions]
+  * [`Location Types`]() for Home and Work: [`Metropolitan`](), Town, Rural
+  * [`Built Form 'D' variables`](): Bzone-level attributes of: 
+    * **DENSITY**, **DIVERSITY**, Destination **ACCESSIBILITY**, Pedestrian-oriented network **DESIGN** (input), Distance to **TRANSIT** (input) measures [based on EPA Smart Location Database definitions] 
+  * Urban **[`MIXED USE`]()**. xxx [based on NHTS2001 definition]
    * [`Worker parking cash-out program`]().xxx
    * [`Car service`]():  Low and High service, including taxis, car sharing services (e.g. Car-To-Go, Zipcar), and future automated taxi services. 
    * [`Employment Types`](): Total, Retail, Service
    * [`Employment Rate`]()
    * [`Licensure Rate`]()
-   * [`developable land area`]() (unprotected, removing parks and water)
+   * [`Travel Demand Management`]() Programs. Both home-based Individualized Marketing Programs (IMP) & Work-based Employee Commute Options (ECO) program
+   * [`Short Trip diversion`]()
+   * [`AZone mean income`]()
+   * [`Auto ownership cost`]()
+   * [`Parking restrictions`]() & [`Parking Fees`](), including workplace [`parking cash-out-buy-back program`]()
+   * [`Developable land area`]() (unprotected, removing parks and water)
    * [`Census PUMS`]() public use datasets for the local area
    * [`2001 National Household Travel Survey`] public use datasets for the local area
 
@@ -99,7 +105,7 @@ Policies are added that apply to each Bzone and thus to households via their ass
 
 _Customize PUMS Dataset_. MUST BE DONE BEFORE RUNNING A MODEL. Prepares a household dataset from [`Census PUMS`]() for the local area. The default data in the VESimHousehold package is for Oregon. PUMs data for other regions may be used instead, if when the package is built, the tabulation(?) reflects their region.
 
-_Load NHTS2001 Dataset_. RUNS BEFORE MODEL RUN. Prepares a household dataset from [`2001 National Household Travel Survey`] public use datasets for the local area. Used in estimating household DVMT, Vehicle trips, policies that require trip length distributions, [`TDM`]() and [`SOV Diversion`](), [`urban mixed use`]() designation, and vehicle age.
+_Load NHTS2001 Dataset_. RUNS BEFORE MODEL RUN. Prepares a household dataset from [`2001 National Household Travel Survey`]() public use datasets for the local area. Used in estimating household DVMT, Vehicle trips, policies that require trip length distributions, [`TDM`]() and [`short trip Diversion`](), [`urban mixed use`]() designation, and vehicle age.
 
 [_Create Households_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module>). PUMS-identified types of sample households are expanded to meet user control totals and other demographic inputs. Census PUMS (public use micro-sample) data provide probabilities that a person in one of the 6 age groups would be found in each of hundreds of household types.
    * [`Regular households`](): the module uses a matrix balancing process to allocate persons by age to each of the PUMS household types, in a way that matches input control totals and optional constraints. 
@@ -109,44 +115,47 @@ _Load NHTS2001 Dataset_. RUNS BEFORE MODEL RUN. Prepares a household dataset fro
 
 [_AssignLifeCyle_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#33-assignlifecycle-module>). Categorizes households into 6 [`lifecycle categories`]() given household age mix and employment status.
 
-[_Predict Income_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#34-predictincome-module>). The annual income for each simulated household is predicted as a function of the household's worker count by age group, the average per capita income where the household resides, and interactions between age (all and seniors) and income. The models are estimated with [`Census PUMS`]() data.   
+[_Predict Income_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#34-predictincome-module>). The annual income for each simulated household is predicted as a function of the household's worker count by age group, the average [`per capita income`]() where the household resides, and interactions between age (all and seniors) and income. The models are estimated with [`Census PUMS`]() data.   
 
 ### **Household Drivers and Autos**
 [_AssignDrivers Module._](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#61-assigndrivers-module>).  
-Assigns drivers by [`age group`]() to each household as a function of the numbers of persons and workers by age group, the household income, land use characteristics, and public transit availability. Metropolitan areas are also sensitive to transit service level and [`urban mixed use`]() home location. Optional restriction on drivers by age group, can be used in calibration or to address trends such as lower millennial [`licensure rates`]()].
+Assigns drivers by [`age group`]() to each household as a function of the numbers of persons and workers by age group, the household income, land use characteristics, and public transit availability. [`Metropolitan areas`]() are also sensitive to transit service level and [`urban mixed use`]() home location. Optional restriction on drivers by age group, can be used in calibration or to address trends such as lower millennial [`licensure rates`]()].
 
 [_AssignVehicleOwnership Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#62-assignvehicleownership-module>).
-Determines the number of vehicles owned or leased by each household as a function of household characteristics, land use characteristics, and transportation system characteristics. Households in metropolitan areas are also sensitive to transit service level and [`urban mixed use`]() home location.  First predicts no vehicle households, and then the number of vehicles owned (up to 6), if any.
+Determines the number of vehicles owned or leased by each household as a function of household characteristics, land use characteristics, and transportation system characteristics. Households in [`metropolitan areas`] are also sensitive to [`transit service level`] and [`urban mixed use`]() home location.  First predicts no vehicle households, and then the number of vehicles owned (up to 6), if any.
 
 
 ### **Land Use Attributes** 
 
 [_Calculate 4D Measures_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#44-calculate4dmeasures-module>). Several land use built form measures by Bzone are calculated:
-   * Density, Diversity, & Destination accessibility are calculated based on BZone population, employment, and dwelling unit datasets and developable land area inputs. 
-   * Design is a user input.
+  * [`Density`](), [`Diversity`](), & [`Destination`] accessibility are calculated based on BZone population, employment, and dwelling unit datasets and [`developable land area`]() inputs. 
+   * [`Design`]() is a user input.
 
-[_Calculate Urban Mixed Use Measure_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#45-calculateurbanmixmeasure-module>). An [`urban mixed-use measure`]() for the household is calculated, based on population density of the home Bzone and dwelling unit type. The model is based on 2001 NHTS [VE2001NHTS package]. The model iterates to match an optional input target on household share to locate in mixed use areas.
+[_Calculate Urban Mixed Use Measure_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#45-calculateurbanmixmeasure-module>). An [`urban mixed-use measure`]() for the household is calculated, based on population density of the home Bzone and [`dwelling unit type`](). The model is based on [`2001 NHTS data`](). The model iterates to match an optional input target on the share of households to locate in [`urban mixed use`]() areas.
 
 
 ### **Land Use-Household Linkages** 
 
-[_Assign Location Types_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#43-assignloctypes-module>). Households are assigned to land use location types: Urban, Town, Rural. Random assignment based on the household’s housing type and input proportions on the mix of dwelling unit types in each Location type of the Bzone.
+[_Assign Location Types_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#43-assignloctypes-module>). Households are assigned to land use [`location types`](): Urban, Town, Rural. Random assignment based on the household’s [`dwelling type`]() and input proportions on the mix of dwelling types in each location type of the Bzone.
 
-[_Predict Housing_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#41-predicthousing-module>). Land Use [`dwelling type`]()[SF, MF,GQ] are assigned to to regular and group quarter households based on the input BZone supply of units by type. Residential households also consider the relative costliness of housing within the AZone (logged ratio of the household’s income relative to the AZone's mean income), household size, oldest age person, and the interaction of size and income ratio. 
+[_Predict Housing_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#41-predicthousing-module>). Land Use [`dwelling type`]()[SF, MF,GQ] are assigned to to regular and group quarter households based on the input BZone supply of dwelling units by type. Residential households also consider the relative costliness of housing within the AZone (logged ratio of the household’s income relative to the [`AZone's mean income`]()), household size, oldest age person, and the interaction of size and income ratio. 
 
 [_Locate Employment_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#42-locateemployment-module>). The number of input jobs by Bzone and [`employment type`]() [retail, service, total] are scaled so that total jobs equals total household workers within the Marea. A worker table is developed and each worker is assigned to a work Bzone.  The assignment essentially uses a gravity-type model with tabulations of workers and jobs by Bzone (marginal controls) and distance between residence and employment Bzones (IPF seed, inverse of straight-line distances between home and all work BZone centroids).
  
 ### **Policy Levers** 
 
-[_AssignParkingRestrictions._](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#46-assignparkingrestrictions-module>). Parking restrictions and prices affecting households are identified for their residence, workplace(s), and other places they are likely to visit in the urban area. Input parking restrictions and prices by Bzone are used to calculate for each household 
-  * **Residential Parking Restrictions & Fees**. The number of free parking spaces available at the household's residence is set based on input value that identify the average residential parking by [`dwelling unit type`]() in each Bzone. The cost of residential parking for household vehicles that can't be parked in a free space is established by input parking rates for the home Bzone.
+[_AssignParkingRestrictions._](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#46-assignparkingrestrictions-module>). Households are assigned specifric [`parking restrictions`]() and [`parking prices`]() for their residence, workplace(s), and other places they are likely to visit based on parking inputs by BZone ([`Metropolitan area`]() only). 
+  * **Residential Parking Restrictions & Fees**. The number of free parking spaces available at the household's residence is set based on input value that identify the average residential parking spaces by [`dwelling unit type`]() in each Bzone. For household vehicles that can't be parked in a free space, a residential parking cost (part of [`auto ownership costs`]()) is identified given input parking rates for the home Bzone if any. Even no cost restrictions have an impact on...xxx
   * **Employer Parking & Fees**. Which workers pay for parking is set by inputs that define the proportion of workers facing parking fees in each Bzone. Whether their payment is part of a [`cash-out-buy-back program`](), is similarly set by input proportions by Bzone, and associated fees set by input parking rates for the work Bzone.
-  * **Non-work Parking Fees**. The cost of parking for other activities such as shopping is estimated as the likelihood that a household would visit each Bzone and the fee in that Bzone.  The likelihood is calculated with a gravity-type model, given the relative amount of activity in the Bzone (numbers of households by Bzone and the scaled retail and service job attractions by Bzone as marginals) and the proximity to each destination (inverse distance matrix from home Bzone seed matrix).  The average daily parking cost is a weighted average of the fee faced in each destination bzone and the likelihood of visiting that Bzone.
+  * **Non-work Parking Fees**. The cost of parking for other activities such as shopping is estimated as the likelihood that a household would visit each Bzone and the [`parking fee`]() in that Bzone.  The likelihood is calculated with a gravity-type model, given the relative amount of activity in the Bzone (numbers of households by Bzone and the scaled retail and service job attractions by Bzone as marginals) and the proximity to each destination (inverse distance matrix from home Bzone seed matrix).  The average daily parking cost is a weighted average of the fee faced in each destination bzone and the likelihood of visiting that Bzone.
 
-[_AssignDemandManagement Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#47-assigndemandmanagement-module>).  Households are assigned to [`individualized marketing programs`]  based on input participation levels within their home Bzone. Each worker in the household can also be assigned to an [`employee commute options program`] based on input participation levels for workers within their assigned work Bzone. A simple percentage reduction in household DVMT is applied based on the household's participation in one or more of these program (maximum of multiple program participation, to avoid double-counting). Worker reductions are only applied to that worker's work travel portion of overall household VMT, and summed if multiple workers in the household participate in such programs.
+[_AssignDemandManagement Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#47-assigndemandmanagement-module>).  Households are assigned to [`individualized marketing programs`]()  based on input participation levels within their home Bzone. Each worker in the household can also be assigned to an [`employee commute options program`]() based on input participation levels for workers within their assigned work Bzone. A simple percentage reduction in household DVMT is applied based on the household's participation in one or more of these program (maximum of multiple program participation, to avoid double-counting). Worker reductions are only applied to that worker's work travel portion of overall household VMT, and summed if multiple workers in the household participate in such programs.
 CAUTION:  The model assumes high-caliber TDM programs are in place that produce significant VMT savings. Inputs should reflect this. 
 
-[_AssignCarSvcAvailability Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#48-assigncarsvcavailability-module>). [`Car service level`]() is assigned to each household based on the input car service coverage for where the household resides (Bzone). High Car Service availability can have an impact on the auto ownership and cost to travel that affect VMT.# 2. Vehicles & Fuels & Emissions
+[_AssignCarSvcAvailability Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#48-assigncarsvcavailability-module>). [`Car service level`]() is assigned to each household based on the input car service coverage for where the household resides (Bzone). High Car Service availability can have an impact on [`auto ownership costs`]() (which affects number of autos owned by the household), and [`auto operating cost`]() (which is subject to household's budget limitation on VMT).
+
+
+# 2. Vehicles & Fuels & Emissions
 
 Within each household, VisionEval populates person records with workers, drivers and adds a [`vehicle access table`]() after determining the number of household owned or leased vehicles. The vehicle access table, adds rows to represent vehicle access for all workers [or drivers?].  It assigns an “own” or [`CarService level`]() to each driver [or workers?]. Each vehicle is assigned attributes including vehicle type and age. 
 
@@ -155,7 +164,7 @@ Identifying Powertrain and fuels, and associated emissions for all the VisionEva
 Household [`powertrains`]() are built from individual vehicles and sales mix assumptions by vehicle manufacturing yea.  Household vehicles are initially assigned an age based on....and a [`vehicle type`]() based on...Using the age of the vehicle, the mix of vehicles in that sales year is obtained from the package defaults with associated fuel efficiency (MPG and MPKwhr).  Each household  vehicle is assigned these attributes consistent with these probabilities. The [powertrain mix]() of non-household vehicles - car service, commercial service, transit, and heavy trucks --  is applied to VMT (rather than individual vehicles) in the scenario year (rather than sales year).  There is some input adjustment for average vehicle age and commercial vehicle [`vehicle type`]() share.
 
 Fuels for all vehicle groups has options...provide composite carbon intensity of all gallons of fuel used, or provide the fuel mix, biofuel additive share, and the associated lifecycle (well-to-wheels) carbon intensity for the individual fuels.  These carbon itensity per gallon are applied to gallons generated from VMT and vehicle fuel efficiency assumptions (adjusted for congestion and programs). 
-Congestion and EcoDrive programs adjust the fuel efficiency of the VMT.
+[`ITS-Operational`](), including [`Speed-Smoothing`], and [`EcoDrive`]() programs adjust the fuel efficiency of the VMT.
 
 ## DEFINITIONS, see [More Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
 *  Vehicle Type.  Light trucks include pickup trucks, sport utility vehicles, vans, and any other vehicle not classified as a passenger car light trucks. All others are automobiles. Must be consistent with assumptions in VEPowertrainsAndFuels packages.
@@ -224,7 +233,7 @@ VEPowertrainsAndFuels\ [_CalculateComEnergyAndEmissions_](<https://github.com/gr
 [These are grouped because HH VMT is added to VMT generated by other vehicles (ComSvc, HD Trucks) so total VMT can be compared to capacity (Fwy & Art Lane miles)]  
 Add conceptual discussion of congestion model & associated figure ([VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 33)
 How non-HH vehicles are added to enable congestion model (need full VMT vs. lane-miles capacity). Added in simpler way (on-road "stock" veh mix in 5 yr increments vs. LDV-HH veh built from sales mix and HH attributes, eg. age, income) 
-Capacity is adjusted by Fwy-Art ITS policies (other than speed smoothing). Congestion model iterates to balance generalized cost btwn Fwy & Arterials (initial plit is provide in set-up inputs, HH able to move more than other vehicles). Speeds used to adjust MPG (varies by powertrain).  MPG are further adjusted by efficiency measures -- ecodrive & speed-smoothing. 
+Capacity is adjusted by Fwy-Art ITS policies (other than speed smoothing). Congestion model iterates to balance generalized cost btwn Fwy & Arterials (initial plit is provide in set-up inputs, HH able to move more than other vehicles). Speeds used to adjust MPG (varies by powertrain).  MPG are further adjusted by efficiency measures -- [`ecodrive`] & [`speed-smoothing`] operational programs. 
 
 ## DEFINITIONS, see [more definitions]()
  * road classes (freeway, arterial, other)
@@ -370,6 +379,7 @@ This module calculates household transit trips, walk trips, and bike trips. The 
 (various), MArea attributes (VETransportSupply), rds, transit,res pkg restrictions, TDM/IMP, CarSvc?,   ITS & Fuel economy/ecodrive adj?
 
 * DEFINITIONS
+  * [`EcoDrive`]() participation
 * INPUTS
 Something like slide 38 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf) which categories the various output. And [inputs by geo](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-State_Inputs_by_Geo.pdf)
 
