@@ -128,9 +128,7 @@ Determines the number of vehicles owned or leased by each household as a functio
 
 ### **Land Use Attributes** 
 
-[_Calculate 4D Measures_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#44-calculate4dmeasures-module>). Several land use built form measures by Bzone are calculated:
-  * [`Density`](), [`Diversity`](), & [`Destination`] accessibility are calculated based on BZone population, employment, and dwelling unit datasets and [`developable land area`]() inputs. 
-   * [`Design`]() is a user input.
+[_Calculate 4D Measures_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#44-calculate4dmeasures-module>). Several land use built form measures by Bzone are calculated:   [`Density`](), [`Diversity`](), & [`Destination`]() accessibility are calculated based on BZone population, employment, and dwelling unit datasets and [`developable land area`]() inputs. [`Design`]() is a user input.
 
 [_Calculate Urban Mixed Use Measure_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#45-calculateurbanmixmeasure-module>). An [`urban mixed-use measure`]() for the household is calculated, based on population density of the home Bzone and [`dwelling unit type`](). The model is based on [`2001 NHTS data`](). The model iterates to match an optional input target on the share of households to locate in [`urban mixed use`]() areas.
 
