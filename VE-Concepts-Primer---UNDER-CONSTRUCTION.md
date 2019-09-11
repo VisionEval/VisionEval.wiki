@@ -14,11 +14,14 @@ VisionEval is a strategic modeling system. It differs from traditional travel de
 
 Traditional travel models used for planning purposes are applied to estimate outcomes under a small number of alternate input scenarios that vary either land use (socioeconomic data) or characteristics of the transportation network (alignment, land configuration, tolls, etc.). In these models, the response to the changed inputs is estimated based on parameters typically derived from household surveys and other related data sources: that is, the behavior in the model is presumed to be what we see today. Even though such models are often behaviorally complex (e.g. activity-based models), the effort required to assess many alternative scenarios is often prohibitive, and because such models are built using complex estimation procedures rooted in detailed data about existing behavior, it can be technically difficult or impossible to reliably encode 
 
-| Concept |  |  |  |  |
+| Base Concept |  |  |  |  |
 | ------ | ----------- | ----------- | ----------- | ----------- |
 | **Household Synthesis & Land Use** | [Concepts](#1) | [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION) |
 | **Household Travel (all modes)** | [Concepts](#2) | Definitions | Inputs | Best Practices |
 | **Vehicles, Fuels and emissions (all vehicle groups)** | [Concepts](#3) | Definitions | Inputs | Best Practices |
+
+|Adjustments |  |  | 
+| ----------- | ----------- | ----------- |
 | **Congestion** | [Concepts](#4) | Definitions | Inputs | Best Practices |
 | **Household Costs & Budgets** | [Concepts](#5) | Definitions | Inputs | Best Practices |
 
