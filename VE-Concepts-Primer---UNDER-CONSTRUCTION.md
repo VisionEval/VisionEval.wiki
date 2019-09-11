@@ -412,16 +412,91 @@ Household DVMT is adjusted to keep within the household's vehicle operating cost
 
 
 # 6. Local policy actions  -- are these describing modules not yet discussed, or repeated from above?
-(various), MArea attributes (VETransportSupply), rds, transit,res pkg restrictions, TDM/IMP, CarSvc?,   ITS & Fuel economy/ecodrive adj?
-
-* DEFINITIONS
-  * [`EcoDrive`]() participation
-* INPUTS
-Something like slide 38 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf) which categories the various output. And [inputs by geo](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-State_Inputs_by_Geo.pdf)
-
-* HOW 
 My idea here is to describe all policy action inputs in one place.  Perhaps this is a separate page that organizes the inputs much like [filesummary XLS](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) or [inputs by geo](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-State_Inputs_by_Geo.pdf), that then further links to input details? 
-* MORE HOW 
+
+## **Road Supply and Intelligent Transportation Systems**
+Roadway supply is a predictor for household travel, regional congestion, and used as an indicator for auto ownership. Congestion levels and associated speed reductions are calculated considering the traffic loads and inputs regarding the deployment of traffic operations programs. Operational strategies that smooth out traffic flow using ramp metering, incident response, traffic signal timing, and access management tools. Smoother, more consistent traffic flow results in reduced congestion and emissions as stop/start and idling time goes down. These policies maximize investment in the existing transportation system. 
+* Lane Miles: Overall Freeway  & Arterial Lane Mile inputs by year represent system capacity that are compared with household VMT along with and VMT by other vehicle groups.  
+* ITS-Operations Policies:  
+  * Freeway Incident Response
+  * Freeway Ramp Metering
+  * Freeway Active Traffic Management
+  * Arterial Access Management
+  * Arterial Signal Coordination
+  * Arterial Signal Optimization
+
+## **Transportation Options**
+Bicycle and light vehicle utilization is represented as the share of single occupancy vehicle trips that are diverted to active modes. Households are identified as participating in a car‐sharing program (with adjustments to auto ownership), based on the characteristics of the household and the extent of available car‐sharing programs. Households and workers are designated as participating in a number of TDM (transportation demand management) programs based on program deployment and household characteristics.
+
+## **SOV Trips Diverted to Bicycles**
+In the model, bicycle promotion is represented as the level of diversion of single occupancy vehicle (SOV) trips to light vehicles, including bicycles, electric bicycles, scooters, segways, and other light vehicles that may occur in the future. The Oregon Household Activity Survey provided a baseline mode diversion to light vehicles for trips less than 20 miles. 
+Workplace TDM 
+* Workplace Transportation Demand Management (TDM) is modeled as the percentage of employees covered by TDM programs 
+Home-based TDM
+* Home-based Individualized Marketing Program (IMP) is modeled as the percentage of households covered by IMP programs.
+
+## **Car Sharing**
+Car sharing, a membership-based system of short-term automobile rental, is also tested as a demand management strategy. Car sharing services provide benefits of a private vehicle, but without the costs associated with ownership, such as traditional auto loans, maintenance, and insurance costs. Access to car share vehicles, whether peer-to-peer or company-owned, can encourage households to reduce the number of vehicles owned. This reduced auto ownership can lower household transportation costs significantly. Car sharing also provides additional transportation options and mobility benefits for households that do not own a car.
+
+* Transportation Network Vehicle Deployment
+* CarService Service Attributes & Fees
+Note:  A low level of TNC indicates a taxi like level of service, a high level indicates an on-demand level of service that would allow more people to forego owning a personal auto.
+
+
+## **Transit Service**
+Public Transportation access provides vital transportation connections, helps to alleviate congestion, and can reduce reliance on personal automobiles. Revenue miles includes all modes reported in the National Transit Database. Transit Vehicle types include Van, Bus, Rail.
+* Transit Revenue Service
+Transit is modeled by the revenue service miles in the region and reflects the different types of transit service; bus, Bus Rapid Transit, Light Rail, and demand response. Higher levels of transit service allow households to own less vehicles, reduce dependence on the automobile, lowering pollution and household transportation costs
+* Transit Vehicle Powertrain
+Internal Combustion Engine (ICE), Hybrid Electric, Electric Vehicle
+* Transit Fuel Mix
+Diesel, gas, compressed natural gas, biodiesel, ethanol
+
+## **Parking**
+The cost of parking can influence household VMT. How much each household pays for parking is based on inputs on the proportions of employees and non‐work trips that pay for parking, and parking rates.
+* Average Parking Rate
+Parking fees are community-led actions averaged across the MPO area. 
+* Worker Parking
+This measures the percent of workers who pay for parking at their place of work. Workers who must pay for parking at their place of employment have more incentive to switch to a non-auto mode of transportation for their work trips.
+* Cash-Out Parking
+Cash-out-buy-back programs are generally offered by employers that own employee parking lots or Transportation Management Associations (TMAs). They shift the burden of costly parking from the employer to the employee. The employee is paid for the parking space and can opt to use it to pay for continued use of the parking space or pocket the money and use multi-modal transportation options. Such programs impact travel behavior, reduce the demand for parking and are most effective when coupled with multi-modal transportation incentives.
+* Residential Parking
+This measures the average amount of parking for each household in the region, by single-family, multi-family, and group quarters. Limited parking availability is a disincentive to owning multiple automobiles.
+ 
+## **Pricing** 
+Household travel costs are influential on the amount of travel. They are calculated from the amounts of miles driven combined with fuel/electricity consumed, fuel and operating costs, fuel taxes and fees, PAYD insurance, and other external costs. Gas taxes, annual vehicle fees, OreGo and additional VMT fees are used to recover the capital and maintenance cost of roads.  Carbon pricing and congestion charges are used to reduce or recover indirect social costs of travel. The STS-Vision assume fees recover 100% road and social costs.
+* State & Local Gas Tax
+* State & Annual Vehicle Fees
+* Congestion Charge
+* Pay As You Drive Insurance
+PAYD insurance charges insurance rates and fees based on the number of miles driven rather than a flat annual rate. 
+Vehicle Miles Traveled Fee
+* A VMT fee is a fee charges roadway users per each mile of vehicle travel to cover road building, operations, and maintenance costs. Such a fee would move towards full-cost pricing and are some of the most effective policies related to travel behavior as it would price how much individuals drive regardless of vehicle or fuel type. A VMT fee has the potential to replace the gas tax.
+
+## **Vehicles and Fuels**
+The attributes of the vehicles , including fuel type and fuel efficiency, have a significant impact on  emissions levels, vehicles ownership rates, and vehicle miles traveled. The drivetrains of passenger vehicles could change significantly in the next 20 years. Assumptions about the future vehicle fleet, fuels, and technology can result in significant changes in air quality, fuel consumption, and household costs. 
+* EV Charging Availability
+* Local Electric Carbon Intensity
+* Light Duty Commercial Vehicles
+* Local CNG/RNG
+* Light Duty Household Vehicles
+	Sale Year Mix- Auto & Light Truck
+	Sale Year Mix MPG- Auto & Light Truck
+
+## **Land Use**
+Unlike pricing, vehicles, and technology considerations, local governments exert a strong influence over the design of communities, including the amount of mixed-use development and the provision of transportation options. Due to the synergistic effects of these inputs, land use, housing type, parking pricing, light vehicle/bicycling promotion, and transit service are bundled into the community design category. By increasing densities, encouraging transit ridership and alternative modes and dis-incentivizing auto trips by increasing parking fees, these inputs, in combination, are especially effective towards reducing emissions. 
+
+## **External Factors**
+* Household Growth Rate
+External socio-demographic factors such as population growth, household size, and income growth directly impact mobility, livability, and air quality. As a household-based model, assumptions of how these variables change over time act as the foundation of the model. Although the future is uncertain, the MPO greenhouse gas target rule and the Statewide Transportation Strategy specify our best estimate for these inputs in 2010. Testing differing levels of these variables demonstrates the resiliency of adopted plans to an uncertain future. Forecast fuel price, another uncertain external factor, is discussed with state-led pricing options.
+* Population Demographics
+Demographics have a large impact on housing and travel demand. The sensitivity tests evaluated alternative population growth and alternative household size assumptions. 
+In the adopted plans scenario, the future household size is held constant at 2010 levels. Although most studies show reductions in household size, a realistic value is unclear. Instead, sensitivity tests include a lower household size. 
+* Household Income
+Travel typically increases with higher incomes, reflecting more consumption and more recreation/vacation activities. Income growth is tested as average annual per capita income growth, beyond the growth that is expected to occur with inflation. 
+* Pattern of Growth
+The adopted plans scenario uses the Comprehensive Plan allocation of population forecasts reflected in the RTP. Alternate scenarios can reflect higher or lower population growth in the existing pattern, or redistribute the growth pattern in the region. 
+
 
 # 7. Performance Metrics 
 * DEFINITIONS [ does this apply here?]
