@@ -154,78 +154,84 @@ CAUTION:  The model assumes high-caliber TDM programs are in place that produce 
 
 [_AssignCarSvcAvailability Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#48-assigncarsvcavailability-module>). [`Car service level`]() is assigned to each household based on the input car service coverage for where the household resides (Bzone). High Car Service availability can have an impact on [`auto ownership costs`]() (which affects number of autos owned by the household), and [`auto operating cost`]() (which is subject to household's budget limitation on VMT).
 
+* **Household vehicles and fuels**. Household vehicle characteristics by Azone and model run year, including [`vehicle type`]() shares, average vehicle age by [`vehicle type`]().  (optional) Region-wide composite fuel carbon intensity by [`vehicle type`]. AZone availability of residential electric vehicle charging stations. [azone_hh_lttrk_prop.csv][azone_hh_veh_mean_age.csv]
 
 # 2. Vehicles & Fuels & Emissions
 
-Within each household, VisionEval populates person records with workers, drivers and adds a [`vehicle access table`]() after determining the number of household owned or leased vehicles. The vehicle access table, adds rows to represent vehicle access for all workers [or drivers?].  It assigns an “own” or [`CarService level`]() to each driver [or workers?]. Each vehicle is assigned attributes including vehicle type and age. 
+Identifying [`powertrains`]() and fuels, and associated emissions for all modeled vehicle modes includes some of the most complex datasets used in VisionEval. To simplify for the user, default datasets are included in the downloaded package, having been already processed when the package was built. The user can use these defaults as is, or adjust a constrained set of vehicle, fuel, and emission inputs to represent alternative scenarios. Over time, alternative packages are anticipated to be developed representing different default datasets or policy options. For example, one package may represent a base scenario of federal vehicle, fuel, and emission standards, while another package represents the California zero-emissions vehicle (ZEV) rules and low carbon fue home location's [`CarService level`](). Attributes of each vehicle are then estimated. Using estimates of [`vehicle type`]() and [`vehicle age`]() the model looks in the correct household vehicle sales table, to determine the probability of each powertrain in that sales year, along with its associated [`fuel efficiency`](), etc.  Each household vehicle is assigned attributes consistent with these probabilities. Some EVs are replaced by PHEVs if household VMT and residential charging limitations exist.  
 
-Identifying Powertrain and fuels, and associated emissions for all the VisionEval travel modes are some of the most complex datasets used in VisionEval models. To simplify for the user, default datasets are included in the package and are processed when the package is built. The user can then use these defaults as is, or work with a simpler set of input files to develop alternative scenarios.  This does, however constrain the factors that the user can vary without rebuilding the package. Over time this limitation will diminish as variants of the VEPowertrainsAndFuels package are developed representing different default datasets or policy options. For example, one package dataset may represent a base scenario of federal standards, while another package represents a California zero-emissions vehicle (ZEV) rules and low carbon fuel policy scenario. These different default scenario can be made by altering files in the inst/extdata directory of the source package and rebuilding the package. The user chooses which package to use in any model run, via  script[xxx name script files]. In addition several user inputs are available for specifying vehicle and fuel parameters for public transit vehicles, average fuel carbon intensity, etc. 
+The [`powertrain mix`]() of non-household vehicles - car service, commercial service, transit, and heavy trucks --  is applied to VMT (rather than individual vehicles) in the scenario year (rather than sales year).  There is some input adjustment for average vehicle age and commercial vehicle [`vehicle type`]() share.
 
-Household [`powertrains`]() are built from individual vehicles and sales mix assumptions by vehicle manufacturing yea.  Household vehicles are initially assigned an age based on....and a [`vehicle type`]() based on...Using the age of the vehicle, the mix of vehicles in that sales year is obtained from the package defaults with associated fuel efficiency (MPG and MPKwhr).  Each household  vehicle is assigned these attributes consistent with these probabilities. The [powertrain mix]() of non-household vehicles - car service, commercial service, transit, and heavy trucks --  is applied to VMT (rather than individual vehicles) in the scenario year (rather than sales year).  There is some input adjustment for average vehicle age and commercial vehicle [`vehicle type`]() share.
-
-Fuels for all vehicle groups has options...provide composite carbon intensity of all gallons of fuel used, or provide the fuel mix, biofuel additive share, and the associated lifecycle (well-to-wheels) carbon intensity for the individual fuels.  These carbon itensity per gallon are applied to gallons generated from VMT and vehicle fuel efficiency assumptions (adjusted for congestion and programs). 
-[`ITS-Operational`](), including [`Speed-Smoothing`], and [`EcoDrive`]() programs adjust the fuel efficiency of the VMT.
+Fuels for each vehicle groups can rely on the package defaults, or use one of two input options.  The user can either provide a composite carbon intensity representing all gallons of fuel used for that vehicle group, or provide fuel mix shares (base fuel mix, biofuel additive share), combined with package default lifecycle (well-to-wheels) carbon intensity for the individual fuels.  The resulting carbon intensity per gallon are applied to gallons generated from VMT and vehicle fuel efficiency assumptions. Congestion [Concept #5] and  
+[`ITS-Operational`]() programs, including [`Speed-Smoothing`], and [`EcoDrive`]() programs adjust the fuel efficiency of VMT.
 
 ## DEFINITIONS, see [More Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
-*  Vehicle Type.  Light trucks include pickup trucks, sport utility vehicles, vans, and any other vehicle not classified as a passenger car light trucks. All others are automobiles. Must be consistent with assumptions in VEPowertrainsAndFuels packages.
-*  Vehicle Table. One record for each household of working age [or assigned to be a worker? Driving age?]
-    *  “Owned” for access to vehicles owned or leased by a household. With attributes of Vehicle Type and vehicle age
-    * (workers without a vehicle) “LowCarSvc” or “HighCarSvc” otherwise, based on coverage in home Azone.
-  * The powertrain types are internal combustion engine vehicle (ICEV), hybrid electric vehicle (HEV), plug-in hybrid electric vehicle (PHEV), and battery electric vehicles (BEV). 
+*  [`Vehicle Groups`](). VisionEval contains the following vehicle groups.  Light duty vehicles are further split by [`Vehicle Type`]()
+    * Household vehicles, including CarService vehicles are considered light duty (roughly less than XX lbs).  
+    * Commercial Service Vehicles represent local delivery within Metropolitan areas only, and are assumed to be light duty, but may contain some medium duty (roughly up to 26,000 lbs).  
+    * Heavy trucks, represent intercity long-haul freight, and are considered heavy duty (over 26,000 lbs).  
+    * Transit Buses are heavy duty, but transit vans are light duty.
+*  [`Vehicle Type`]().  Light duty vehicles consist of a mix of [`Light trucks`]() including pickup trucks, sport utility vehicles, vans, and any other vehicle not classified as a passenger car light truck. All others are [`automobiles`](). User inputs must be consistent with assumptions in default package data, which currrently uses this definition.
+*  [`Vehicle Table`](). One record for each household of working age [or worker?]
+    *  “Owned” for access to vehicles owned or leased by a household, with attributes of [v`vVehicle type`] and average vehicle age.
+    * [`Car Service Level`](). Either“LowCarSvc” or “HighCarSvc”, based on coverage in the home Azone, for workers without an owned vehicle.
+* [`Powertrains`](). Internal combustion engine vehicle ([`ICEV`]()), hybrid electric vehicle ([`HEV`]()), plug-in hybrid electric vehicle ([`PHEV`]()), and battery electric vehicles ([`BEV`]()). 
 
-Note: Fuel consumption and emissions from car services (e.g. taxi, Uber, Lyft) are calculated in conjunction with the calculation of household vehicle emissions and are attributed to the household. 
-Note: Energy consumption for ICEV and HEV vehicles is calculated in gas gallon equivalents (GGE) while energy consumption for BEV and EV vehicles are in kilowatt hours (KWH). Convert to equivalent megajoule (MJ) values. 
+[`carbon intensity`]() of fuels (grams CO2e per megajoule)
+
+[`fuel efficiency`]() (MPG and MPKWH)
+
+Note: Fuel consumption and emissions from [`car services`]() are calculated in conjunction with household vehicle emissions and are attributed to the household. 
+
+Note: Energy consumption is calculated in gas gallon equivalents (GGE) or kilowatt hours (KWH) (or both in the case of [`PHEV`]()). Both are converted to equivalent megajoule (MJ) energy values. 
 
 ## INPUTS
-* proportion of household vehicles that are light trucks by Azone and model run year.[ azone_hh_lttrk_prop.csv]
-* car service characteristics by Azone and model run year, including cost per mile of high and low service, average age of car service vehicles, limits on households’ substitutability for owned or leased auto/light trucks    [azone_carsvc_characteristics.csv] – HouseholdVehicles/createVehicleTable module
-* average age of household vehicles by vehicle type (autos and light trucks) by Azone and model run year [azone_hh_veh_mean_age.csv]
-[others..]
+* **Household vehicles and fuels**. Household vehicle characteristics by Azone and model run year, including [`vehicle type`]() shares, average vehicle age by [`vehicle type`]().  (optional) Region-wide composite fuel carbon intensity by [`vehicle type`]. AZone availability of residential electric vehicle charging stations. [azone_hh_lttrk_prop.csv][azone_hh_veh_mean_age.csv]
+[region_ave_fuel_carbon_intensity.csv] [azone_charging_availability.csv]
 
- * **Energy Carbon Intensity.** [azone_electricity_carbon_intensity.csv]
- * **Fuels.** [marea_transit_ave_fuel_carbon_intensity.csv][marea_transit_biofuel_mix.csv][marea_transit_fuel.csv]
+* **CarService vehicles and fuels**.  Car service characteristics by Azone and model run year, including cost per mile by [`CarService Level`](), average age of car service vehicles, and limits on households’ [`substitutability`]() by [`vehicle type`]() for owned vehicles. Region-level inputs on [`powertrain`]() mix by model (not sales) year and (optional) region-wide composite fuel carbon intensity. [azone_carsvc_characteristics.csv][region_carsvc_powertrain_prop.csv][region_ave_fuel_carbon_intensity.csv]
 
-|Mode|Vehicle|Types|
-|----|--------|-------|
-|Household  |automobile, light truck|
-|Car Service  |automobile, light truck|
-|Commercial Service  |automobile, light truck|
-|Heavy Truck  |heavy truck|
-|Public Transit  |van, bus, rail|
+* **Transit.** Transit vehicles characteristics by marea and model run year for [`transit vehicle types`]() (van, bus, rail), including [`powertain`]() mix by model (not sales) year and (detailed option)  fuel-biofuel shares.  Alternatively [`metropolitan area`]() or region-wide composite fuel carbon intensity may be input by [`transit vehicle types`]().[marea_transit_powertrain_prop.csv][marea_transit_biofuel_mix.csv][marea_transit_fuel.csv][marea_transit_ave_fuel_carbon_intensity.csv][region_ave_fuel_carbon_intensity.csv]
+
+* **Freight Vehicles & Fuels.** [`Commercial Service`]() vehicle characteristics ([`Metropolitan areas`]() only) by Azone and model run year, including [`vehicle type`]() shares, and average vehicle age by [`vehicle type`](). (optional) Region-wide composite fuel carbon intensity by [`vehicle type`](). Heavy Truck vehicle characteristics are region-level, including [`powertain`]() mix and composite fuel carbon intensity by model (not sales) year.[region_comsvc_powertrain_prop.csv][region_comsvc_lttrk_prop.csv][region_comsvc_veh_mean_age.csv][region_ave_fuel_carbon_intensity.csv] [region_hvytrk_powertrain_prop.csv]
+
+* **Electric Carbon Intensity.** Electricity [`carbon intensity`]() by AZone and model run year. [azone_electricity_carbon_intensity.csv]
+
+
+|Mode|Vehicle|Vehicle Types|Fuel input options|
+|----|--------|-------|----------|
+|Household  |automobile, light truck| default, fuel/biofuel mix, region composite|
+|Car Service  |automobile, light truck| default, fuel/biofuel mix, region composite|
+|Commercial Service  |automobile, light truck| default, fuel/biofuel mix, region composite|
+|Heavy Truck  |heavy truck| default, fuel/biofuel mix, region composite|
+|Public Transit  |van, bus, rail| default, fuel/biofuel mix, region composite|
 
  * **Powertrains.** [marea_transit_powertrain_prop.csv][region_ave_fuel_carbon_intensity.csv][region_carsvc_powertrain_prop.csv][region_comsvc_powertrain_prop.csv][region_hvytrk_powertrain_prop.csv]
  * **Vehicle Type & Age.** [region_comsvc_lttrk_prop.csv][region_comsvc_veh_mean_age.csv]
- * **Charging Station.** Identifies the proportion of Azone households that have plug-in vehicle charging availability by [housing type](), by year. [Azone_charging_availability.csv]
+ * **Residential Vehicle Charging.** Identifies the proportion of Azone households that have plug-in vehicle charging availability by [`dwelling type'](), by year. [Azone_charging_availability.csv]
+
+[Add conceptual discussion of input options(see [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 32): major vehicle groups (LDnd additional Vehicle Access records are added to reach the household’s number of workers. Each Vehicle record is populated with household ID and geography fields (azone, marea) and time-to-access vehicle attributes. Each VehicleAccess record is either “own” or (worker without a vehicle) assigned access to a Low or High Car Service, depending upon coverage in the household’s home Azone.
+
 
 ## HOW and [More How-Tutorials](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#6-vehouseholdvehicles-package)
-[Add conceptual discussion of input options(see [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 32): major vehicle groups (LDV-HH, LDV-CarSvc, transit, etc. per column in slide table), veh powertrains , fuels and biofuels (rows in slide table).  
-Also 3 ways to input fuels -- defaults, composite fuel CI, explicit fuel mix and biofuel shares.
-Non-LDV-HH groups veh modeled in simpler way (on-road "stock" veh mix in 5 yr increments vs. LDV-HH veh built from sales mix and HH attributes, eg. age, income).  LDV-HHs sales mix is buried in package, so not easily changed, alt packages provided over time.]
 
-### **Household Vehicle Attributes**
-VEHouseholdVehicles/ [_AssignVehicleType Module._}(<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#63-assignvehicletype>)
-Identifies how many household vehicles are light trucks and how many are automobile as a function of number of vehicles, person-to-vehicle and vehicle-to-driver ratios, number of children, dwelling unit type, income, density, and urban mixed use (in metropolitan areas).
-
-VEHouseholdVehicles/ _CreateVehicleTable_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#64-createvehicletable>)
-Creates a vehicle table with a record for every vehicle owned by the household, and additional Vehicle Access records are added to reach the household’s number of workers. Each Vehicle record is populated with household ID and geography fields (azone, marea) and time-to-access vehicle attributes. Each VehicleAccess record is either “own” or (worker without a vehicle) assigned access to a Low or High Car Service, depending upon coverage in the household’s home Azone.
-
-VEHouseholdVehicles/ [_AssignVehicleAge_](<hhttps://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#65-assignvehicleage>)
-Assigns vehicle ages to each household vehicle and Car Service vehicle used by the household as a function of the vehicle type (household vehicles only), household income, and assumed mean vehicle age by vehicle type and Azone. The age model starts with an observed (NHTS2001) vehicle age distribution and relatinoshop between vehicle age and income. Adjustments, based on user average vehicle age inputs (household by auto and light truck, car service overall), use iterative proportional fit methods. 
+[_AssignVehicleAge_](<hhttps://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#65-assignvehicleage>)
+Assigns vehicle ages to each household vehicle and [`Car Service`]() vehicle used by the household as a function of the [`vehicle type`]() (household vehicles only), household income, and assumed mean vehicle age by [`vehicle type`]() and Azone. The age model starts with an observed [`(NHTS2001)`]() vehicle age distribution and relationship between vehicle age and income. Adjustments, based on user average vehicle age inputs (household by auto and light truck, car service overall). 
 
 ### **Powertrains And Fuels Defaults. **
-VEPowertrainsAndFuels\ [_LoadDefaultValues_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#81-loaddefaultvalues>).THIS IS NOT RUN WITH THE MODEL. This script reads in and processes the default powertrains and fuels files in the package and creates datasets used by other modules to compute fuel consumption, electricity consumption, and via fuel and energy carbon intensity, emissions from vehicle travel.
+VEPowertrainsAndFuels\ [_LoadDefaultValues_](<https://github.com/gregorbj/A`rchive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#81-loaddefaultvalues>).THIS IS NOT RUN WITH THE MODEL. This script reads in and processes the default [`powertrains`]() and fuels files in the package and creates datasets used by other modules to compute fuel consumption, electricity consumption, and via fuel and electricity [`carbon intensity`](), emissions from vehicle travel.
 
 VEPowertrainsAndFuels\ [_Initialize_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#82-initialize-module>).  THIS IS RUN AUTOMATICALLY WHEN THE MODEL IS INITIALIZED.  Optional user-supplied vehicle and fuel input files, if any, are processed (including input data checks). When available, modules that compute carbon intensities of vehicle travel will use the user-supplied data instead of the package default datasets.
 
 ### **Assign Household Powertrains And Fuels. **
 VEPowertrainsAndFuels\ [_AssignHhVehiclePowertrain_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#84-assignhhvehiclepowertrain-module>).  This module assigns a [`powertrain type`]() to each household vehicle of either [`Vehicle Type`](). The module also assigns related characteristics to household vehicles including: XXXX
 
-VEPowertrainsAndFuels\ [_CalculateCarbonIntensity_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#83-calculatecarbonintensity-module>). This module calculates the average carbon intensity of fuels (grams CO2e per megajoule) by [`transportation mode`]() and [`vehicle type`]().Average fuel carbon intensities for [`public transit vehicles`]() are calculated by Marea, other vehicles are calculated for the entire model region. The module also calculates the average carbon intensity of electricity at the Azone level. XXXX
+VEPowertrainsAndFuels\ [_CalculateCarbonIntensity_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#83-calculatecarbonintensity-module>). This module calculates the average [`carbon intensity`]() of fuels (grams CO2e per megajoule) by [`transportation mode`]() and [`vehicle type`](). Average fuel carbon intensities for [`public transit vehicles`]() are calculated by Marea, other vehicles are calcuated for the entire model region. The module also reads the input average carbon intensity of electricity at the Azone level.
 
 ### **Assign Non-Household Powertrains And Fuels. **
-VEPowertrainsAndFuels\ [_CalculatePtranEnergyAndEmissions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#911-calculateptranenergyandemissions-module>). This module calculates the energy consumption and carbon emissions from public transportation vehicles in urbanized areas. Given assumptions (package default or user input) on mix of powertrain and fuels for [`Transit Vehicle types`]() by Marea, apply these to associated Marea transit service miles for these types [Concept#3 AssignTransitService].Given assumptions (package default or user input) calculate the average carbon intensity of fuel and electricity for the [`transit vehicle types`]() by Marea and apply to Marea fuel and electricity usage across types to calculate carbon emissions.
+VEPowertrainsAndFuels\ [_CalculatePtranEnergyAndEmissions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#911-calculateptranenergyandemissions-module>). This module calculates the energy consumption and carbon emissions from transit vehicles in urbanized areas. Assumptions (package default or user input) on[`powertrain mix`]() and fuels for three [`Transit Vehicle types`]() by [`Metropolitan area`]() , are applied to associated Marea [`transit service miles`]() for these types [Concept#3 AssignTransitService].Assumptions (package default or user input) on average carbon intensity of fuel and electricity by [`transit vehicle types`]() are then applied to [`Metropolitan area`]() fuel and electricity usage across types to calculate carbon emissions.
 
-VEPowertrainsAndFuels\ [_CalculateComEnergyAndEmissions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#910-calculatecomenergyandemissions-module>). This module calculates the energy consumption and carbon emissions of heavy trucks and light-duty commercial service VMT (no vehicles) by on-road (not sales) year. VMT shares of Commercial Service [`powertrains`]() by [`vehicle type`]() and Heavy truck [`powertrains`]() are calculated (package default or user input). Apply any fuel efficiency (MPG and MPKWH) adjustments due to ecodriving, ITS speed-smoothing and congestion (including ITS effects). Ecodriving applies only to ICE vehicles, and ITS and congestion apply only in Mareas, and vary by Marea and [`powertrain`]() and for commericial vehicles, [`vehicle type`](). Apply fuel efficiency to VMT to estimate fuel and electricity usage. Calculate commercial service and Heavy truck fuel carbon intensity by Marea and region. Apply to fuel & electricity usage to estimate CO2e production.
+VEPowertrainsAndFuels\ [_CalculateComEnergyAndEmissions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#910-calculatecomenergyandemissions-module>). The energy consumption and carbon emissions of [`heavy trucks`]() and [`commercial service`]() VMT (no vehicles) are calculated by on-road (not sales) year. VMT shares of Commercial Service [`powertrains`]() by [`vehicle type`]() and Heavy truck [`powertrains`]() are calculated (package default or user input). Any [`fuel efficiency`]() (MPG and MPKWH) adjustments are then applied, due to policies ([`ecodriving`](), [`ITS speed-smoothing`]()) and/or congestion (including effects of any [`ITS-operational`]() policies)[see Concept #5]. Ecodriving applies only to [`ICE`] vehicles, and ITS and congestion apply only in [`Metropolitan area`]().  Both vary by [`Metropolitan area`]()  and [`powertrain`]() and for commericial vehicles, [`vehicle type`](). Combining [`fuel efficiency`]() and VMT [Concept #2] results in estimates of energy (fuel and electricity) usage. Fuel carbon intensity for these modes is calculated by [`Metropolitan area`]() and/or region and applied to fuel & electricity usage to estimate CO2e production.
 
 # 3. Congestion  
 (VETravelPerformance, VETravelPerformance-emissions/socCosts, Com+PtranEnergy&Emissions; VETransportSupply) ComSvc,HvyTrk, congestion adj to FC split, ITS/Rd performance, fuel economy adj, emissions
