@@ -273,16 +273,15 @@ Note: Energy consumption is calculated in gas gallon equivalents (GGE) or kilowa
 
 |Vehicle Group|Vehicle Types|Powertrain Options|Veh Inputs|Fuel Options|Fuel input options|
 |----|--------|-------|----------|----------|----------|
-|Household|automobile, light truck|ICE, HEV, PHEV, EV|age, %LtTrk|gas/ethanol, diesel/biodiesel, CNG/RNG|default, region composite|
-|Car Service|automobile, light truck|ICE, HEV, EV|veh mix, age|gas/ethanol, diesel/biodiesel, CNG/RNG|default, region composite|
+|Household|automobile, light truck|ICE, HEV, PHEV, EV|(default veh mix), age, %LtTrk|gas/ethanol, diesel/biodiesel, CNG/RNG|default, region composite|
+|Car Service|automobile, light truck|ICE, HEV, EV|veh mix, age (HH veh mix)|gas/ethanol, diesel/biodiesel, CNG/RNG|default, region composite|
 |Commercial Service|automobile, light truck|ICE, HEV, EV|veh mix, age, %LtTrk|gas/ethanol, diesel/biodiesel, CNG/RNG|default, region composite|
-|Heavy Truck|heavy truck|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/LNG|veh mix,|default, region composite|
-|Public Transit  |van, bus, rail|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/RNG|default, fuel/biofuel mix, marea or region composite|
- [Add conceptual discussion of input options(see [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 32): major vehicle groups (LDnd additional Vehicle Access records are added to reach the household’s number of workers. Each Vehicle record is populated with household ID and geography fields (azone, marea) and time-to-access vehicle attributes. Each VehicleTable record is either “own” or (worker without a vehicle) assigned access to a Low or High Car Service, depending upon coverage in the household’s home Azone.
-Note:  Households get individual vehicles, other groups vehicle and fuel attributes apply to VMT.  As a result, PHEVs in all but household should be split into miles in HEVs and miles in EVs.
+|Heavy Truck|heavy truck|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/LNG|default, region composite|
+|Public Transit|van, bus, rail|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/RNG|default, fuel/biofuel mix, marea or region composite|
 
+[Add conceptual discussion of input options(see [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 32)
 
-### **Fuel Options**
+**Fuel Input Options**.  
 Three options are available for fuel assumptions. The choices are outlined in the table above and the options described below. User choice of option can vary by [`vehicle group`]() and where applicable, [`vehicle type`]():
 (1) Default package datasets.  These may represent federal or statewide fuel policies that apply to all [`metropolitna areas`]() and all [`vehicle groups`] in the model (e.g., state ethanol regulations, low carbon fuel policies). NAs would be placed in all user input files. 
 (2) Detailed fuel and biofuel inputs. Values for the proportions of [`base fuels types`]() (gasoline, diesel, compressed natural gas), as well as [`fuel blend`]() proportions (gasoline blended with ethanol, biodiesel blended with diesel, renewable natural gas is blended with natural gas). A third assumption specifies the carbon_intenaity of the fuels (input or default). For example Hvy trucks can be set to 95% diesel, 5% natural gas, with diesel having a 5% biodiesel blend. 
@@ -290,7 +289,9 @@ Three options are available for fuel assumptions. The choices are outlined in th
  
 Note:  Given that transit agencies in different metropolitan areas may have substantially different approaches to using biofuels, transit vehicles have the option of region or metropolitan area specifications for Options (1) and (2).  
 Note: The proportions in option (2) do not represent volumetric proportions (e.g. gallons), they represent energy proportions (e.g. gasoline gallon equivalents) or DVMT proportions.
+Note:  Individual vehicles are modeled for households. Other groups vehicle and fuel attributes apply to VMT.  As a result, PHEVs in all but household should be split into miles in HEVs and miles in EVs.
 
+Specific files for each Vehicle group are noted below: [redundant with table above? split table above into V & F?]
 * **Household vehicles and fuels**. Household vehicle characteristics by Azone and model run year, including [`vehicle type`]() shares, average vehicle age by [`vehicle type`]().  (optional) Region-wide composite fuel carbon intensity by [`vehicle type`]. AZone availability of residential electric vehicle charging stations by [`dwelling type'](), by modele run year. [azone_hh_lttrk_prop.csv][azone_hh_veh_mean_age.csv]
 [region_ave_fuel_carbon_intensity.csv] [azone_charging_availability.csv]
 
