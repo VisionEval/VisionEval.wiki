@@ -31,7 +31,7 @@ Traditional travel models used for planning purposes are applied to estimate out
 
 | |  |  | 
 | ----------- | ----------- | ----------- |
-| **Setup & Validation** | [Concepts](#9) | Best Practices |
+| **Processing & Validation** | [Concepts](#9) | Best Practices |
 
 [add graphics such slide 4 & 12 of [April2019 VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), possibly modified to better match organizational structure above?] 
 
