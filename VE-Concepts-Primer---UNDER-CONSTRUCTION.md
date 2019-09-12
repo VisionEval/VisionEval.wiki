@@ -127,7 +127,7 @@ _Load NHTS2001 Dataset_. RUNS BEFORE MODEL RUN. Prepares a household dataset fro
 [_Predict Income_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#34-predictincome-module>). The annual income for each simulated household is predicted as a function of the household's worker count by age group, the average [`per capita income`]() where the household resides, and interactions between age (all and seniors) and income. The models are estimated with [`Census PUMS`]() data.   
 
 ### **Household Drivers and Autos**
-[_AssignDrivers Module._](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#61-assigndrivers-module>).  
+[_AssignDrivers Module._](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#61-assigndrivers-module>). 
 Assigns drivers by [`age group`]() to each household as a function of the numbers of persons and workers by age group, the household income, land use characteristics, and public transit availability. [`Metropolitan areas`]() are also sensitive to transit service level and [`urban mixed use`]() home location. Optional restriction on drivers by age group, can be used in calibration or to address trends such as lower millennial [`licensure rates`]()].
 
 [_AssignVehicleOwnership Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#62-assignvehicleownership-module>).
@@ -162,7 +162,6 @@ CAUTION:  The model assumes high-caliber TDM programs are in place that produce 
 
 [_AssignCarSvcAvailability Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#48-assigncarsvcavailability-module>). [`Car service level`]() is assigned to each household based on the input car service coverage for where the household resides (Bzone). High Car Service availability can have an impact on [`auto ownership costs`]() (which affects number of autos owned by the household), and [`auto operating cost`]() (which is subject to household's budget limitation on VMT).
 
-* **Household vehicles and fuels**. Household vehicle characteristics by Azone and model run year, including [`vehicle type`]() shares, average vehicle age by [`vehicle type`]().  (optional) Region-wide composite fuel carbon intensity by [`vehicle type`]. AZone availability of residential electric vehicle charging stations. [azone_hh_lttrk_prop.csv][azone_hh_veh_mean_age.csv]
 
 # 2. Household Travel (all modes) 
 (VEHouseholdTravel, VETravelPerformance-budget), HH VMT estim+trips, alt mode trips/diversion, TDM/IMP methods? 
@@ -188,8 +187,6 @@ SOV diversion] qualifying SOV tours (i.e. round trip tours 20 miles or less in l
   * Travel Demand Management program]() participation  - TDM/IMP
 
   * Household VMT - (auto and car share)
-
-  * Passenger car equivalent (PCE) for heavy trucks. PCE indicates the number of light-duty vehicles a heavy truck is equivalent to in calculating road capacity.
 
   * Value of Time 
   * For TDM, Parking, PAYD?, Car Service inputs -- see Concept #1
@@ -287,6 +284,7 @@ Note: The proportions in option (2) do not represent volumetric proportions (e.g
 Note:  Individual vehicles are modeled for households. Other groups vehicle and fuel attributes apply to VMT.  As a result, PHEVs in all but household vehicles should be split into miles driven in HEVs and miles in EVs.
 
 Specific files for each Vehicle group are noted below: [redundant with table above? split table above into V & F?]
+
 * **Household vehicles and fuels**. Household vehicle characteristics by Azone and model run year, including [`vehicle type`]() shares, average vehicle age by [`vehicle type`]().  (optional) Region-wide composite fuel carbon intensity by [`vehicle type`]. AZone availability of residential electric vehicle charging stations by [`dwelling type'](), by modele run year. [azone_hh_lttrk_prop.csv][azone_hh_veh_mean_age.csv]
 [region_ave_fuel_carbon_intensity.csv] [azone_charging_availability.csv]
 
@@ -298,13 +296,14 @@ Specific files for each Vehicle group are noted below: [redundant with table abo
 
 * **Electric Carbon Intensity.** Electricity [`carbon intensity`]() by AZone and model run year. [azone_electricity_carbon_intensity.csv]
 
+
 ## HOW and [More How-Tutorials](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#6-vehouseholdvehicles-package)
 
 ### **Household Vehicle Table**
-VEHouseholdVehicles/ _CreateVehicleTable_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#64-createvehicletable>)
+[_CreateVehicleTable_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#64-createvehicletable>)
 Creates a [`vehicle table`]() with a record for every vehicle owned by the household, and additional vehicle records are added to reach the household’s number of workers. Each vehicle record is populated with household ID and geography fields (azone, marea) and [`time-to-access vehicle`]() attributes. Each vehicle record is either “own” or (worker without a vehicle) assigned access to a [`Car Service level`](), depending upon coverage in the household’s home Azone.
 
-VEHouseholdVehicles/ [_AssignVehicleType Module._}(<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#63-assignvehicletype>)
+[_AssignVehicleType Module._](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#63-assignvehicletype>)
 Identifies how many household vehicles are light trucks and how many are automobile as a function of number of vehicles, person-to-vehicle and vehicle-to-driver ratios, number of children, dwelling unit type, income, density, and urban mixed use (in metropolitan areas).
 
 ### **Powertrains And Fuels Defaults.**
@@ -323,7 +322,7 @@ Assigns vehicle ages to each household vehicle and [`Car Service`]() vehicle use
 ### **Assign Non-Household Powertrains And Fuels.**
 [_Calculate Transit Energy And Emissions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#911-calculateptranenergyandemissions-module>). This module calculates the energy consumption and carbon emissions from transit vehicles in urbanized areas. Assumptions (package default or user input) on[`powertrain mix`]() and fuels for three [`Transit Vehicle types`]() by [`Metropolitan area`](), are applied to associated [`Metropolitan area`]() [`transit service miles`]() for these types [Concept#3]. Assumptions (package default or user input) on average carbon intensity of fuel and electricity by [`transit vehicle modes`]() are then applied to [`Metropolitan area`]() fuel and electricity usage across types to calculate carbon emissions.
 
-[_Calculate Commercial Energy And Emissions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#910-calculatecomenergyandemissions-module>). The energy consumption and carbon emissions of [`heavy trucks`]() and [`commercial service`]() VMT (no vehicles) are calculated by on-road (not sales) year. VMT shares of [`Commercial Service`]() [`powertrains`]() by [`vehicle type`]() and [`Heavy truck`]() [`powertrains`]() are calculated (package default or user input). Any [`fuel efficiency`]() (MPG and MPKWH) adjustments are then applied, due to policies ([`ecodriving`](), [`ITS speed-smoothing`]()) and/or congestion (including effects of any [`ITS-operational`]() policies)[see Concept #5]. Ecodriving applies only to [`ICE`]() vehicles, and [`ITS-operational policies`]() and congestion apply only in [`Metropolitan area`]().  Both vary by [`powertrain`]() and for commercial vehicles, [`vehicle type`](). Combining [`fuel efficiency`]() and VMT [Concept #2] results in estimates of energy usage (fuel and electricity). Fuel carbon intensity for these modes is calculated by [`Metropolitan area`]() and/or region and applied to fuel & electricity usage to estimate CO2e emissions.
+[_Calculate Commercial Energy And Emissions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#910-calculatecomenergyandemissions-module>). The energy consumption and carbon emissions of [`heavy trucks`]() and [`commercial service`]() VMT (no vehicles) are calculated by on-road (not sales) year. VMT shares of [`Commercial Service`]() [`powertrains`]() by [`vehicle type`]() and [`Heavy truck`]() [`powertrains`]() are calculated (package default or user input). Any [`fuel efficiency`]() (MPG and MPKWH) adjustments are then applied, due to policies ([`ecodriving`](), [`ITS speed-smoothing`]()) and/or congestion (including effects of any [`ITS-operational`]() policies)[see Concept #5]. Ecodriving applies only to [`ICE`]() vehicles, and [`ITS-operational policies`]() and congestion apply only in [`Metropolitan area`]().  Both vary by [`powertrain`]() and for commercial vehicles, [`vehicle type`](). Combining [`fuel efficiency`]() and VMT [Concept #2] results in estimates of energy usage (fuel and electricity). Fuel carbon intensity for these modes is calculated by [`Metropolitan area`]() and/or region and applied to fuel and electricity usage to estimate CO2e emissions.
 
 
 # 4. Congestion  
@@ -335,16 +334,30 @@ How non-HH vehicles are added to enable congestion model (need full VMT vs. lane
 Capacity is adjusted by Fwy-Art ITS policies (other than speed smoothing). Congestion model iterates to balance generalized cost btwn Fwy & Arterials (initial plit is provide in set-up inputs, HH able to move more than other vehicles). Speeds used to adjust MPG (varies by powertrain).  MPG are further adjusted by efficiency measures -- [`ecodrive`] & [`speed-smoothing`] operational programs. 
 
 ## DEFINITIONS, see [more definitions]()
- * road classes (freeway, arterial, other)
+ * [`road class`]() (freeway, arterial, other)
+ * [`urbanized area`]() -- define as used in CalculateRoadDvmt modulexxx
+ * [`growth basis`]() -- define, and give options
+ * [`road class`]()
 
 ## INPUTS, see [more inputs]() and [best practices]()
- * **ITS/Operational Policies.** Proportion of DVMT by [road class]() affected by pre-set ITS-Operation policies on Freeways (xxx) and Arterials (xxx). While pre-set policies have built in effectiveness based on PSU research (refxxx),"other ops" provides flexibility for future user-defined freeway and arterial operations program coverage and  effectiveness. [marea_operations_deployment.csv][other_ops_effectiveness.csv]
+* **ITS/Operational Policies.** Proportion of DVMT by [road class]() affected by pre-set ITS-Operation policies on Freeways (xxx) and Arterials (xxx). While pre-set policies have built in effectiveness based on PSU research (refxxx),"other ops" provides flexibility for future user-defined freeway and arterial operations program coverage and  effectiveness. [marea_operations_deployment.csv][other_ops_effectiveness.csv]
 
- * **Congestion Fees.** [marea_congestion_charges.csv]
+* **Congestion Fees.** [marea_congestion_charges.csv]
+* **EcoDrive Programs.**
+* **Set-up Files.** Baseyear DVMT, both urban and state LDV, HvyTruck (default via state/UzaLookup or input) and growth basis for HvyTrk (population or income) and CommService DVMT (population, income, or household DVMT), share of LDV, HyTrk, Bus DVMT on urban roads by [road class]() [region_base_year_dvmt.csv][marea_base_year_dvmt.csv][marea_dvmt_split_by_road_class.csv]
+ 
 
-## HOW more how, [**Tutorials](),or [**TrainingNotes]()
-VETravelPerformance\ [_CalculateRoadDvmt Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#93-calculateroaddvmt-module>).Estimates heavy truck DVMT and commercial service DVMT. Base year is calculated directly from inputs and model parameters, while future year is a function of the input [`growth basis`](). VMT of Marea households and commercial service are allocated to Marea urban or non-urban roadways, resulting urban area roadway DVMT is used in calculating urban area congestion. The proportion of each household's DVMT that takes place on urban area roadways is used in to adjust fuel economy as a function of urban area congestion. Initial allocations of urban LDV DVMT, urban heavy truck DVMT, and public transit DVMT by [`road class`]() are based on input shares, subject to adjusted during subsequent congestion calculations.
-* MORE HOW 
+## HOW more how, [Tutorials](),or [TrainingNotes]()
+VETravelPerformance/ [_LoadDefaultRoadDvmtValues_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#91-loaddefaultroaddvmtvalues>) Information is provided on roadway DVMT by state and urbanized areas including heavy truck DVMT per capita by state, heavy truck DVMT per capita by urbanized area, LDV DVMT per capita by urbanized area, and DVMT proportions by urbanized area, vehicle type (LDV, heavy truck, bus), and road class (freeway, arterial, other). The user can either provide their own data as user inputs or can specify a state and urbanized area and the model will use default data. 
+
+VETravelPerformance/ [_Initialize_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#92-initialize-module>)This module processes and checks user inputs used by several modules in the VETravelOPerformance package are valid (many with several valid options, proportions sum to 1), including those used .
+IT IS RUN AUTOMATICALLY BY VISIONEVAL WHEN THE MODEL IS INITIALIZED!
+
+[_Calculate Road Dvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#93-calculateroaddvmt-module>).Estimates heavy truck DVMT and commercial service DVMT. Base year is calculated directly from inputs and model parameters, while future year is a function of the input [`growth basis`](). VMT of [`Metropolitan`]() households and [`commercial service`]() are allocated to Metropolitan urban or non-urban roadways, resulting urban area roadway DVMT is used in calculating urban area congestion. The proportion of each household's DVMT that takes place on urban area roadways is used in to adjust [`fuel economy`]() as a function of urban area congestion. Initial allocations of urban LDV DVMT, urban heavy truck DVMT, and public transit DVMT by [`road class`]() are based on input shares, subject to adjusted during subsequent congestion calculations.
+
+[_Calculate Road Performance_](<>)
+
+[_Adjust Household Vehicle MPgMpkwh_](<>)
 
 # 5. Household Costs & Budgets
 
@@ -354,18 +367,20 @@ Two adjustments are made in response to household budgets.
 Additionally, in order to respond to pricing policies and energy costs, VisionEval imposes a budget limitation. Household VMT is constrained such that annual [`vehicle operating costs`]() must stay below a maximum share of annual household income, or budget limit.  A household-specific average annual vehicle operating costs is first calculated, including [`out-of-pocket per mile costs`]() for each household owned and Car Service vehicles used by the household, as well as time-equivalent cost ([`input access times`](), estimates of VMT  at congested speeds, and [`value-of-time`]() input). Vehicle operating costs determine the proportional split of DVMT among household vehicles. Out-of-pocket costs include the energy, [`Maintnance, Rxxx, Tires`], [`road use taxes`]() (including [`EV surcharge`]() and optional calculation of [`fee to fully recover road costs`]()), work/non-work [`parking`](), [`PAYD insurance`](), input share of [`carbon`]() and other [`social costs`](), as well as [`CarService fees`]() by the household. [redundant definition?]
 
 ## DEFINITIONS, see [more definitions]()
-  * Vehicle Operating Cost. Vehicle operating costs include Out-of-pocket costs (used in household budget model) including....While composite operating costs add time-equivalent cost of travel: Fuel (energy), Veh operations (Maintenance, tires and repairs, Pay-as-you-drive insurance mileage fee), per mile fees (Gas and Road use taxes, Pollution taxes (e.g. carbon tax)), Parking charges, and car service fees. Some new terms include:
-    * Access Time. average amount of time spent on each end of the vehicle trip (owned or Car Service) to get from the origin to the vehicle and from the vehicle to the destination
-    * Social Costs, including Cost of Carbon and other social costs. Input identifies portion paid by drivers.
-    * Electric Vehicle surcharge tax. Input identifies portion paid by PH/EV vehicle miles.
+  * **Vehicle Operating Cost.** Vehicle operating costs include Out-of-pocket costs (used in household budget model) including....While composite operating costs add time-equivalent cost of travel: Fuel (energy), Veh operations (Maintenance, tires and repairs, Pay-as-you-drive insurance mileage fee), per mile fees (Gas and Road use taxes, Pollution taxes (e.g. carbon tax)), Parking charges, and car service fees. Some new terms include:
+  * **Access Time.** average amount of time spent on each end of the vehicle trip (owned or Car Service) to get from the origin to the vehicle and from the vehicle to the destination
+    * **Social Costs**, including Cost of Carbon and other social costs. Input identifies portion paid by drivers.
+    * **Electric Vehicle surcharge**. Equivalent fuel tax paid per mile for vehicles that don't purchase fuel. Input identifies portion of EV [or PH/EV?] vehicle miles subject to the fee.
 
-  * Vehicle ownership costs. Includes financing, depreciation, insurance--unless in PAYD program, annual registration fees, residential parking fees.
+  * **Vehicle ownership costs.** Includes financing, depreciation, insurance--unless in PAYD program, annual registration fees, residential parking fees.
 
-  * CarService substitution probability. Average likelihood that an owner would substitute car services for a household vehicle (separate values by [`Vehicle Type`]().  For example, if the user assumes that only a quarter of light truck owners would substitute car services for owning a light truck (e.g. because car services wouldn't enable them to use their light truck as they intend, such as towing a trailer), then the light truck substitution probability would be 0.25.
+  * **Car Service substitution probability**. Average likelihood that an owner would substitute car services for a household vehicle (separate values by [`Vehicle Type`]().  For example, if the user assumes that only a quarter of light truck owners would substitute car services for owning a light truck (e.g. because car services wouldn't enable them to use their light truck as they intend, such as towing a trailer), then the light truck substitution probability would be 0.25.
+
+  * **Passenger car equivalent (PCE)** for heavy trucks. PCE indicates the number of light-duty vehicles a heavy truck is equivalent to in calculating road capacity.
 
 ## INPUTS, see [more inputs]() and [best practices]()
   * **Household Budget.**  US BLS CES data is used to estimate the maximum proportion of income the household is willing to pay for vehicle operations. The proportion varies with income.
-  * **Budgets.**  For estimating the VMT fee to fully recover road costs, inputs specify road unit costs ($/light-duty VMT or $/lane-mile) for freeway and arterial operation, preservation, modernization, and other. PCE input is used in optional mileage fee for full road cost recovery [[and congestion model?]] [region_road_cost.csv]
+  * **Road Infrastructure Costs.**  For estimating the VMT fee to fully recover road costs, inputs specify road unit costs ($/light-duty VMT or $/lane-mile) for freeway and arterial operation, preservation, modernization, and other. [`Passenger Care Equivalent (PCE)`]() input is used in optional mileage fee for full road cost recovery [[and congestion model?]] [region_road_cost.csv]
 
   * **Per Mile Vehicle Costs.**  paragraph.....
 [azone_vehicle_access_times.csv][azone_fuel_power_cost.csv][azone_veh_use_taxes.csv][region_prop_externalities_paid.csv]
@@ -376,20 +391,19 @@ Additionally, in order to respond to pricing policies and energy costs, VisionEv
   * **CarService**.  ..... substitution probability. Concept#1[carSvc inputs]
 
 ## HOW more how, [**Tutorials](),or [**TrainingNotes]()
-_Module_. quick summary of steps (packages may split across concepts)
 
 ### **Auto Ownership Cost & Adjustment**
-VETravelPerformance\ [_CalculateVehicleOwnCost_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#66-calculatevehicleowncost>).
+[_CalculateVehicleOwnCost_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#66-calculatevehicleowncost>).
 Average vehicle ownership costs are calculated for each vehicle based on the vehicle type,  age, and annual VMT (financing, depreciation, and insurance), annual registration fees (flat and ad valorum),  combined with any residential parking fees (if household exceeds free parking limits). To do so, PAYD insurance participation is assigned based on household characteristics (drivers by age, annual mileage, income, location type, vehicle type and age) and input PAYD insurance program participation.The ownership cost is converted into an average vehicle-specific ownership cost per mile by dividing by estimated household DVMT per vehicle.
 
 NOTE:  PAYD insurance does not affect the cost of vehicle ownership when determining whether a household will substitute car services for one or more of their vehicles. It does affect the out-of-pocket operating cost used in budget limitations on household VMT.
 
-VETravelPerformance\ [_AdjustVehicleOwnership_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#67-adjustvehicleownership>).
+[_AdjustVehicleOwnership_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#67-adjustvehicleownership>).
 Household vehicle ownership is adjusted based on a comparison of the cost of owning versus 'high' car service per mile rates[Concept #2], where available. The module identifies all household vehicles in a 'High' car service area, where the car service mileage rate exceeds the household's estimated [`vehicle ownership cost`]() per annual household VMT. The Household's [`VehicleAccess table`]() entry changes from 'Own' to 'HighCarSvc' for these vehicles, randomly limited by input assumptions regarding the average likelihood that an owner would substitute car services for a household vehicle (separate values are specified by [`Vehicle Type`]()). Other auto ownership values are also updated (insurance, autos total vehicles, etc.).
 
 ### **Auto Operating Cost & Adjustment**
 
-VETravelPerformance\ [_CalculateVehicleOperatingCost Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#97-calculatevehicleoperatingcost-module>).
+[_CalculateVehicleOperatingCost Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#97-calculatevehicleoperatingcost-module>).
 A composite per mile costs are calculated as out-of-pocket cost for various household and CarService vehicle VMT (see below) is combined with cost equivalent of travel time (access and VMT times average speed). Total costs result from applying this vehicle-specific cost rate to each vehicle's DVMT, where DVMT is split among household vehicles (including car services used by household members) as a (reciprocal) function of this vehicle-specific composite cost rate:
 * **Vehicle maintenance, repair, and tire cost** [`(MRT)`]() is calculated as a function of the [`vehicle type`](), [`vehicle powertrain`]() and vehicle age is calculated based on data from the American Automobile Association (AAA) and the Bureau of Labor Statistics (BLS). 
 * **Fuel and energy costs** are calculated as energy rates time average fuel efficiency (miles per gallon or Kwhr electricity). 
@@ -402,15 +416,15 @@ NOTE:  Residential parking costs are included in the vehicle ownership not per m
 * **Pay-as-you-drive (PAYD) insurance**: For participating households the sum of the annual insurance cost for all the household vehicles is divided by the annual household VMT.
 * **Car-service costs**: The cost of using a car service (dollars/mile) is a user input by car service level (low, high).
 
-VETravelPerformance\ [_BalanceRoadCostsAndRevenues_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#99-balanceroadcostsandrevenues-module>).
-Optionally, an extra mileage tax ($/mile) for household vehicles needed to make up any difference in the cost of constructing, maintaining, and operating roadways and the revenues from fuel, VMT, and congestion taxes.
+[_Balance Road Costs And Revenues_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#99-balanceroadcostsandrevenues-module>).
+Optionally, an extra mileage tax ($/mile) for household vehicles needed to make up any difference in the cost of constructing, maintaining, and operating roadways and the revenues from fuel, VMT, and congestion taxes. 
 Optionally, an additional mileage fee ($/mile) on household travel is calculated that would fully pay for roadway costs attributable to household vehicle travel. The cost of existing and new freeway and arterial lane-miles by Marea is calculated from the difference in input lane-miles relative to the base year and input unit road costs (constructing, maintaining, and operating). Reductions in lane-miles are ignored. The proportion of road costs attributable to households is set as the ratio of household DVMT divided by the sum of household (including CarService), commercial service, and car-equivalent heavy truck DVMT (multiply by [`PCE`]()).  [[Average road taxes collected per household vehicle mile are calculated as a weighted average of the average road tax per mile of each household (calculated by the 'CalculateVehicleOperatingCost' module) using the household DVMT (calculated by the 'BudgetHouseholdDvmt' module) as the weight. -- Doesn't annual veh reg fee also contribute?]]
 
-VETravelPerformance\ [_BudgetHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#98-budgethouseholddvmt-module>).  
+[_BudgetHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#98-budgethouseholddvmt-module>).  
 Household DVMT is adjusted to keep within the household's vehicle operating cost budget. The maximum proportion of income the household is willing to pay for vehicle operations is estimated based CES data, where the proportions vary with income. The household's DMVT is then reduced as needed to keep annual vehicle operating cost within that share of the household's annual income. Annual vehicle operating costs include the household's DVMT times their own [`per mile vehicle costs`](), adding credits for selected annual payments (annual work parking fee if in a [`work parking cash-out program`](), annual vehicle insurance if in a [`PAYD insurance program`](), and annual auto ownership costs if [`car service program`]() reduced auto ownership). The module relies on aggregate survey data from the U.S. Bureau of Labor Statistics (BLS) Consumer Expenditure Survey (CES) for years 2003-2015.
 
 
-# 6. Local policy actions  -- are these describing modules not yet discussed, or repeated from above?
+# 6. Local policy actions
 My idea here is to describe all policy action inputs in one place.  Perhaps this is a separate page that organizes the inputs much like [filesummary XLS](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) or [inputs by geo](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-State_Inputs_by_Geo.pdf), that then further links to input details? 
 
 ## **Road Supply and Intelligent Transportation Systems**
@@ -479,8 +493,8 @@ The attributes of the vehicles , including fuel type and fuel efficiency, have a
 * Light Duty Commercial Vehicles
 * Local CNG/RNG
 * Light Duty Household Vehicles
-	Sale Year Mix- Auto & Light Truck
-	Sale Year Mix MPG- Auto & Light Truck
+  Sale Year Mix- Auto & Light Truck
+  Sale Year Mix MPG- Auto & Light Truck
 
 ## **Land Use**
 Unlike pricing, vehicles, and technology considerations, local governments exert a strong influence over the design of communities, including the amount of mixed-use development and the provision of transportation options. Due to the synergistic effects of these inputs, land use, housing type, parking pricing, light vehicle/bicycling promotion, and transit service are bundled into the community design category. By increasing densities, encouraging transit ridership and alternative modes and dis-incentivizing auto trips by increasing parking fees, these inputs, in combination, are especially effective towards reducing emissions. 
@@ -538,7 +552,7 @@ Best Practices/Use case
 # 9. Setup & Validation
 (VETravelPerformance/LoadDefaultRoadDmtValues)
 
-* **Set-up Files.** Baseyear DVMT, both urban and state LDV, HvyTruck (default via state/UzaLookup or input) and growth basis for HvyTrk (population or income) and CommService DVMT (population, income, or household DVMT), share of LDV, HyTrk, Bus DVMT on urban roads by [road class]() [region_base_year_dvmt.csv][marea_base_year_dvmt.csv][marea_dvmt_split_by_road_class.csv]
+
 
 VETravelPerformance/ [_LoadDefaultRoadDvmtValues_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#91-loaddefaultroaddvmtvalues>) Information is provided on roadway DVMT by state and urbanized areas including heavy truck DVMT per capita by state, heavy truck DVMT per capita by urbanized area, LDV DVMT per capita by urbanized area, and DVMT proportions by urbanized area, vehicle type (LDV, heavy truck, bus), and road class (freeway, arterial, other). The user can either provide their own data as user inputs or can specify a state and urbanized area and the model will use default data. 
 
