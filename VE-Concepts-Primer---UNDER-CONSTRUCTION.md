@@ -192,7 +192,6 @@ SOV diversion] qualifying SOV tours (i.e. round trip tours 20 miles or less in l
   * For TDM, Parking, PAYD?, Car Service inputs -- see Concept #1
 
 ## INPUTS, see [more inputs]() and [best practices]()
-Outline all possible pricing policies in one place...
 
   * **Transport Supply(metropolitan areas only).**
 Inputs define roadway capacity (lane-miles of arterials and freeways) and transit service levels (annual revenue service miles for each of the 8 transit modes) for the urbanized area portion of each Marea by model run year. A separate Bzone-level input sets neighborhood transit accessibility or [`Transit D`]().  [marea_lane_miles.csv]()[marea_transit_service.csv]()[bzone_transit_service.csv]()
