@@ -137,11 +137,10 @@ Policies are added that apply to each Bzone and thus to households via their ass
   * [`Travel Demand Management`]() programs (home and work-based)
   * [`CarService`]() program availability 
 
-## DEFINITIONS, see [more definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
-
-## INPUTS...[more inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)  [best practices-inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION)  
-
-## HOW ... more how, [HouseholdsTutorials](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md) or [HouseholdsTrainingNotes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module)
+FOR MORE INFORMATION:
+[definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
+[inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis), [best practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION), 
+[HouseholdsTutorials](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md),  [HouseholdsTrainingNotes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module)
 
 ### **Synthesize Households**
 
@@ -204,9 +203,9 @@ Travel of various modes by households (vehicle, transit, bike, and walk modes) i
 
 After adjusting VMT for household' budget limitations [see Concept #5], household VMT is further adjusted for household participation in TDM (home & work-based) and short trip SOV diversion, before calculating household trips for all modes. The household's bike miles are also adjusted to reflect SOV diversion input. 
 
-## DEFINITIONS, see [more definitions]()
-## INPUTS, see [more inputs]() and [best practices]()
-## MORE HOW, [Tutorials](),or [TrainingNotes]()
+FOR MORE INFORMATION:
+[definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
+[inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis), [best practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION), [Tutorials](),or [TrainingNotes]()
 
 ### **Transport Supply (Metropolitan areas only)**
 [_Assign Transit Service_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#51-assigntransitservice-module)
@@ -246,11 +245,7 @@ The [`powertrain mix`]() of non-household vehicles - car service, commercial ser
 
 Fuels for each vehicle groups can rely on the package defaults, or use one of two input options.  The user can either provide a composite carbon intensity representing all gallons of fuel used for that vehicle group, or provide fuel mix shares (base fuel mix, biofuel additive share), combined with package default lifecycle (well-to-wheels) carbon intensity for the individual fuels.  The resulting carbon intensity per gallon are applied to gallons generated from VMT and vehicle fuel efficiency assumptions. [Concept #5] adjustments fuel efficiency due to reduced speeds from congestion as well as [`ITS-Operational`]() programs, including [`Speed-Smoothing`], and [`EcoDrive`]() programs.
 
-## DEFINITIONS, see [More Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
-
-## INPUTS
-
-### **Powertrain and Fuel Options by Vehicle Group** 
+### **Powertrain and Fuels - Available Options by Vehicle Group** 
 
 |Vehicle Group|Vehicle Types|Powertrain Options|Veh Input Adjustments|Fuel Options|
 |----|--------|-------|----------|----------|----------|
@@ -264,8 +259,10 @@ Fuels for each vehicle groups can rely on the package defaults, or use one of tw
 
 Note:  Individual vehicles are modeled for households. Other groups vehicle and fuel attributes apply to VMT.  As a result, PHEVs in all but household vehicles should be split into miles driven in HEVs and miles in EVs.
 
-
-## HOW and [More How-Tutorials](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#6-vehouseholdvehicles-package)
+FOR MORE INFORMATION:
+[definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
+[inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis), [best practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION), 
+[CongestionTutorials](), [CongestionTrainingNotes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#6-vehouseholdvehicles-package)
 
 ### **Household Vehicle Table**
 [_CreateVehicleTable_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#64-createvehicletable>)
@@ -301,18 +298,21 @@ Add conceptual discussion of congestion model & associated figure ([VE Training 
 How non-HH vehicles are added to enable congestion model (need full VMT vs. lane-miles capacity). Added in simpler way (on-road "stock" veh mix in 5 yr increments vs. LDV-HH veh built from sales mix and HH attributes, eg. age, income) 
 Capacity is adjusted by Fwy-Art ITS policies (other than speed smoothing). Congestion model iterates to balance generalized cost btwn Fwy & Arterials (initial plit is provide in set-up inputs, HH able to move more than other vehicles). Speeds used to adjust MPG (varies by powertrain).  MPG are further adjusted by efficiency measures -- [`ecodrive`] & [`speed-smoothing`] operational programs. 
 
-## DEFINITIONS, see [more definitions]()
+FOR MORE INFORMATION:
+[definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
+[inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis), [best practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION), 
+[Tutorials](),[TrainingNotes]()
 
-## INPUTS, see [more inputs]() and [best practices]()
 
-## HOW more how, [Tutorials](),or [TrainingNotes]()
-VETravelPerformance/ [_LoadDefaultRoadDvmtValues_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#91-loaddefaultroaddvmtvalues>) Information is provided on roadway DVMT by state and urbanized areas including heavy truck DVMT per capita by state, heavy truck DVMT per capita by urbanized area, LDV DVMT per capita by urbanized area, and DVMT proportions by urbanized area, vehicle type (LDV, heavy truck, bus), and road class (freeway, arterial, other). The user can either provide their own data as user inputs or can specify a state and urbanized area and the model will use default data. 
+### **Initialize Roadway Conditions**
 
-VETravelPerformance/ [_Initialize_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#92-initialize-module>)This module processes and checks user inputs used by several modules in the VETravelOPerformance package are valid (many with several valid options, proportions sum to 1), including those used .
+[_LoadDefaultRoadDvmtValues_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#91-loaddefaultroaddvmtvalues>) Information is provided on roadway DVMT by state and urbanized areas including heavy truck DVMT per capita by state, heavy truck DVMT per capita by urbanized area, LDV DVMT per capita by urbanized area, and DVMT proportions by urbanized area, vehicle type (LDV, heavy truck, bus), and road class (freeway, arterial, other). The user can either provide their own data as user inputs or can specify a state and urbanized area and the model will use default data. 
+
+[_Initialize_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#92-initialize-module>)This module processes and checks user inputs used by several modules in the VETravelOPerformance package are valid (many with several valid options, proportions sum to 1), including those used .
 IT IS RUN AUTOMATICALLY BY VISIONEVAL WHEN THE MODEL IS INITIALIZED!
-
 [_Calculate Road Dvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#93-calculateroaddvmt-module>).Estimates heavy truck DVMT and commercial service DVMT. Base year is calculated directly from inputs and model parameters, while future year is a function of the input [`growth basis`](). VMT of [`Metropolitan`]() households and [`commercial service`]() are allocated to Metropolitan urban or non-urban roadways, resulting urban area roadway DVMT is used in calculating urban area congestion. The proportion of each household's DVMT that takes place on urban area roadways is used in to adjust [`fuel economy`]() as a function of urban area congestion. Initial allocations of urban LDV DVMT, urban heavy truck DVMT, and public transit DVMT by [`road class`]() are based on input shares, subject to adjusted during subsequent congestion calculations.
 
+### **Congestion Model & Adjustments**
 [_Calculate Road Performance_](<>)
 
 [_Adjust Household Vehicle MPgMpkwh_](<>)
@@ -324,11 +324,9 @@ Two adjustments are made in response to household budgets.
 
 Additionally, in order to respond to pricing policies and energy costs, VisionEval imposes a budget limitation. Household VMT is constrained such that annual [`vehicle operating costs`]() must stay below a maximum share of annual household income, or budget limit.  A household-specific average annual vehicle operating costs is first calculated, including [`out-of-pocket per mile costs`]() for each household owned and Car Service vehicles used by the household, as well as time-equivalent cost ([`input access times`](), estimates of VMT  at congested speeds, and [`value-of-time`]() input). Vehicle operating costs determine the proportional split of DVMT among household vehicles. Out-of-pocket costs include the energy, [`Maintnance, Rxxx, Tires`], [`road use taxes`]() (including [`EV surcharge`]() and optional calculation of [`fee to fully recover road costs`]()), work/non-work [`parking`](), [`PAYD insurance`](), input share of [`carbon`]() and other [`social costs`](), as well as [`CarService fees`]() by the household. [redundant definition?]
 
-## DEFINITIONS, see [more definitions]()
-
-## INPUTS, see [more inputs]() and [best practices]()
-
-## HOW more how, [**Tutorials](),or [**TrainingNotes]()
+FOR MORE INFORMATION:
+[definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
+[inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis), [best practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION), [Tutorials](),or [TrainingNotes]()
 
 ### **Auto Ownership Cost & Adjustment**
 [_CalculateVehicleOwnCost_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#66-calculatevehicleowncost>).
