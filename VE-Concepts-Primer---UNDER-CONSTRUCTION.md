@@ -43,64 +43,76 @@ The table below identifies the inputs by category, consistent with [VE-RSPM inpu
 
 =========FUTURE:  My idea here is to describe all policy action inputs in one place. Do we need a next layer down wiki page? Also check that this matches "Categories" of [filesummary XLS](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) 
  
-|Geo|Category|Input Description|
-|------|------------|-------------|
-|Azone|Demographics|Population by age (HH & non-institutional Group Quarters)|
-|Azone|Demographics|Average Household size, %1-person households|
-|Azone|Demographics|Licensure drivers rate (optional)|
-|Azone|Demographics|Average Per Capita Income|
-|Bzone|LandUse|Employment by type (Total, Retail, Service)|
-|Bzone|LandUse|Dwelling Units by type (SF, MF);|
-|Bzone|LandUse|Income Quartiles (for allocating households to DUs)|
-|Bzone|LandUse|Share of households in Mixed Use areas (optional)|
-|Bzone|LandUse|Other Acres, Built Form Ds (Design & Transit)|
-|Marea|Actions|Road lane-miles (freeways, arterials)|
-|Marea|Actions|Transit Service (service miles by transit mode)|
-|Marea|Actions|Operations (Ramp metering, Incident response,|
-|Marea|Actions|ITS speed smoothing (Freeway ATM, Art Signal optimization)|
-|Marea|Actions|%VMT covered by Drivers in Eco-Drive programs|
-|Azone|Actions|Car Service costs, substitutability & access time|
-|Azone|Actions|Charging infrastructure (residential and workplace)|
-|Azone|Actions|SOV Diversion (bike, personal electrics, etc.)|
-|Region|Pricing|Carbon Pricing (social cost recovery)|
-|Marea|Pricing|Congestion Fees|
-|Azone|Pricing|PAYD insurance participation|
-|Azone|Pricing|Fuel & electricity costs|
-|Azone|Pricing|Road Cost Recovery – Registration Fee, gas taxes, VMT fee|
-|Azone|V&F|Electricity Carbon Intensity|
-|Region|V&F (optional)|Hvy Truck veh mix (stock)|
-|Region|V&F (optional)|LDV CarService , veh mix (stock)|
-|Region|V&F (optional)|LDV CommService vehicle mix, %Light Trucks (stock)|
-|Region|V&F (optional)|Fuel Carbon Intensity (composites by vehicle group)|
-|Marea|V&F (optional)|Transit vehicles & fuels mix|
-|Azone|V&F (optional)|LDV-HH Vehicle Age average|
-|Azone|V&F (optional)|LDV-HH % Light Trucks (stock)|
-|Azone|V&F (optional)||
+Category - Input Description (geo)
+
+Demographics (Azone)
+* Population by age (HH & non-institutional Group Quarters)
+* Average Household size, %1-person households
+* Licensure drivers rate (optional)
+* Average Per Capita Income
+
+LandUse (Bzone)
+* Employment by type (Total, Retail, Service)
+* Dwelling Units by type (SF, MF);
+* Income Quartiles (for allocating households to DUs)
+* Share of households in Urban Mixed Use areas (optional)
+* Built Form Ds (Design & Transit)
+* Acres, Centroid Lat-Lon
+
+Actions
+* Road lane-miles (freeways, arterials) (Marea)
+* Transit Service (service miles by transit mode) (Marea)
+* Car Service costs, substitutability & access time (Azone)
+* SOV Diversion (bike, personal electrics, etc.) (Azone)
+* ITS-Operations (Ramp metering, Incident response, (Marea)
+* ITS-Speed smoothing (Freeway ATM, Art Signal optimization) (Marea)
+* VMT covered by Drivers in Eco-Drive programs (Marea)
+* EV Charging infrastructure (residential) (Azone)
+
+Pricing
+* Fuel & electricity costs (Azone)
+* Road Cost Recovery – Registration Fee, gas taxes, VMT fee (Azone)
+* Carbon Pricing (social cost recovery) (Region)
+* Congestion Fees (Marea)
+* PAYD insurance participation (Azone)
+
+Vehicle, Fuels, & Emissions
+* Electricity Carbon Intensity (Azone)
+* Fuel Carbon Intensity (composites by vehicle group) (Region)
+* LDV-HH % Light Trucks (stock) (Azone)
+* LDV-HH Vehicle Age average (Azone)
+* LDV CarService , veh mix (stock) (Region)
+* Transit vehicles & fuels mix (Marea)
+* LDV CommService vehicle mix, %Light Trucks (stock) (Region)
+* Hvy Truck veh mix (stock) (Region)
 
 # Performance Measures
 
-* INPUTS [ does this apply here?] examples follow...
-  * Mobility
-    * Daily VMT per capita
-    * Annual walk trips per capita
-    * Daily Bike trips per capita
-  * Economy
-    * Annual all vehicle delay per capita (hours)
-    * Daily household parking costs
-    * Annual HH vehicle operating cost (fuel, taxes, parking)
-    * Annual HH ownerhsip costs (depreciation, vehicle maintenance, tires, finance charge, insurance, registration)
-  * Land Use
-    * Residents liming in mixed use areas
-    * Housing type (SF: MF)
-  * Environmental
-    * Annual GHG emissions per capita
-    * HH vehicle GHG/mile
-    * Commercial vehicle GHG/mile
-    * Transit Vehicle GHG/mile
-  * Energy
-    * Annual all vehicle fuel consuption per capita (gallons)
-    * Average all vehicle fuel efficiency (net miles per gallon)
-    * Annual external social costs per households (total/% paid)
+Mobility
+* Daily VMT per capita
+* Annual walk trips per capita
+* Daily Bike trips per capita
+
+Economy
+* Annual all vehicle delay per capita (hours)
+* Daily household parking costs
+* Annual HH vehicle operating cost (fuel, taxes, parking)
+* Annual HH ownerhsip costs (depreciation, vehicle maintenance, tires, finance charge, insurance, registration)
+
+Land Use
+* Residents liming in mixed use areas
+* Housing type (SF: MF)
+
+Environmental
+* Annual GHG emissions per capita
+* HH vehicle GHG/mile
+* Commercial vehicle GHG/mile
+* Transit Vehicle GHG/mile
+
+Energy
+* Annual all vehicle fuel consuption per capita (gallons)
+* Average all vehicle fuel efficiency (net miles per gallon)
+* Annual external social costs per households (total/% paid)
 
 _Specific list of metrics under each category above could correspond to standard CSV/GUI outputs we are working on. ODOT outputs use classification above, like in [RV Strategic Assessment Report](https://www.rvmpo.org/images/studies/2015-strategic-assessment/Strategic_Asessment_Final_Report.pdf)  (Table 2 basic scenarios & appendix Table 3C for selected unidimensional multiruns)._
  
