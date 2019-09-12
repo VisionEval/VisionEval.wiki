@@ -33,13 +33,76 @@ Traditional travel models used for planning purposes are applied to estimate out
 | ----------- | ----------- | ----------- |
 | **Processing & Validation** | [Concepts](#9) | Best Practices |
 
-[add graphics such slide 4 & 12 of [April2019 VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), possibly modified to better match organizational structure above?] 
+Each Concept is explored below with details and links to more detail.
 
+===FUTURE: [add graphics such slide 4 & 12 of [April2019 VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), possibly modified to better match organizational structure above?] 
 
-Each Concept is explored below with details and links covering: 
-* DEFINITIONS
-* INPUTS
-* HOW 
+# Local policy actions
+The table below identifies the inputs by category, consistent with [VE-RSPM inputs by geo](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-State_Inputs_by_Geo.pdf). A comparison to [VE-State inputs by geo]() shows that only the LandUse and the BZone inputs signficantly differ from those below. 
+[More inputs]() provides more description of these inputs by concept, and links to the input spec. 
+
+=========FUTURE:  My idea here is to describe all policy action inputs in one place. Do we need a next layer down wiki page? Also check that this matches "Categories" of [filesummary XLS](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) 
+ 
+|Geo|Category|Input Description|
+|------|------------|-------------|
+|Azone|Demographics|Population by age (HH & non-institutional Group Quarters)|
+|Azone|Demographics|Average Household size, %1-person households|
+|Azone|Demographics|Licensure drivers rate (optional)|
+|Azone|Demographics|Average Per Capita Income|
+|Bzone|LandUse|Employment by type (Total, Retail, Service)|
+|Bzone|LandUse|Dwelling Units by type (SF, MF);|
+|Bzone|LandUse|Income Quartiles (for allocating households to DUs)|
+|Bzone|LandUse|Share of households in Mixed Use areas (optional)|
+|Bzone|LandUse|Other Acres, Built Form Ds (Design & Transit)|
+|Marea|Actions|Road lane-miles (freeways, arterials)|
+|Marea|Actions|Transit Service (service miles by transit mode)|
+|Marea|Actions|Operations (Ramp metering, Incident response,|
+|Marea|Actions|ITS speed smoothing (Freeway ATM, Art Signal optimization)|
+|Marea|Actions|%VMT covered by Drivers in Eco-Drive programs|
+|Azone|Actions|Car Service costs, substitutability & access time|
+|Azone|Actions|Charging infrastructure (residential and workplace)|
+|Azone|Actions|SOV Diversion (bike, personal electrics, etc.)|
+|Region|Pricing|Carbon Pricing (social cost recovery)|
+|Marea|Pricing|Congestion Fees|
+|Azone|Pricing|PAYD insurance participation|
+|Azone|Pricing|Fuel & electricity costs|
+|Azone|Pricing|Road Cost Recovery – Registration Fee, gas taxes, VMT fee|
+|Azone|V&F|Electricity Carbon Intensity|
+|Region|V&F (optional)|Hvy Truck veh mix (stock)|
+|Region|V&F (optional)|LDV CarService , veh mix (stock)|
+|Region|V&F (optional)|LDV CommService vehicle mix, %Light Trucks (stock)|
+|Region|V&F (optional)|Fuel Carbon Intensity (composites by vehicle group)|
+|Marea|V&F (optional)|Transit vehicles & fuels mix|
+|Azone|V&F (optional)|LDV-HH Vehicle Age average|
+|Azone|V&F (optional)|LDV-HH % Light Trucks (stock)|
+|Azone|V&F (optional)||
+
+# Performance Measures
+
+* INPUTS [ does this apply here?] examples follow...
+  * Mobility
+    * Daily VMT per capita
+    * Annual walk trips per capita
+    * Daily Bike trips per capita
+  * Economy
+    * Annual all vehicle delay per capita (hours)
+    * Daily household parking costs
+    * Annual HH vehicle operating cost (fuel, taxes, parking)
+    * Annual HH ownerhsip costs (depreciation, vehicle maintenance, tires, finance charge, insurance, registration)
+  * Land Use
+    * Residents liming in mixed use areas
+    * Housing type (SF: MF)
+  * Environmental
+    * Annual GHG emissions per capita
+    * HH vehicle GHG/mile
+    * Commercial vehicle GHG/mile
+    * Transit Vehicle GHG/mile
+  * Energy
+    * Annual all vehicle fuel consuption per capita (gallons)
+    * Average all vehicle fuel efficiency (net miles per gallon)
+    * Annual external social costs per households (total/% paid)
+
+_Specific list of metrics under each category above could correspond to standard CSV/GUI outputs we are working on. ODOT outputs use classification above, like in [RV Strategic Assessment Report](https://www.rvmpo.org/images/studies/2015-strategic-assessment/Strategic_Asessment_Final_Report.pdf)  (Table 2 basic scenarios & appendix Table 3C for selected unidimensional multiruns)._
  
 # 1. Household Synthesis & Land Use
 
@@ -276,51 +339,11 @@ Optionally, an additional mileage fee ($/mile) on household travel is calculated
 [_BudgetHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#98-budgethouseholddvmt-module>).  
 Household DVMT is adjusted to keep within the household's vehicle operating cost budget. The maximum proportion of income the household is willing to pay for vehicle operations is estimated based CES data, where the proportions vary with income. The household's DMVT is then reduced as needed to keep annual vehicle operating cost within that share of the household's annual income. Annual vehicle operating costs include the household's DVMT times their own [`per mile vehicle costs`](), adding credits for selected annual payments (annual work parking fee if in a [`work parking cash-out program`](), annual vehicle insurance if in a [`PAYD insurance program`](), and annual auto ownership costs if [`car service program`]() reduced auto ownership). The module relies on aggregate survey data from the U.S. Bureau of Labor Statistics (BLS) Consumer Expenditure Survey (CES) for years 2003-2015.
 
-# 6. Local policy actions
-The table below identifies the inputs by category, consistent with [VE-RSPM inputs by geo](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-State_Inputs_by_Geo.pdf). A comparison to [VE-State inputs by geo]() shows that only the LandUse and the BZone inputs signficantly differ from those below. 
 
-=========FUTURE:  My idea here is to describe all policy action inputs in one place. Do we need a next layer down wiki page? Also check that this matches "Categories" of [filesummary XLS](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) 
- 
-|Geo|Category|Input Description|
-|------|------------|-------------|
-|Azone|Demographics|Population by age (HH & non-institutional Group Quarters)|
-|Azone|Demographics|Average Household size, %1-person households|
-|Azone|Demographics|Licensure drivers rate (optional)|
-|Azone|Demographics|Average Per Capita Income|
-|Bzone|LandUse|Employment by type (Total, Retail, Service)|
-|Bzone|LandUse|Dwelling Units by type (SF, MF);|
-|Bzone|LandUse|Income Quartiles (for allocating households to DUs)|
-|Bzone|LandUse|Share of households in Mixed Use areas (optional)|
-|Bzone|LandUse|Other Acres, Built Form Ds (Design & Transit)|
-|Marea|Actions|Road lane-miles (freeways, arterials)|
-|Marea|Actions|Transit Service (service miles by transit mode)|
-|Marea|Actions|Operations (Ramp metering, Incident response,|
-|Marea|Actions|ITS speed smoothing (Freeway ATM, Art Signal optimization)|
-|Marea|Actions|%VMT covered by Drivers in Eco-Drive programs|
-|Azone|Actions|Car Service costs, substitutability & access time|
-|Azone|Actions|Charging infrastructure (residential and workplace)|
-|Azone|Actions|SOV Diversion (bike, personal electrics, etc.)|
-|Region|Pricing|Carbon Pricing (social cost recovery)|
-|Marea|Pricing|Congestion Fees|
-|Azone|Pricing|PAYD insurance participation|
-|Azone|Pricing|Fuel & electricity costs|
-|Azone|Pricing|Road Cost Recovery – Registration Fee, gas taxes, VMT fee|
-|Azone|V&F|Electricity Carbon Intensity|
-|Region|V&F (optional)|Hvy Truck veh mix (stock)|
-|Region|V&F (optional)|LDV CarService , veh mix (stock)|
-|Region|V&F (optional)|LDV CommService vehicle mix, %Light Trucks (stock)|
-|Region|V&F (optional)|Fuel Carbon Intensity (composites by vehicle group)|
-|Marea|V&F (optional)|Transit vehicles & fuels mix|
-|Azone|V&F (optional)|LDV-HH Vehicle Age average|
-|Azone|V&F (optional)|LDV-HH % Light Trucks (stock)|
-|Azone|V&F (optional)||
-
-[More inputs]() provides more description of these inputs by concept, and links to the input spec. 
-
+========DELETE BELOW HERE
+=====FUTURE:  RICK to provide top-level version for Perf measures to update above.  Detail will go on a "more" page and/or into Concepts above or their "more" pages. Set-up, Processing & Validation topics will be a separate page possibly linked to "Getting Started"
 
 # 7. Performance Metrics
-
-=====FUTURE:  RICK to provide top-level version for this page.  Detail will go on a "more" page and/or into Concepts above or their "more" pages. 
 VisionEval generates a large set of performance metrics at varying summary levels. Several pre-defined metrics are compiled for mobility, economic, land use, environmental, and energy categories in each model run. They can be tabulated for individual scenarios or compared to other scenarios, as well as visualized using VEGUI. 
 
 The assumptions, data, and calculations required to compile the metrics are quite complex, and a substantially amount of the VisionEval inputs and code are devoted to this task. Default values have been compiled from a variety of sources, enabling the user to begin using VisionEval without acquiring the domain knowledge that would enable them to build the input data themselves. The assumptions and inputs can be modified by advanced users, as all of the parameters are specified as input data. It is planned that several different databases will be contributed by users and vetted by the VisionEval community, enabling a variety of different futures to be simulated.  
