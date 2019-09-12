@@ -511,8 +511,29 @@ Travel typically increases with higher incomes, reflecting more consumption and 
 The adopted plans scenario uses the Comprehensive Plan allocation of population forecasts reflected in the RTP. Alternate scenarios can reflect higher or lower population growth in the existing pattern, or redistribute the growth pattern in the region. 
 
 
-# 7. Performance Metrics 
-* DEFINITIONS [ does this apply here?]
+# 7. Performance Metrics
+
+VisionEval generates a large set of performance metrics at varying summary levels. Several pre-defined metrics are compiled for mobility, economic, land use, environmental, and energy categories in each model run. They can be tabulated for individual scenarios or compared to other scenarios, as well as visualized using VEGUI. 
+
+The assumptions, data, and calculations required to compile the metrics are quite complex, and a substantially amount of the VisionEval inputs and code are devoted to this task. Default values have been compiled from a variety of sources, enabling the user to begin using VisionEval without acquiring the domain knowledge that would enable them to build the input data themselves. The assumptions and inputs can be modified by advanced users, as all of the parameters are specified as input data. It is planned that several different databases will be contributed by users and vetted by the VisionEval community, enabling a variety of different futures to be simulated.  
+
+* CONCEPTS
+
+The generation of performance metrics begins with the compilation of daily vehicle miles of travel (DVMT) by vehicle type and their allocation to three roadway classes (freeways, arterials, other) at the statewide and urbanized area levels. 
+
+The performance metrics are generated through several steps:
+
++ Default parameters describing how daily VMT (DVMT) is allocated to vehicle types and roadways classes are loaded. A series of pre-defined a proportions are used, to include ratios of heavy truck DVMT to population at the state level and proportions of DVMT by vehicle type and road class across the state. These data were originally gleaned from the [2010 Highway Statistics](https://www.fhwa.dot.gov/policyinformation/statistics/2010/) and the Edition 31 of the Transportation Energy Data Book (TEDB). Annual [Highway Statistics updates](https://www.fhwa.dot.gov/policyinformation/statistics.cfm) are available through 2017 and the TEDB is now in [Edition 37](https://tedb.ornl.gov/), enabling advanced users to update these data if desired.
++ An extensive check of user-defined inputs is carried out to identify missing or illogical data. These range from checking assumed growth rates for truck and commercial service vehicles to completeness of the data required for vehicle powertrain and emissions calculations, allocation of demand to roadway classes and vehicle types by area type. The module used to compile the performance metrics is then initialized with these data.
++ DVMT estimates are calculated based upon allocating the previously-predicted levels of travel demand to roadway classes within the simulated areas. For households the DVMT results from the travel simulated for the modeled year, while heavy truck travel is calculated from the base year based upon exogenous growth factors. The heavy trucks and commercial service vehicle values are calculated based on observed proportions or can be asserted to change over time. 
++ Road performance metrics are calculated based on the DVMT estimates, to include estimates of average speed and delay by roadway classes and congestion levels. The allocation is driven by distributions of these traffic properties from sources such as the [Urban Mobility Report](https://mobility.tamu.edu/umr/), which provides data specific to each metropolitan area. 
++ Adjustments are made to observed or predicted fuel and electric energy efficiencies resulting from congestion levels predicted in the previous step, as well as assumed future levels of speed smoothing and eco-driving practices. The adjustments are carried out by metropolitan area and vehicle type.
++ The vehicle operating cost (VOC) is used to allocate DVMT across all vehicles in each simulated household. The average out-of-pocket costs are calculated, as well as social and enviromental costs and road use taxes. These metrics are all calculated per mile of vehicle travel. 
++ The average household DVMT is adjusted to fit within household VOC budgets. If the calculated DVMT exceeds the maximum amount the household is assumed to be willing to pay their DVMT is reduced to fit within the budget.
++ An extra mileage tax is calculated for household vehicles needed to make up any difference in the cost of constructing, maintaining, and operating roadways and projected revenues from fuel, VMT, and congestion taxes. The costs and revenues are calculated based upon assumed rates per mile for the modeled region.
+
+The intermediate data generated during these steps are compiled as systemwide performance metrics, both in absolute and per-capita terms. Traditional transportation network metrics such as VMT, vehicle and person hours of travel, and total delay are easily compiled by defined areas within the model. Likewise, emission estimates and fuel consumption are tabulated. These can be viewed in standard reports, but often more effectively view in the VEGUI dashboard, especially when comparing such values between scenarios. 
+
 * INPUTS [ does this apply here?] examples follow...
   * Mobility
     * Daily VMT per capita
@@ -536,11 +557,21 @@ The adopted plans scenario uses the Comprehensive Plan allocation of population 
     * Average all vehicle fuel efficiency (net miles per gallon)
     * Annual external social costs per households (total/% paid)
 
-Specific list of metrics under each category above could correspond to standard CSV/GUI outputs we are working on.
-ODOT outputs use classification above, like in [RV Strategic Assessment Report](https://www.rvmpo.org/images/studies/2015-strategic-assessment/Strategic_Asessment_Final_Report.pdf)  (Table 2 basic scenarios & appendix Table 3C for selected unidimensional multiruns).  
-* HOW 
+_Specific list of metrics under each category above could correspond to standard CSV/GUI outputs we are working on. ODOT outputs use classification above, like in [RV Strategic Assessment Report](https://www.rvmpo.org/images/studies/2015-strategic-assessment/Strategic_Asessment_Final_Report.pdf)  (Table 2 basic scenarios & appendix Table 3C for selected unidimensional multiruns)._
 
-Add a matrix that maps the outputs to the "influencing variables", so people know what levers to get that outcome, and diagnostics can figure out why expected output did not occur. I've created such a [cheat sheet](https://github.com/VisionEval/VisionEval/wiki/documents/RSPM-TFLmodelVariables_May2017.pdf) for PSU multi-modal model equations (input variables for each equation), but is still too detailed (eg. equations for urban & non-urban and trips & trip length), or maybe keep detailed version for elsewhere, and less detailed version for here.  There is also the Q of how to represent secondary effects,eg. income impacts auto-ownership, which indirectly impacts bike usage. Alternatively could just discuss each topic and influencing factors in text.  
+* EXPORTING DATA
+
+Most of the data generated during a VisionEval model run can be exported using [exporter.R](https://github.com/VisionEval/VisionEval-Dev/blob/development/sources/tools/exporter.R) if desired for further analyses. The user can mine and visualize the data using a variety of open source and proprietary tools.  This provides the user with considerable flexibility for creating more detailed statistics than those provided by the program, as inputs to other models (e.g., emissions models, economic impact models) and visualization tools, and compilation of additional performance metrics.
+
+_Add a matrix that maps the outputs to the "influencing variables", so people know what levers to get that outcome, and diagnostics can figure out why expected output did not occur. I've created such a [cheat sheet](https://github.com/VisionEval/VisionEval/wiki/documents/RSPM-TFLmodelVariables_May2017.pdf) for PSU multi-modal model equations (input variables for each equation), but is still too detailed (eg. equations for urban & non-urban and trips & trip length), or maybe keep detailed version for elsewhere, and less detailed version for here.  There is also the Q of how to represent secondary effects,eg. income impacts auto-ownership, which indirectly impacts bike usage. Alternatively could just discuss each topic and influencing factors in text._
+
+* BEST PRACTICES
+
+Considerable work has gone into the design, estimation, and verification of the calculations and the data used for them. Most of the underlying data can be revised or replaced by advanced users, but there are otherwise few user-defined inputs or options. In a sense there are few best practices that typical users will need to consider:
+
++ Staying within the same data series used to build the default datasets is recommended, as it ensures that underlying methods of creating the data are consistent and well-understood. For example, the congestion estimates by metropolitan areas from the [Urban Mobility Report](https://mobility.tamu.edu/umr/) is not only consistently calculated by urban area, but also benefits from a widely accepted methodology refined over two decades of experience.
++ Users not intimately familiar with the underlying modules are encouraged to change on parameter or assumption at a time and to carefully evaluate the effects compared to previous run using the default inputs.
++ It might be tempting to zero out the social costs associated with VOC calculations under the presumption that users do not perceive or pay them. The differences between perceived out-of-pocket and full-cost accounting is important when using behavioral models, but correctly simulating user perceptions are not the point in VisionEval. Rather, an unbiased and objective analysis of future consequences of decisions and trends are desired. Thus, full-cost accounting metrics such as social costs and extra mileage taxes should simply be ignored when ranking alternatives rather than removing them from the simulation, as they are outcomes rather than factors that influence allocations or other modules within the model. 
 
 # 8. Scenarios
 What is a scenario, [what to do with results]
@@ -550,22 +581,47 @@ VEGUI with multiruns
 Best Practices/Use case
 
 # 9. Setup & Validation
+
+Setting up the model includes the steps required to apply the model for a given study. It is somewhat related to validation, both for informing what types of studies that VisionEval are appropriately sensitive to and interpreting the results.
+
+## 9.1 Setup
+
+VisionEval uses a graphical user interface (VEGUI) that is recommended for most users. Through the GUI the user can enter the data required to run model, to include viewing and adjusting default inputs and parameters. The user can also review and visualize the model outputs, to include the performance metrics described in the previous section. The rest of the steps required to run the model in the background are handled by VEGUI. Previous runs can be reviewed in the GUI, to include tutorial examples. References for learning more about VEGUI include:
+
++ A [video tutorial]() explains the layout of the VEGUI and walks the viewer through running and visualizing a simple scenario.
++ A [brief tutorial](https://github.com/visioneval/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) on how to set up and run VERPAT through VEGUI is part of the [VisionEval wiki](https://github.com/visioneval/visioneval/wiki).
+
+An important companion feature of VEGUI is the VEScenarioViewer. The latter allows the user to build, run, and compare multiple scenarios in a graphical environment. The many different available performance measures can be visualized, enabling users to zero in on those with the greatest differences or sensitivity to actions or assumptions coded within each scenario. Further information about the VEScenarioViewer include:
+
++ An [introductory video tutorial]() explains basic VEScenarioViewer functionality and use.
++ A separate [video tutorial]() shows how VEScenarioViewer can be used to compare two different scenarios.
++ The viewers are customized for the VisionEval models they work with but display nearly identical information. A [VERPAT example](https://htmlpreview.github.io/?https://github.com/VisionEval/VisionEval/blob/master/sources/VEScenarioViewer/verpat.html) and [VERSPM example](https://htmlpreview.github.io/?https://github.com/VisionEval/VisionEval/blob/master/sources/VEScenarioViewer/verspm.html) illustrate typical comparisons. 
+
+Advanced users can run VisionEval by creating or modifying R scripts. The user is responsible for entering all inputs. Running VisionEval from scripts provides maximum flexibility in how scenarios are created and tested, capture intermediate outputs, and testing new or modified objects. For example, an advanced user might automatically build scenarios from a control file that varies certain inputs and writes the necessary input files rather than manually coding and running each of them.
+
+## 9.2 Validation
+
+_I would remove the following text, as it duplicates material above:_
+
+```{
 (VETravelPerformance/LoadDefaultRoadDmtValues)
-
-
 
 VETravelPerformance/ [_LoadDefaultRoadDvmtValues_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#91-loaddefaultroaddvmtvalues>) Information is provided on roadway DVMT by state and urbanized areas including heavy truck DVMT per capita by state, heavy truck DVMT per capita by urbanized area, LDV DVMT per capita by urbanized area, and DVMT proportions by urbanized area, vehicle type (LDV, heavy truck, bus), and road class (freeway, arterial, other). The user can either provide their own data as user inputs or can specify a state and urbanized area and the model will use default data. 
 
 VETravelPerformance/ [_Initialize_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#92-initialize-module>)This module processes and checks user inputs used by several modules in the VETravelOPerformance package are valid (many with several valid options, proportions sum to 1), including those used .
 IT IS RUN AUTOMATICALLY BY VISIONEVAL WHEN THE MODEL IS INITIALIZED!
+```
 
-## 8.1 Concepts
+Validation is the assessment of a model's suitability for its intended purpose, often informed by comparisons against information not used in its original development. In traditional transportation planning models the comparison of observed versus modeled link flows is often a key component of validation. VisionEval is a data-driven model in that most of its inputs values are exogenously defined rather than emergent behavior from complex mathematical equations. Its aggregate representation of travel demand dictates that it be validated at the same level, with an emphasis on a wider number of comparisons than many traditional models.
 
-Validation is the assessment of a model's suitability for its intended purpose, often informed by comparisons against information not used in its original development. In traditional transportation planning models the comparison of observed versus modeled link flows is often a key component of validation. [VisionEval is a data-driven model in that most of its inputs values are exogenously defined rather than emergent behavior from complex mathematical equations.] Its aggregate representation of travel demand dictates that it be validated at the same level, with an emphasis on a wider number of comparisons than many traditional models.
+The metric used in validation can range from relatively few, such as per-capita mobility estimates (e.g., VMT and VHT by mode), to a large number of more detailed targets. Examples of the latter include comparisons to external sources (e.g., HPMS data, DMV data), sensitivity tests of key variables, and comparisont to comparable communities. An example of detailed validation criteria [used by the Oregon DOT]() provides examples of these targets. 
+
+```{
+see ODOT's VE-validation_AAMPO_20190614.docx
+```
 
 There are several options for making adjustments in order to calibrate and validate the models. These adjustments vary in difficulty, and the most appropriate approach varies by module. From easiest to most difficult the options for making adjustments are:
 
-[see ODOT's VE-validation_AAMPO_20190614.docx for add'l categories - targets/DMV, sens tests, comparable communities]
 + _Self-calibration:_ Several of the modules are self-calibrating in that they automatically adjust calculations to match input values without intervention by the user.[Selected value should be validated to confirm the calculations are done correctly]
 + _Adjustment of model inputs:_ Some modules allow the user to optionally enter data that can be used to adjust the models to improve their match to observed conditions.
 + _Model estimation data_: Several modules use data specific to the region where the model is deployed, such as household synthesis. Functions within each module generate cross-tabulations required from these data.  PUMS data from Oregon were used to develop the original models, and should be replaced with PUMS data for the modeled area.
@@ -573,7 +629,7 @@ There are several options for making adjustments in order to calibrate and valid
 
 The main validation targets have historically included household income, vehicle ownership, vehicle miles of travel, and fuel consumption. The number of workers and drivers within each geography have recently become more widely used. These statistical comparisons can be made for the modeled area as a whole or for large geographies nested within them (e.g., Azones, Mareas). 
 
-## 8.3 More How
+## 9.3 More How
 Adjustments can be made to specific modules within each package:
 
 Essential...vs. fine tuning
@@ -597,7 +653,7 @@ Essential...vs. fine tuning
     + The user must also provide a regional estimate of heavy truck DVMT (`HvyTrkDvmt`) in the [region_base_year_dvmt.csv]() that is consistent with the urbanized area heavy truck DVMT estimates.
     + The user should check the basis used for estimating commercial service DVMT (`ComSvcDvmtGrowthBasis`) and heavy truck DVMT (`HvyTrkDvmtGrowthBasis`).
 
-## 8.2 Key Considerations
+## 9.4 Key Considerations
 [Great to have this in 1 place! Group by Concept?]
 
 The experience to date suggest that several model inputs and assumptions can be changed to better match observed local patterns and trends:
@@ -616,7 +672,10 @@ The experience to date suggest that several model inputs and assumptions can be 
     + Lower employment rates, especially in certain age groups, should be reflected in [azone_relative_employment.csv]()
     + The reduction in driver licensing rates among young drivers should be accounted for in the [region_hh_driver_adjust_prop.csv]() file
  
+I suggest deleting this part:
+```{}
 ## 8.3 Best practices
 ## 8.2 Definitions -- DELETE???
 [Group last 3 "concepts" policy levers, perf measures, Valication, that don't have def'n, inputs, outputs?]
 There are no definitions that are unique to validation beyond the conceptual considerations noted above. However, the hierarchical nature of [geography in VisionEval](https://github.com/visioneval/visioneval/wiki/VERSPM-Training/VE-RSPM_Inputs_by_Geo.pdf) must be kept in mind, as many of the optional inputs that can used to influence validation outcomes described in the next section are coded at different levels of geography.
+```
