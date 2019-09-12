@@ -4,8 +4,8 @@ VisionEval methods differ from traditional travel models.  This **Concepts Prime
 
 |Topics of Interest |  |  | 
 | ----------- | ----------- | ----------- |
-| **Local policy actions** | [Concepts](#6)| Best Practices |
-| **Performance Metrics** | [Concepts](#7)| Best Practices |
+| **Local policy actions** | [Concepts](#Local_policy_actions)| Best Practices |
+| **Performance Metrics** | [Concepts](#Performance_Metrics)| Best Practices |
 | **Scenarios** | [Concepts](#8)| Best Practices |
 
 **Outline of VERSPM Concepts**
@@ -37,7 +37,7 @@ Each Concept is explored below with details and links to more detail.
 
 ===FUTURE: [add graphics such slide 4 & 12 of [April2019 VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), possibly modified to better match organizational structure above?] 
 
-# Local policy actions
+# Local_policy_actions
 The table below identifies the inputs by category, consistent with [VE-RSPM inputs by geo](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-State_Inputs_by_Geo.pdf). A comparison to [VE-State inputs by geo]() shows that only the LandUse and the BZone inputs signficantly differ from those below. 
 [More inputs]() provides more description of these inputs by concept, and links to the input spec. 
 
@@ -86,7 +86,7 @@ Vehicle, Fuels, & Emissions
 * LDV CommService vehicle mix, %Light Trucks (stock) (Region)
 * Hvy Truck veh mix (stock) (Region)
 
-# Performance Measures
+# Performance_Metrics
 
 Mobility
 * Daily VMT per capita
@@ -116,7 +116,7 @@ Energy
 
 _Specific list of metrics under each category above could correspond to standard CSV/GUI outputs we are working on. ODOT outputs use classification above, like in [RV Strategic Assessment Report](https://www.rvmpo.org/images/studies/2015-strategic-assessment/Strategic_Asessment_Final_Report.pdf)  (Table 2 basic scenarios & appendix Table 3C for selected unidimensional multiruns)._
  
-# 1. Household Synthesis & Land Use
+#1. Household Synthesis & Land Use
 
 One of the strengths of VisionEval is the rich detail on individual households. This allows for household specific policies, travel behavior can respond to specific household costs and attributes, and outputs can be mined for differences by population groups.  The approach of building on a sythesized set of each household borrows from the most recent activity based travel demand models. 
  
