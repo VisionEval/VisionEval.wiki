@@ -21,8 +21,8 @@ Traditional travel models used for planning purposes are applied to estimate out
 | Base Concept |  |  |  |  |
 | ------ | ----------- | ----------- | ----------- | ----------- |
 | **Household Synthesis & Land Use** | [Concepts](#1) | [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION) |
-| **Household Travel (all modes)** | [Concepts](#2) | Definitions | Inputs | Best Practices |
-| **Vehicles, Fuels and emissions (all vehicle groups)** | [Concepts](#3) | Definitions | Inputs | Best Practices |
+| **Household Multi-modal Travel** | [Concepts](#2) | Definitions | Inputs | Best Practices |
+| **Vehicles, Fuels & Emissions** | [Concepts](#3) | Definitions | Inputs | Best Practices |
 
 |Adjustments |  |  | 
 | ----------- | ----------- | ----------- |
@@ -40,22 +40,7 @@ Each Concept is explored below with details and links covering:
 * DEFINITIONS
 * INPUTS
 * HOW 
-* MORE HOW 
-
-====TEMPLATE===
-# 1. Concept 
-Paragraph summary of methods by How Topic and applic (vs. traditional tools? why this is valuable/powerful and integral VE element vs. other tools) and list? of policies addressed.  How to deal with inputs in one concept that are implemented in later concepts.  Identify which concept for border topics (e.g., CarSvc auto own adj in concept #2 or #3?)
-## DEFINITIONS, see [more definitions]()
-  * term (summary list only)
-## INPUTS, see [more inputs]() and [best practices]()
-  * **Input Topic.**  paragraph.[files]
-## HOW more how, [**Tutorials](),or [**TrainingNotes]()
-_Module_. quick summary of steps (packages may split across concepts)
-### **How Topic**
-=====END of TEMPLATE===
-
-[add over-arching methods, eg. sampling approach to identify HHs participating in varous policies, [PAYD example](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#what-the-module-does-19)?]
-
+ 
 # 1. Household Synthesis & Land Use
 
 One of the strengths of VisionEval is the rich detail on individual households. This allows for household specific policies, travel behavior can respond to specific household costs and attributes, and outputs can be mined for differences by population groups.  The approach of building on a sythesized set of each household borrows from the most recent activity based travel demand models. 
@@ -68,45 +53,8 @@ Policies are added that apply to each Bzone and thus to households via their ass
   * [`CarService`]() program availability 
 
 ## DEFINITIONS, see [more definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
-  * [`Age groups`]() (for persons and workers)
-  * [`Lifecycle`]() (aggregated NHTS definition) – used in multi-modal travel module
-  * Annual Household [`Per Capita Income`]()
-  * [`Household Types`]() of : Regular & Non-instutional Group Quarters
-  * [`Dwelling Unit Types`]():  Single family, multi-family, GQ
-  * [`Location Types`]() for Home and Work: [`Metropolitan`](), Town, Rural
-  * [`Built Form 'D' variables`](): Bzone-level attributes of: 
-    * **DENSITY**, **DIVERSITY**, Destination **ACCESSIBILITY**, Pedestrian-oriented network **DESIGN** (input), Distance to **TRANSIT** (input) measures [based on EPA Smart Location Database definitions] 
-  * Urban **[`MIXED USE`]()**. xxx [based on NHTS2001 definition]
-   * [`Worker parking cash-out program`]().xxx
-   * [`Car service`]():  Low and High service, including taxis, car sharing services (e.g. Car-To-Go, Zipcar), and future automated taxi services. 
-   * [`Employment Types`](): Total, Retail, Service
-   * [`Employment Rate`]()
-   * [`Licensure Rate`]()
-   * [`Travel Demand Management`]() Programs. Both home-based Individualized Marketing Programs (IMP) & Work-based Employee Commute Options (ECO) program
-   * [`Short Trip diversion`]()
-   * [`AZone mean income`]()
-   * [`Auto ownership cost`]()
-   * [`Transit service level`]()
-   * [`Parking restrictions`]() & [`Parking Fees`](), including workplace [`parking cash-out-buy-back program`]()
-   * [`Developable land area`]() (unprotected, removing parks and water)
-   * [`Census PUMS`]() public use datasets for the local area
-   * [`2001 National Household Travel Survey`]() public use datasets for the local area
 
 ## INPUTS...[more inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)  [best practices-inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION)  
-  * **Pool of Available Households.** Modelwide, Census PUMS data represents actual households and representative mix of household composition and demographics for your area it is built into the code (must rebuilt VESimHousehold package for local PUMS data, Oregon data is the default, see [instructions to rebuilt packages])
- 
-  * **Population by Age Control Totals.** Azone-level inputs for
-    (1) regular households and (2) group quarters households (can be 0) include population by [`age group`](), average per capita income.[azone_hh_pop_by_age.csv][[azone_gq_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)][azone_per_cap_inc] 
-
-  * **Optional Household adjustments.** (Optional) constraints on regular households include average household size and proportion of single-person households, adjustments to [`licensure rate`]() for driving age persons. [azone_hhsize_targets.csv][region_hh_driver_adjust_prop.csv]
-
-  * **BZone Employment by type.** Inputs for count of [`employment by type`]() in each model year (BZone). (Optional) constraints on aggregated [employment rate`]() for working age persons (Azone). [bzone_employment.csv][azone_relative_employment.csv]
-     
-  * **BZone Dwelling Units.** Bzone-level numbers of [`dwelling units by type`]() in each model year and proportions of each in each [`development type`](). Income quartiles tied to households in dwelling units help VisionEval assign households to a compatible BZone location. [bzone_dwelling_units.csv][bzone_hh_inc_qrtl_prop.csv][bzone_urban-town_du_proportions.csv] 
-
-  * **BZone Land Use.** BZone inputs set the total [`developable land area`](), by [`development type`](), its location (centroid latitude-longitude) for spatially linking to source data, and input assumptions on the built form [`Design 'D'`]().  These inputs can change by model run year. [bzone_unprotected_area.csv][bzone_lat_lon.csv][bzone_network_design.csv] 
-
-  * **Land Use-Household linkages.** VisionEval assigns a BZone to each household's home and to each household worker's work location, with the associated BZone attributes. The VisionEval-calculated [`urban mixed use`]() designation of the BZone can optionally be modified by input targets on the proportion of households assigned that designation in each Bzone  in this process.[bzone_urban-mixed-use_prop.csv]
 
 ## HOW ... more how, [HouseholdsTutorials](https://github.com/gregorbj/VisionEval/blob/master/sources/modules/VESimHouseholds/inst/module_docs/CreateHouseholds.md) or [HouseholdsTrainingNotes](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module)
 
@@ -172,43 +120,19 @@ Travel of various modes by households (vehicle, transit, bike, and walk modes) i
 After adjusting VMT for household' budget limitations [see Concept #5], household VMT is further adjusted for household participation in TDM (home & work-based) and short trip SOV diversion, before calculating household trips for all modes. The household's bike miles are also adjusted to reflect SOV diversion input. 
 
 ## DEFINITIONS, see [more definitions]()
-  * term (summary list only)
-  * Transit D:  Weekday PM Peak Period visits by transit service within 0.25 miles.
-  * Transit Service Modes: Transit Service is characterized by 8 modes. Demand responsive (DR), Vanpool (VP), Buses (standard motor bus MB, Rapid-Commuter RB), Rail (Monorail MG, Streetcar SR, Heavy-Light Rail HR).  
-  * Transit Vehicle Types: van (modes DR, VP), bus (modes MB, RB), and rail (modes MG, SR, HR).
-  * Transit Revenue miles:  In-service revenue miles, as defined by National Transit Database.  VisionEval estimates dead-heading when not in service, which are added to cover all miles when estimating emissions and congestion. 
-  * Transit Bus equivalent-miles: Revenue miles are adjusted to bus-equivalent (i.e. mode MB) miles (e.g. ratio of , to better reflect the service level experienced by a transit rider (i.e., light rail attracts more riders per in-service mile than demand-responsive service)
-
-  * Household DVMT by percentile. In addition to average day (7 days), VisionEval estimates DVMT for each 5% percentile (e.g. 5th percentile, 10th percentile, 15th percentile, etc.) as well as the 99th percentile. This is used to help identify whether an EV vehicle is feasible for this households typical travel
-NOTE: This module estimates household vehicle travel regardless of where is occurs (i.e. outside the model region as well as inside the model region). The calculations of DVMT on roadways within urbanized areas, for the purpose of calculating congestion and its effects, are carried out by the CalculateRoadDvmt module in the VETravelPerformance package. Household vehicle travel includes travel using car services.
-
-SOV diversion] qualifying SOV tours (i.e. round trip tours 20 miles or less in length). allows evaluating the potential for light-weight vehicles (e.g. bicycles, electric bikes, electric scooters) and infrastructure to support their use, in reducing SOV travel.  Bikes represent this diversion in the outputs, but could be other light-weight vehicle modes.  
-
-  * Travel Demand Management program]() participation  - TDM/IMP
-
-  * Household VMT - (auto and car share)
-
-  * Value of Time 
-  * For TDM, Parking, PAYD?, Car Service inputs -- see Concept #1
-
 ## INPUTS, see [more inputs]() and [best practices]()
-
-  * **Transport Supply(metropolitan areas only).**
-Inputs define roadway capacity (lane-miles of arterials and freeways) and transit service levels (annual revenue service miles for each of the 8 transit modes) for the urbanized area portion of each Marea by model run year. A separate Bzone-level input sets neighborhood transit accessibility or [`Transit D`]().  [marea_lane_miles.csv]()[marea_transit_service.csv]()[bzone_transit_service.csv]()
-  * **Alt Modes.**  Use policies for transit, bike and walk modes include: transit service levels and transit accessibility ([`Transit D`]()) [per Transit Supply above]; Goals for the proportion of SOV diversion (20 miles or less round-trip); while walk is dependent upon....[azone_prop_sov_dvmt_diverted.csv] 
-## HOW more how, [Tutorials](),or [TrainingNotes]()
+## MORE HOW, [Tutorials](),or [TrainingNotes]()
 
 ### **Transport Supply (Metropolitan areas only)**
-VEHTransportSupply\ [_Assign Transit Service_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#51-assigntransitservice-module)
+[_Assign Transit Service_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#51-assigntransitservice-module)
 In Metropolitan areas, transit service levels are input.  to the metropolitan area (Marea) and neighborhoods (Bzones). MArea-wide annual revenue-miles (i.e. transit miles in revenue service) by [`8 transit mode types`]() are read from inputs [best practices relies on NTD history]. A bzone-level [`Transit D`]() attribute establishes metropolitan household's access to transit (not yet work access), based on inputs on relative transit accessibility. Using factors derived from the National Transit Database (NTD), input annual [`transit revenue miles`]() of each of the [`8 transit mode`]() are converted to [`bus-equivalent-miles`]() by [`3 transit vehicle types`]() (van, bus, and rail). Computes the relative transit supply, bus-equivalent lane-miles per capita.
 
-VEHTransportSupply\ [_Assign Road Miles_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#52-assignroadmiles-module). Stores input on the numbers of freeway lane-miles and arterial lane-miles by Marea and year. Computes the relative roadway supply, arterial and freeway lane-miles per capita.
-
+[_Assign Road Miles_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#52-assignroadmiles-module). Stores input on the numbers of freeway lane-miles and arterial lane-miles by Marea and year. Computes the relative roadway supply, arterial and freeway lane-miles per capita.
 
 ### **Household Vehicle Travel**
 The actions are performed in this sequence: (1) CalculateHouseholdDvmt with adj (cashout, payd, carSvc)  (2) CalculateVehicleOperatingCost (3) Adjust it to fit within BudgetHouseholdDvmt (4) ApplyDvmtReductions due to TDM/IIMP and SOV diversion. (5) 'CalculateVehicleTrips' and 'CalculateAltModeTrips'. 
 
-VEHouseholdTravel\ [_CalculateHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#71-calculatehouseholddvmt-module>)
+[_CalculateHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#71-calculatehouseholddvmt-module>)
 Household average daily vehicle miles traveled (VMT) is estimated as a function of household characteristics(income, workers, kids, drivers), vehicle ownership, and attributes of the neighborhood (population density) and [`metropolitan area`]() ([`urban mixed-use`](), [`transit service level`](), [`road lane-miles`]()) where the household resides. It also calculates household DVMT percentiles which are used by other modules to calculate whether a household is likely to own an electric vehicle (EV) and to calculate the proportions of plug-in hybrid electric vehicles (PHEV) DVMT powered by electricity. First,  households with no DVMT on the travel day are identified. Then DVMT is estimated for those that travel. Average and DVMT quantiles are estimated to reflect day-to-day variance that helps identify whether an EV vehicle is feasible for this households typical travel. Uses NHTS2001 data (VE2001NHTS package)
 
 VEHouseholdTravel\ [_CalculateVehicleTrips_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#73-calculatevehicletrips-module>)
@@ -238,62 +162,22 @@ The [`powertrain mix`]() of non-household vehicles - car service, commercial ser
 Fuels for each vehicle groups can rely on the package defaults, or use one of two input options.  The user can either provide a composite carbon intensity representing all gallons of fuel used for that vehicle group, or provide fuel mix shares (base fuel mix, biofuel additive share), combined with package default lifecycle (well-to-wheels) carbon intensity for the individual fuels.  The resulting carbon intensity per gallon are applied to gallons generated from VMT and vehicle fuel efficiency assumptions. [Concept #5] adjustments fuel efficiency due to reduced speeds from congestion as well as [`ITS-Operational`]() programs, including [`Speed-Smoothing`], and [`EcoDrive`]() programs.
 
 ## DEFINITIONS, see [More Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)
-*  [`Vehicle Groups`](). VisionEval contains the following vehicle groups.  Light duty vehicles are further split by [`Vehicle Type`]()
-    * Household vehicles, including CarService vehicles are considered light duty (roughly less than XX lbs).  
-    * Commercial Service Vehicles represent local delivery within Metropolitan areas only, and are assumed to be light duty, but may contain some medium duty (roughly up to 26,000 lbs).  
-    * Heavy trucks, represent intercity long-haul freight, and are considered heavy duty (over 26,000 lbs).  
-    * Transit Buses are heavy duty, but transit vans are light duty.
-
-Note: Fuel consumption and emissions from [`car services`]() are calculated in conjunction with household vehicle emissions and are attributed to the household. 
-
-*  [`Vehicle Type`]().  Light duty vehicles consist of a mix of [`Light trucks`]() including pickup trucks, sport utility vehicles, vans, and any other vehicle not classified as a passenger car light truck. All others are [`automobiles`](). User inputs must be consistent with assumptions in default package data, which currrently uses this definition.
-*  [`Vehicle Table`](). One record for each household of working age [or worker?]
-    *  “Owned” for access to vehicles owned or leased by a household, with attributes of [`vehicle type`]() and average vehicle age.
-    * [`Car Service Level`](). Either“LowCarSvc” or “HighCarSvc”, based on coverage in the home Azone, for workers without an owned vehicle.
-* [`time-to-access vehicle`](). Attribute of owned and CarService vehicles, representing the time to.....
-* [`Powertrains`](). Internal combustion engine vehicle ([`ICEV`]()), hybrid electric vehicle ([`HEV`]()), plug-in hybrid electric vehicle ([`PHEV`]()), and battery electric vehicles ([`BEV`]()). 
-
-* [`fuel efficiency`](). Default inputs are in Miles per gallon (MPG) and Miles per kilowatt-hour (MPKWH) (or often more convenient gallons per mile (GPM) and kilowatt-hours per mile (KWHPM)), as well as calculations of Miles per gasoline gallon equivalent (MPGe).Statistics are also kept on the VMT powered by hydrocarbon fuel versus electricity.
-* [`fuel blend`]() proportions (gasoline blended with ethanol, biodiesel blended with diesel, renewable natural gas is blended with natural gas)
-* [`carbon intensity`]() of fuels (grams CO2e per megajoule)
-Note: Energy consumption is calculated in gas gallon equivalents (GGE) or kilowatt hours (KWH) (or both in the case of [`PHEV`]()). Both are converted to equivalent megajoule (MJ) energy values. 
 
 ## INPUTS
 
 ### **Powertrain and Fuel Options by Vehicle Group** 
 
-|Vehicle Group|Vehicle Types|Powertrain Options|Veh Inputs|Fuel Options|Fuel input options|
+|Vehicle Group|Vehicle Types|Powertrain Options|Veh Input Adjustments|Fuel Options|
 |----|--------|-------|----------|----------|----------|
-|Household|automobile, light truck|ICE, HEV, PHEV, EV|(default veh mix), age, %LtTrk|gas/ethanol, diesel/biodiesel, CNG/RNG|default, region composite|
-|Car Service|automobile, light truck|ICE, HEV, EV|veh mix, age (HH veh mix)|gas/ethanol, diesel/biodiesel, CNG/RNG|default, region composite|
-|Commercial Service|automobile, light truck|ICE, HEV, EV|veh mix, age, %LtTrk|gas/ethanol, diesel/biodiesel, CNG/RNG|default, region composite|
-|Heavy Truck|heavy truck|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/LNG|default, region composite|
-|Public Transit|van, bus, rail|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/RNG|default, fuel/biofuel mix, marea or region composite|
+|Household|automobile, light truck|ICE, HEV, PHEV, EV|(default veh mix), age, %LtTrk|
+|Car Service|automobile, light truck|ICE, HEV, EV|veh mix, age (HH %LtTrk)|gas/ethanol, diesel/biodiesel, CNG/RNG|
+|Commercial Service|automobile, light truck|ICE, HEV, EV|veh mix, age, %LtTrk|gas/ethanol, diesel/biodiesel, CNG/RNG|
+|Heavy Truck|heavy truck|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/LNG|
+|Public Transit|van, bus, rail|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/RNG|
 
 [Add conceptual discussion of input options(see [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 32)
 
-**Fuel Input Options**.  
-Three options are available for fuel assumptions. The choices are outlined in the table above and the options described below. User choice of option can vary by [`vehicle group`]() and where applicable, [`vehicle type`]():
-(1) Default package datasets.  These may represent federal or statewide fuel policies that apply to all [`metropolitan areas`]() and all [`vehicle groups`] in the model (e.g., state ethanol regulations, low carbon fuel policies). NAs would be placed in all user input files. 
-(2) Detailed fuel and biofuel inputs. Values for the proportions of [`base fuels types`]() (gasoline, diesel, compressed natural gas), as well as [`fuel blend`]() proportions (gasoline blended with ethanol, biodiesel blended with diesel, renewable natural gas is blended with natural gas). A third assumption specifies the carbon_intenaity of the fuels (input or default). For example Hvy trucks can be set to 95% diesel, 5% natural gas, with diesel having a 5% biodiesel blend. 
-(3) Composite carbon intensity. This option simplifies the process of modeling emissions policies, particularly low carbon fuels policies by bypasses the need to specify fuel types and biofuel blends. Average carbon intensity by [`vehicle group`]() and if applicable, [`vehicle type`]() is specified directly. These inputs, if present and not 'NA', supercede other transit inputs. 
- 
-Note:  Given that transit agencies in different metropolitan areas may have substantially different approaches to using biofuels, transit vehicles have the option of region or metropolitan area specifications for Options (1) and (2).  
-Note: The proportions in option (2) do not represent volumetric proportions (e.g. gallons), they represent energy proportions (e.g. gasoline gallon equivalents) or DVMT proportions.
 Note:  Individual vehicles are modeled for households. Other groups vehicle and fuel attributes apply to VMT.  As a result, PHEVs in all but household vehicles should be split into miles driven in HEVs and miles in EVs.
-
-Specific files for each Vehicle group are noted below: [redundant with table above? split table above into V & F?]
-
-* **Household vehicles and fuels**. Household vehicle characteristics by Azone and model run year, including [`vehicle type`]() shares, average vehicle age by [`vehicle type`]().  (optional) Region-wide composite fuel carbon intensity by [`vehicle type`]. AZone availability of residential electric vehicle charging stations by [`dwelling type'](), by modele run year. [azone_hh_lttrk_prop.csv][azone_hh_veh_mean_age.csv]
-[region_ave_fuel_carbon_intensity.csv] [azone_charging_availability.csv]
-
-* **CarService vehicles and fuels**.  Car service characteristics by Azone and model run year, including cost per mile by [`CarService Level`](), average age of car service vehicles, and limits on households’ [`substitutability`]() by [`vehicle type`]() for owned vehicles. Region-level inputs on [`powertrain`]() mix by model (not sales) year and (optional) region-wide composite fuel carbon intensity. [azone_carsvc_characteristics.csv][region_carsvc_powertrain_prop.csv][region_ave_fuel_carbon_intensity.csv]
-
-* **Transit.** Transit vehicles characteristics by marea and model run year for [`transit vehicle types`]() (van, bus, rail), including [`powertain`]() mix by model (not sales) year and (detailed option)  fuel-biofuel shares.  Alternatively [`metropolitan area`]() or region-wide composite fuel carbon intensity may be input by [`transit vehicle types`]().[marea_transit_powertrain_prop.csv][marea_transit_biofuel_mix.csv][marea_transit_fuel.csv][marea_transit_ave_fuel_carbon_intensity.csv][region_ave_fuel_carbon_intensity.csv]
-
-* **Freight Vehicles & Fuels.** [`Commercial Service`]() vehicle characteristics ([`Metropolitan areas`]() only) by Azone and model run year, including [`vehicle type`]() shares, and average vehicle age by [`vehicle type`](). (optional) Region-wide composite fuel carbon intensity by [`vehicle type`](). Heavy Truck vehicle characteristics are region-level, including [`powertain`]() mix and composite fuel carbon intensity by model (not sales) year.[region_comsvc_powertrain_prop.csv][region_comsvc_lttrk_prop.csv][region_comsvc_veh_mean_age.csv][region_ave_fuel_carbon_intensity.csv] [region_hvytrk_powertrain_prop.csv]
-
-* **Electric Carbon Intensity.** Electricity [`carbon intensity`]() by AZone and model run year. [azone_electricity_carbon_intensity.csv]
 
 
 ## HOW and [More How-Tutorials](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#6-vehouseholdvehicles-package)
@@ -333,18 +217,8 @@ How non-HH vehicles are added to enable congestion model (need full VMT vs. lane
 Capacity is adjusted by Fwy-Art ITS policies (other than speed smoothing). Congestion model iterates to balance generalized cost btwn Fwy & Arterials (initial plit is provide in set-up inputs, HH able to move more than other vehicles). Speeds used to adjust MPG (varies by powertrain).  MPG are further adjusted by efficiency measures -- [`ecodrive`] & [`speed-smoothing`] operational programs. 
 
 ## DEFINITIONS, see [more definitions]()
- * [`road class`]() (freeway, arterial, other)
- * [`urbanized area`]() -- define as used in CalculateRoadDvmt modulexxx
- * [`growth basis`]() -- define, and give options
- * [`road class`]()
 
 ## INPUTS, see [more inputs]() and [best practices]()
-* **ITS/Operational Policies.** Proportion of DVMT by [road class]() affected by pre-set ITS-Operation policies on Freeways (xxx) and Arterials (xxx). While pre-set policies have built in effectiveness based on PSU research (refxxx),"other ops" provides flexibility for future user-defined freeway and arterial operations program coverage and  effectiveness. [marea_operations_deployment.csv][other_ops_effectiveness.csv]
-
-* **Congestion Fees.** [marea_congestion_charges.csv]
-* **EcoDrive Programs.**
-* **Set-up Files.** Baseyear DVMT, both urban and state LDV, HvyTruck (default via state/UzaLookup or input) and growth basis for HvyTrk (population or income) and CommService DVMT (population, income, or household DVMT), share of LDV, HyTrk, Bus DVMT on urban roads by [road class]() [region_base_year_dvmt.csv][marea_base_year_dvmt.csv][marea_dvmt_split_by_road_class.csv]
- 
 
 ## HOW more how, [Tutorials](),or [TrainingNotes]()
 VETravelPerformance/ [_LoadDefaultRoadDvmtValues_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#91-loaddefaultroaddvmtvalues>) Information is provided on roadway DVMT by state and urbanized areas including heavy truck DVMT per capita by state, heavy truck DVMT per capita by urbanized area, LDV DVMT per capita by urbanized area, and DVMT proportions by urbanized area, vehicle type (LDV, heavy truck, bus), and road class (freeway, arterial, other). The user can either provide their own data as user inputs or can specify a state and urbanized area and the model will use default data. 
@@ -366,28 +240,8 @@ Two adjustments are made in response to household budgets.
 Additionally, in order to respond to pricing policies and energy costs, VisionEval imposes a budget limitation. Household VMT is constrained such that annual [`vehicle operating costs`]() must stay below a maximum share of annual household income, or budget limit.  A household-specific average annual vehicle operating costs is first calculated, including [`out-of-pocket per mile costs`]() for each household owned and Car Service vehicles used by the household, as well as time-equivalent cost ([`input access times`](), estimates of VMT  at congested speeds, and [`value-of-time`]() input). Vehicle operating costs determine the proportional split of DVMT among household vehicles. Out-of-pocket costs include the energy, [`Maintnance, Rxxx, Tires`], [`road use taxes`]() (including [`EV surcharge`]() and optional calculation of [`fee to fully recover road costs`]()), work/non-work [`parking`](), [`PAYD insurance`](), input share of [`carbon`]() and other [`social costs`](), as well as [`CarService fees`]() by the household. [redundant definition?]
 
 ## DEFINITIONS, see [more definitions]()
-  * **Vehicle Operating Cost.** Vehicle operating costs include Out-of-pocket costs (used in household budget model) including....While composite operating costs add time-equivalent cost of travel: Fuel (energy), Veh operations (Maintenance, tires and repairs, Pay-as-you-drive insurance mileage fee), per mile fees (Gas and Road use taxes, Pollution taxes (e.g. carbon tax)), Parking charges, and car service fees. Some new terms include:
-  * **Access Time.** average amount of time spent on each end of the vehicle trip (owned or Car Service) to get from the origin to the vehicle and from the vehicle to the destination
-    * **Social Costs**, including Cost of Carbon and other social costs. Input identifies portion paid by drivers.
-    * **Electric Vehicle surcharge**. Equivalent fuel tax paid per mile for vehicles that don't purchase fuel. Input identifies portion of EV [or PH/EV?] vehicle miles subject to the fee.
-
-  * **Vehicle ownership costs.** Includes financing, depreciation, insurance--unless in PAYD program, annual registration fees, residential parking fees.
-
-  * **Car Service substitution probability**. Average likelihood that an owner would substitute car services for a household vehicle (separate values by [`Vehicle Type`]().  For example, if the user assumes that only a quarter of light truck owners would substitute car services for owning a light truck (e.g. because car services wouldn't enable them to use their light truck as they intend, such as towing a trailer), then the light truck substitution probability would be 0.25.
-
-  * **Passenger car equivalent (PCE)** for heavy trucks. PCE indicates the number of light-duty vehicles a heavy truck is equivalent to in calculating road capacity.
 
 ## INPUTS, see [more inputs]() and [best practices]()
-  * **Household Budget.**  US BLS CES data is used to estimate the maximum proportion of income the household is willing to pay for vehicle operations. The proportion varies with income.
-  * **Road Infrastructure Costs.**  For estimating the VMT fee to fully recover road costs, inputs specify road unit costs ($/light-duty VMT or $/lane-mile) for freeway and arterial operation, preservation, modernization, and other. [`Passenger Care Equivalent (PCE)`]() input is used in optional mileage fee for full road cost recovery [[and congestion model?]] [region_road_cost.csv]
-
-  * **Per Mile Vehicle Costs.**  paragraph.....
-[azone_vehicle_access_times.csv][azone_fuel_power_cost.csv][azone_veh_use_taxes.csv][region_prop_externalities_paid.csv]
-[Optional region_co2e_costs.csv]
-
-  * **Vehicle Ownership costs.** Azone inputs by year includes annual vehicle fees (flat fee and/or tax on vehicle value), and PAYD participation rates, residential parking limitations, that are combined with model-estimated ownership costs (financing, depreciation, insurance)  [azone_hh_veh_own_taxes.csv] [azone_payd_insurance_prop.csv]+ Concept#1[Payd][res pkg]
-
-  * **CarService**.  ..... substitution probability. Concept#1[carSvc inputs]
 
 ## HOW more how, [**Tutorials](),or [**TrainingNotes]()
 
@@ -422,96 +276,51 @@ Optionally, an additional mileage fee ($/mile) on household travel is calculated
 [_BudgetHouseholdDvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#98-budgethouseholddvmt-module>).  
 Household DVMT is adjusted to keep within the household's vehicle operating cost budget. The maximum proportion of income the household is willing to pay for vehicle operations is estimated based CES data, where the proportions vary with income. The household's DMVT is then reduced as needed to keep annual vehicle operating cost within that share of the household's annual income. Annual vehicle operating costs include the household's DVMT times their own [`per mile vehicle costs`](), adding credits for selected annual payments (annual work parking fee if in a [`work parking cash-out program`](), annual vehicle insurance if in a [`PAYD insurance program`](), and annual auto ownership costs if [`car service program`]() reduced auto ownership). The module relies on aggregate survey data from the U.S. Bureau of Labor Statistics (BLS) Consumer Expenditure Survey (CES) for years 2003-2015.
 
-
 # 6. Local policy actions
-My idea here is to describe all policy action inputs in one place.  Perhaps this is a separate page that organizes the inputs much like [filesummary XLS](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) or [inputs by geo](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-State_Inputs_by_Geo.pdf), that then further links to input details? 
+The table below identifies the inputs by category, consistent with [VE-RSPM inputs by geo](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-State_Inputs_by_Geo.pdf). A comparison to [VE-State inputs by geo]() shows that only the LandUse and the BZone inputs signficantly differ from those below. 
 
-## **Road Supply and Intelligent Transportation Systems**
-Roadway supply is a predictor for household travel, regional congestion, and used as an indicator for auto ownership. Congestion levels and associated speed reductions are calculated considering the traffic loads and inputs regarding the deployment of traffic operations programs. Operational strategies that smooth out traffic flow using ramp metering, incident response, traffic signal timing, and access management tools. Smoother, more consistent traffic flow results in reduced congestion and emissions as stop/start and idling time goes down. These policies maximize investment in the existing transportation system. 
-* Lane Miles: Overall Freeway  & Arterial Lane Mile inputs by year represent system capacity that are compared with household VMT along with and VMT by other vehicle groups.  
-* ITS-Operations Policies:  
-  * Freeway Incident Response
-  * Freeway Ramp Metering
-  * Freeway Active Traffic Management
-  * Arterial Access Management
-  * Arterial Signal Coordination
-  * Arterial Signal Optimization
-
-## **Transportation Options**
-Bicycle and light vehicle utilization is represented as the share of single occupancy vehicle trips that are diverted to active modes. Households are identified as participating in a car‐sharing program (with adjustments to auto ownership), based on the characteristics of the household and the extent of available car‐sharing programs. Households and workers are designated as participating in a number of TDM (transportation demand management) programs based on program deployment and household characteristics.
-
-## **SOV Trips Diverted to Bicycles**
-In the model, bicycle promotion is represented as the level of diversion of single occupancy vehicle (SOV) trips to light vehicles, including bicycles, electric bicycles, scooters, segways, and other light vehicles that may occur in the future. The Oregon Household Activity Survey provided a baseline mode diversion to light vehicles for trips less than 20 miles. 
-Workplace TDM 
-* Workplace Transportation Demand Management (TDM) is modeled as the percentage of employees covered by TDM programs 
-Home-based TDM
-* Home-based Individualized Marketing Program (IMP) is modeled as the percentage of households covered by IMP programs.
-
-## **Car Sharing**
-Car sharing, a membership-based system of short-term automobile rental, is also tested as a demand management strategy. Car sharing services provide benefits of a private vehicle, but without the costs associated with ownership, such as traditional auto loans, maintenance, and insurance costs. Access to car share vehicles, whether peer-to-peer or company-owned, can encourage households to reduce the number of vehicles owned. This reduced auto ownership can lower household transportation costs significantly. Car sharing also provides additional transportation options and mobility benefits for households that do not own a car.
-
-* Transportation Network Vehicle Deployment
-* CarService Service Attributes & Fees
-Note:  A low level of TNC indicates a taxi like level of service, a high level indicates an on-demand level of service that would allow more people to forego owning a personal auto.
-
-
-## **Transit Service**
-Public Transportation access provides vital transportation connections, helps to alleviate congestion, and can reduce reliance on personal automobiles. Revenue miles includes all modes reported in the National Transit Database. Transit Vehicle types include Van, Bus, Rail.
-* Transit Revenue Service
-Transit is modeled by the revenue service miles in the region and reflects the different types of transit service; bus, Bus Rapid Transit, Light Rail, and demand response. Higher levels of transit service allow households to own less vehicles, reduce dependence on the automobile, lowering pollution and household transportation costs
-* Transit Vehicle Powertrain
-Internal Combustion Engine (ICE), Hybrid Electric, Electric Vehicle
-* Transit Fuel Mix
-Diesel, gas, compressed natural gas, biodiesel, ethanol
-
-## **Parking**
-The cost of parking can influence household VMT. How much each household pays for parking is based on inputs on the proportions of employees and non‐work trips that pay for parking, and parking rates.
-* Average Parking Rate
-Parking fees are community-led actions averaged across the MPO area. 
-* Worker Parking
-This measures the percent of workers who pay for parking at their place of work. Workers who must pay for parking at their place of employment have more incentive to switch to a non-auto mode of transportation for their work trips.
-* Cash-Out Parking
-Cash-out-buy-back programs are generally offered by employers that own employee parking lots or Transportation Management Associations (TMAs). They shift the burden of costly parking from the employer to the employee. The employee is paid for the parking space and can opt to use it to pay for continued use of the parking space or pocket the money and use multi-modal transportation options. Such programs impact travel behavior, reduce the demand for parking and are most effective when coupled with multi-modal transportation incentives.
-* Residential Parking
-This measures the average amount of parking for each household in the region, by single-family, multi-family, and group quarters. Limited parking availability is a disincentive to owning multiple automobiles.
+=========FUTURE:  My idea here is to describe all policy action inputs in one place. Do we need a next layer down wiki page? Also check that this matches "Categories" of [filesummary XLS](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) 
  
-## **Pricing** 
-Household travel costs are influential on the amount of travel. They are calculated from the amounts of miles driven combined with fuel/electricity consumed, fuel and operating costs, fuel taxes and fees, PAYD insurance, and other external costs. Gas taxes, annual vehicle fees, OreGo and additional VMT fees are used to recover the capital and maintenance cost of roads.  Carbon pricing and congestion charges are used to reduce or recover indirect social costs of travel. The STS-Vision assume fees recover 100% road and social costs.
-* State & Local Gas Tax
-* State & Annual Vehicle Fees
-* Congestion Charge
-* Pay As You Drive Insurance
-PAYD insurance charges insurance rates and fees based on the number of miles driven rather than a flat annual rate. 
-Vehicle Miles Traveled Fee
-* A VMT fee is a fee charges roadway users per each mile of vehicle travel to cover road building, operations, and maintenance costs. Such a fee would move towards full-cost pricing and are some of the most effective policies related to travel behavior as it would price how much individuals drive regardless of vehicle or fuel type. A VMT fee has the potential to replace the gas tax.
+|Geo|Category|Input Description|
+|------|------------|-------------|
+|Azone|Demographics|Population by age (HH & non-institutional Group Quarters)|
+|Azone|Demographics|Average Household size, %1-person households|
+|Azone|Demographics|Licensure drivers rate (optional)|
+|Azone|Demographics|Average Per Capita Income|
+|Bzone|LandUse|Employment by type (Total, Retail, Service)|
+|Bzone|LandUse|Dwelling Units by type (SF, MF);|
+|Bzone|LandUse|Income Quartiles (for allocating households to DUs)|
+|Bzone|LandUse|Share of households in Mixed Use areas (optional)|
+|Bzone|LandUse|Other Acres, Built Form Ds (Design & Transit)|
+|Marea|Actions|Road lane-miles (freeways, arterials)|
+|Marea|Actions|Transit Service (service miles by transit mode)|
+|Marea|Actions|Operations (Ramp metering, Incident response,|
+|Marea|Actions|ITS speed smoothing (Freeway ATM, Art Signal optimization)|
+|Marea|Actions|%VMT covered by Drivers in Eco-Drive programs|
+|Azone|Actions|Car Service costs, substitutability & access time|
+|Azone|Actions|Charging infrastructure (residential and workplace)|
+|Azone|Actions|SOV Diversion (bike, personal electrics, etc.)|
+|Region|Pricing|Carbon Pricing (social cost recovery)|
+|Marea|Pricing|Congestion Fees|
+|Azone|Pricing|PAYD insurance participation|
+|Azone|Pricing|Fuel & electricity costs|
+|Azone|Pricing|Road Cost Recovery – Registration Fee, gas taxes, VMT fee|
+|Azone|V&F|Electricity Carbon Intensity|
+|Region|V&F (optional)|Hvy Truck veh mix (stock)|
+|Region|V&F (optional)|LDV CarService , veh mix (stock)|
+|Region|V&F (optional)|LDV CommService vehicle mix, %Light Trucks (stock)|
+|Region|V&F (optional)|Fuel Carbon Intensity (composites by vehicle group)|
+|Marea|V&F (optional)|Transit vehicles & fuels mix|
+|Azone|V&F (optional)|LDV-HH Vehicle Age average|
+|Azone|V&F (optional)|LDV-HH % Light Trucks (stock)|
+|Azone|V&F (optional)||
 
-## **Vehicles and Fuels**
-The attributes of the vehicles , including fuel type and fuel efficiency, have a significant impact on  emissions levels, vehicles ownership rates, and vehicle miles traveled. The drivetrains of passenger vehicles could change significantly in the next 20 years. Assumptions about the future vehicle fleet, fuels, and technology can result in significant changes in air quality, fuel consumption, and household costs. 
-* EV Charging Availability
-* Local Electric Carbon Intensity
-* Light Duty Commercial Vehicles
-* Local CNG/RNG
-* Light Duty Household Vehicles
-  Sale Year Mix- Auto & Light Truck
-  Sale Year Mix MPG- Auto & Light Truck
-
-## **Land Use**
-Unlike pricing, vehicles, and technology considerations, local governments exert a strong influence over the design of communities, including the amount of mixed-use development and the provision of transportation options. Due to the synergistic effects of these inputs, land use, housing type, parking pricing, light vehicle/bicycling promotion, and transit service are bundled into the community design category. By increasing densities, encouraging transit ridership and alternative modes and dis-incentivizing auto trips by increasing parking fees, these inputs, in combination, are especially effective towards reducing emissions. 
-
-## **External Factors**
-* Household Growth Rate
-External socio-demographic factors such as population growth, household size, and income growth directly impact mobility, livability, and air quality. As a household-based model, assumptions of how these variables change over time act as the foundation of the model. Although the future is uncertain, the MPO greenhouse gas target rule and the Statewide Transportation Strategy specify our best estimate for these inputs in 2010. Testing differing levels of these variables demonstrates the resiliency of adopted plans to an uncertain future. Forecast fuel price, another uncertain external factor, is discussed with state-led pricing options.
-* Population Demographics
-Demographics have a large impact on housing and travel demand. The sensitivity tests evaluated alternative population growth and alternative household size assumptions. 
-In the adopted plans scenario, the future household size is held constant at 2010 levels. Although most studies show reductions in household size, a realistic value is unclear. Instead, sensitivity tests include a lower household size. 
-* Household Income
-Travel typically increases with higher incomes, reflecting more consumption and more recreation/vacation activities. Income growth is tested as average annual per capita income growth, beyond the growth that is expected to occur with inflation. 
-* Pattern of Growth
-The adopted plans scenario uses the Comprehensive Plan allocation of population forecasts reflected in the RTP. Alternate scenarios can reflect higher or lower population growth in the existing pattern, or redistribute the growth pattern in the region. 
+[More inputs]() provides more description of these inputs by concept, and links to the input spec. 
 
 
 # 7. Performance Metrics
 
+=====FUTURE:  RICK to provide top-level version for this page.  Detail will go on a "more" page and/or into Concepts above or their "more" pages. 
 VisionEval generates a large set of performance metrics at varying summary levels. Several pre-defined metrics are compiled for mobility, economic, land use, environmental, and energy categories in each model run. They can be tabulated for individual scenarios or compared to other scenarios, as well as visualized using VEGUI. 
 
 The assumptions, data, and calculations required to compile the metrics are quite complex, and a substantially amount of the VisionEval inputs and code are devoted to this task. Default values have been compiled from a variety of sources, enabling the user to begin using VisionEval without acquiring the domain knowledge that would enable them to build the input data themselves. The assumptions and inputs can be modified by advanced users, as all of the parameters are specified as input data. It is planned that several different databases will be contributed by users and vetted by the VisionEval community, enabling a variety of different futures to be simulated.  
