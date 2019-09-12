@@ -35,13 +35,13 @@ Traditional travel models used for planning purposes are applied to estimate out
 
 Each Concept is explored below with details and links to more detail.
 
-[[FUTURE: [add graphics such slide 4 & 12 of [April2019 VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), possibly modified to better match organizational structure above?] ]]
+==FUTURE: [add graphics such slide 4 & 12 of [April2019 VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), possibly modified to better match organizational structure above?] 
 
 # Local Policy Actions
 The table below identifies the inputs by category, consistent with [VE-RSPM inputs by geo](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-State_Inputs_by_Geo.pdf). A comparison to [VE-State inputs by geo]() shows that only the LandUse and the BZone inputs signficantly differ from those below. 
 [More inputs]() provides more description of these inputs by concept, and links to the input spec. 
 
-[[FUTURE:  My idea here is to describe all policy action inputs in one place. Do we need a next layer down wiki page? Also check that this matches "Categories" of [filesummary XLS](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) ]]
+==FUTURE:  My idea here is to describe all policy action inputs in one place. Do we need a next layer down wiki page? Also check that this matches "Categories" of [filesummary XLS](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) 
  
 **Category - Input Description (geo)**
 
@@ -256,7 +256,7 @@ The table below summarizes the vehicle and fuel options available within VisionE
 |Heavy Truck VMT|heavy truck|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/LNG|
 |Public Transit VMT|van, bus, rail|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/RNG|
 
-[[FUTURE [Add conceptual discussion of input options(see [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 32)]]
+==FUTURE [Add conceptual discussion of input options(see [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 32)
 
 Note:  Individual vehicles are modeled for households, based on sales year default datasets and age of the owned vehicle. Other groups' vehicle and fuel attributes apply to VMT in the scenario modeled year.  As a result, PHEVs don't exist other than household vehicles, instead PHEVs are represented as miles driven in HEVs and miles in EVs.
 
@@ -294,7 +294,7 @@ Assigns vehicle ages to each household vehicle and [`Car Service`]() vehicle use
 
 
 # 4. Congestion  
-[[FUTURE TARA Add conceptual discussion of congestion model & associated figure ([VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 33)]]
+==FUTURE TARA Add conceptual discussion of congestion model & associated figure ([VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 33)
 
 Combine to get full VMT vs. lane-miles capacity.
 Capacity is adjusted by Fwy-Art ITS policies (other than speed smoothing). Congestion model iterates to balance generalized cost btwn Fwy & Arterials (initial split is provide in set-up inputs, HH able to move more than other vehicles). Speeds used to adjust MPG (varies by powertrain).  
@@ -367,7 +367,7 @@ Household DVMT is adjusted to keep within the household's vehicle operating cost
 
 
 [[========DELETE BELOW HERE]]
-[[FUTURE:  RICK to provide top-level version for Perf measures to update above.  Detail will go on a "more" page and/or into Concepts above or their "more" pages. Set-up, Processing & Validation topics will be a separate page possibly linked to "Getting Started"]]
+==FUTURE:  RICK to provide top-level version for Perf measures to update above.  Detail will go on a "more" page and/or into Concepts above or their "more" pages. Set-up, Processing & Validation topics will be a separate page possibly linked to "Getting Started"
 
 # 7. Performance Metrics
 VisionEval generates a large set of performance metrics at varying summary levels. Several pre-defined metrics are compiled for mobility, economic, land use, environmental, and energy categories in each model run. They can be tabulated for individual scenarios or compared to other scenarios, as well as visualized using VEGUI. 
