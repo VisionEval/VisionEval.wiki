@@ -16,7 +16,7 @@ VisionEval is typically set up to run many scenarios that explore [a broad set o
 
 Traditional travel models used for planning purposes are applied to estimate outcomes under a small number of alternate input scenarios that vary either land use (socioeconomic data) or characteristics of the transportation network (alignment, land configuration, tolls, etc.). In these models, the response to the changed inputs is estimated based on parameters typically derived from household surveys and other related data sources: that is, the behavior in the model is presumed to be what we see today. Even though such models are often behaviorally complex (e.g. activity-based models), the effort required to assess many alternative scenarios is often prohibitive, and because such models are built using complex estimation procedures rooted in detailed data about existing behavior, it can be technically difficult or impossible to reliably encode 
 
-[VisionEval is one of the few models that provides vehicle detail enabling the estimation of GHG.  It also is unique in providing budget feedbacks on travel.  It's simulation of individual households enables it to assess policies that are a challenge to traditional models. It's quick runtime is in part due to the lack of a specific network, instead dealing with congestion and ITS-operaions policies in a more aggregate manner.] 
+[VisionEval is one of the few models that provides vehicle detail enabling the estimation of GHG.  It also is unique in providing budget feedbacks on travel.  It's simulation of individual households enables it to assess policies that are a challenge to traditional models. It's quick runtime is in part due to the lack of a specific network, instead dealing with congestion and ITS-operations policies in a more aggregate manner.] 
 
 | Base Concept |  |  |  |  |
 | ------ | ----------- | ----------- | ----------- | ----------- |
@@ -137,6 +137,8 @@ Policies are added that apply to each Bzone and thus to households via their ass
   * [`Travel Demand Management`]() programs (home and work-based)
   * [`CarService`]() program availability 
 
+The following sections describe each module that contributes to this concept.
+
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
 [inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis), [best practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION), 
@@ -203,6 +205,8 @@ Travel of various modes by households (vehicle, transit, bike, and walk modes) i
 
 After adjusting VMT for household' budget limitations [see Concept #5], household VMT is further adjusted for household participation in TDM (home & work-based) and short trip SOV diversion, before calculating household trips for all modes. The household's bike miles are also adjusted to reflect SOV diversion input. 
 
+The following sections describe each module that contributes to this concept.
+
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
 [inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis), [best practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION), [Tutorials](),or [TrainingNotes]()
@@ -245,19 +249,22 @@ The [`powertrain mix`]() of non-household vehicles - car service, commercial ser
 
 Fuels for each vehicle groups can rely on the package defaults, or use one of two input options.  The user can either provide a composite carbon intensity representing all gallons of fuel used for that vehicle group, or provide fuel mix shares (base fuel mix, biofuel additive share), combined with package default lifecycle (well-to-wheels) carbon intensity for the individual fuels.  The resulting carbon intensity per gallon are applied to gallons generated from VMT and vehicle fuel efficiency assumptions. [Concept #5] adjustments fuel efficiency due to reduced speeds from congestion as well as [`ITS-Operational`]() programs, including [`Speed-Smoothing`], and [`EcoDrive`]() programs.
 
+The table below summarizes the vehicle and fuel options available within VisionEval.
 ### **Powertrain and Fuels - Available Options by Vehicle Group** 
 
 |Vehicle Group|Vehicle Types|Powertrain Options|Veh Input Adjustments|Fuel Options|
-|----|--------|-------|----------|----------|----------|
-|Household|automobile, light truck|ICE, HEV, PHEV, EV|(default veh mix), age, %LtTrk|
-|Car Service|automobile, light truck|ICE, HEV, EV|veh mix, age (HH %LtTrk)|gas/ethanol, diesel/biodiesel, CNG/RNG|
-|Commercial Service|automobile, light truck|ICE, HEV, EV|veh mix, age, %LtTrk|gas/ethanol, diesel/biodiesel, CNG/RNG|
-|Heavy Truck|heavy truck|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/LNG|
-|Public Transit|van, bus, rail|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/RNG|
+|-----------|--------|---------------------|----------|----------|
+|Household Vehicles|automobile, light truck|ICE, HEV, EV, PHEV|(default veh mix), age, %LtTrk|gas/ethanol, diesel/biodiesel, CNG/RNG|
+|Car Service VMT|automobile, light truck|ICE, HEV, EV|veh mix, age (HH %LtTrk)|gas/ethanol, diesel/biodiesel, CNG/RNG|
+|Commercial Service VMT|automobile, light truck|ICE, HEV, EV|veh mix, age, %LtTrk|gas/ethanol, diesel/biodiesel, CNG/RNG|
+|Heavy Truck VMT|heavy truck|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/LNG|
+|Public Transit VMT|van, bus, rail|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/RNG|
 
 [Add conceptual discussion of input options(see [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 32)
 
 Note:  Individual vehicles are modeled for households. Other groups vehicle and fuel attributes apply to VMT.  As a result, PHEVs in all but household vehicles should be split into miles driven in HEVs and miles in EVs.
+
+The following sections describe each module that contributes to this concept.
 
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
@@ -298,6 +305,8 @@ Add conceptual discussion of congestion model & associated figure ([VE Training 
 How non-HH vehicles are added to enable congestion model (need full VMT vs. lane-miles capacity). Added in simpler way (on-road "stock" veh mix in 5 yr increments vs. LDV-HH veh built from sales mix and HH attributes, eg. age, income) 
 Capacity is adjusted by Fwy-Art ITS policies (other than speed smoothing). Congestion model iterates to balance generalized cost btwn Fwy & Arterials (initial plit is provide in set-up inputs, HH able to move more than other vehicles). Speeds used to adjust MPG (varies by powertrain).  MPG are further adjusted by efficiency measures -- [`ecodrive`] & [`speed-smoothing`] operational programs. 
 
+The following sections describe each module that contributes to this concept.
+
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
 [inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis), [best practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION), 
@@ -323,6 +332,8 @@ Two adjustments are made in response to household budgets.
 [`Auto ownership costs`]() are calculated and an adjustment is made to the number of household owned autos if the costs are less than switching to a 'High' level [`Car Service`](), where available (subject to input limits on [`Car Service substitutability`]()). [`Vehicle ownership costs`]() include [`financing, depreciation, insurance`]() (unless in [`PAYD program`]()), [`annual registration fees`](), and [`residential parking fees`]().[redundant definition?]
 
 Additionally, in order to respond to pricing policies and energy costs, VisionEval imposes a budget limitation. Household VMT is constrained such that annual [`vehicle operating costs`]() must stay below a maximum share of annual household income, or budget limit.  A household-specific average annual vehicle operating costs is first calculated, including [`out-of-pocket per mile costs`]() for each household owned and Car Service vehicles used by the household, as well as time-equivalent cost ([`input access times`](), estimates of VMT  at congested speeds, and [`value-of-time`]() input). Vehicle operating costs determine the proportional split of DVMT among household vehicles. Out-of-pocket costs include the energy, [`Maintnance, Rxxx, Tires`], [`road use taxes`]() (including [`EV surcharge`]() and optional calculation of [`fee to fully recover road costs`]()), work/non-work [`parking`](), [`PAYD insurance`](), input share of [`carbon`]() and other [`social costs`](), as well as [`CarService fees`]() by the household. [redundant definition?]
+
+The following sections describe each module that contributes to this concept.
 
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
