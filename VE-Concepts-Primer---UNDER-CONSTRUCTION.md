@@ -4,9 +4,9 @@ VisionEval methods differ from traditional travel models.  This **Concepts Prime
 
 |Topics of Interest |  |  | 
 | ----------- | ----------- | ----------- |
-| **Local policy actions** | [Concepts](#Local_policy_actions)| Best Practices |
-| **Performance Metrics** | [Concepts](#Performance_Metrics)| Best Practices |
-| **Scenarios** | [Concepts](#8)| Best Practices |
+| **Local policy actions** | [Concepts](#Local-Policy-Actions)| Best Practices |
+| **Performance Metrics** | [Concepts](#Performance-Metrics)| Best Practices |
+| **Scenarios** | [Concepts](#Scenarios)| Best Practices |
 
 **Outline of VERSPM Concepts**
 
@@ -20,30 +20,30 @@ Traditional travel models used for planning purposes are applied to estimate out
 
 | Base Concept |  |  |  |  |
 | ------ | ----------- | ----------- | ----------- | ----------- |
-| **Household Synthesis & Land Use** | [Concepts](#1) | [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION) |
-| **Household Multi-modal Travel** | [Concepts](#2) | Definitions | Inputs | Best Practices |
-| **Vehicles, Fuels & Emissions** | [Concepts](#3) | Definitions | Inputs | Best Practices |
+| **Household Synthesis & Land Use** | [Concepts](#1-household-synthesis--land-use) | [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION) |
+| **Household Multi-modal Travel** | [Concepts](#2-household-multi-modal-travel) | Definitions | Inputs | Best Practices |
+| **Vehicles, Fuels & Emissions** | [Concepts](#3-vehicles--fuels--emissions) | Definitions | Inputs | Best Practices |
 
 |Adjustments |  |  | 
 | ----------- | ----------- | ----------- |
-| **Congestion** | [Concepts](#4) | Definitions | Inputs | Best Practices |
-| **Household Costs & Budgets** | [Concepts](#5) | Definitions | Inputs | Best Practices |
+| **Congestion** | [Concepts](#4-congestion) | Definitions | Inputs | Best Practices |
+| **Household Costs & Budgets** | [Concepts](#5-household-costs--budgets) | Definitions | Inputs | Best Practices |
 
 | |  |  | 
 | ----------- | ----------- | ----------- |
-| **Processing & Validation** | [Concepts](#9) | Best Practices |
+| **Processing & Validation** | [Concepts](#9-Setup--Validation) | Best Practices |
 
 Each Concept is explored below with details and links to more detail.
 
 ===FUTURE: [add graphics such slide 4 & 12 of [April2019 VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), possibly modified to better match organizational structure above?] 
 
-# Local_policy_actions
+# Local Policy Actions
 The table below identifies the inputs by category, consistent with [VE-RSPM inputs by geo](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-State_Inputs_by_Geo.pdf). A comparison to [VE-State inputs by geo]() shows that only the LandUse and the BZone inputs signficantly differ from those below. 
 [More inputs]() provides more description of these inputs by concept, and links to the input spec. 
 
 =========FUTURE:  My idea here is to describe all policy action inputs in one place. Do we need a next layer down wiki page? Also check that this matches "Categories" of [filesummary XLS](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) 
  
-Category - Input Description (geo)
+**Category - Input Description (geo)**
 
 Demographics (Azone)
 * Population by age (HH & non-institutional Group Quarters)
@@ -63,7 +63,7 @@ Actions
 * Road lane-miles (freeways, arterials) (Marea)
 * Transit Service (service miles by transit mode) (Marea)
 * Car Service costs, substitutability & access time (Azone)
-* SOV Diversion (bike, personal electrics, etc.) (Azone)
+* Short Trips SOV Diversion (bike, personal electrics, etc.) (Azone)
 * ITS-Operations (Ramp metering, Incident response, (Marea)
 * ITS-Speed smoothing (Freeway ATM, Art Signal optimization) (Marea)
 * VMT covered by Drivers in Eco-Drive programs (Marea)
@@ -86,7 +86,10 @@ Vehicle, Fuels, & Emissions
 * LDV CommService vehicle mix, %Light Trucks (stock) (Region)
 * Hvy Truck veh mix (stock) (Region)
 
-# Performance_Metrics
+# Performance Metrics
+The following table summarizes a set of VE-RSPM standard output metrics summarized at the region level. 
+
+**Topic Area - Standard VE output metric**
 
 Mobility
 * Daily VMT per capita
@@ -115,8 +118,15 @@ Energy
 * Annual external social costs per households (total/% paid)
 
 _Specific list of metrics under each category above could correspond to standard CSV/GUI outputs we are working on. ODOT outputs use classification above, like in [RV Strategic Assessment Report](https://www.rvmpo.org/images/studies/2015-strategic-assessment/Strategic_Asessment_Final_Report.pdf)  (Table 2 basic scenarios & appendix Table 3C for selected unidimensional multiruns)._
+
+# Scenarios
+What is a scenario, [what to do with results]
+spin-off from reference scenario(s)
+one dimensional vs. multi (household synthesis run in all runs), 
+VEGUI with multiruns
+link to Best Practices/Use case
  
-#1. Household Synthesis & Land Use
+# 1. Household Synthesis & Land Use
 
 One of the strengths of VisionEval is the rich detail on individual households. This allows for household specific policies, travel behavior can respond to specific household costs and attributes, and outputs can be mined for differences by population groups.  The approach of building on a sythesized set of each household borrows from the most recent activity based travel demand models. 
  
@@ -186,7 +196,7 @@ CAUTION:  The model assumes high-caliber TDM programs are in place that produce 
 [_AssignCarSvcAvailability Module_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#48-assigncarsvcavailability-module>). [`Car service level`]() is assigned to each household based on the input car service coverage for where the household resides (Bzone). High Car Service availability can have an impact on [`auto ownership costs`]() (which affects number of autos owned by the household), and [`auto operating cost`]() (which is subject to household's budget limitation on VMT).
 
 
-# 2. Household Travel (all modes) 
+# 2. Household Multi-modal Travel 
 (VEHouseholdTravel, VETravelPerformance-budget), HH VMT estim+trips, alt mode trips/diversion, TDM/IMP methods? 
 How household travel trips/trip lengths are generated.  How various pricing policies impact HH VMT & CarSvc. Adjustment for TDM/IMP and SOV diversion.
 
@@ -415,13 +425,6 @@ Considerable work has gone into the design, estimation, and verification of the 
 + Staying within the same data series used to build the default datasets is recommended, as it ensures that underlying methods of creating the data are consistent and well-understood. For example, the congestion estimates by metropolitan areas from the [Urban Mobility Report](https://mobility.tamu.edu/umr/) is not only consistently calculated by urban area, but also benefits from a widely accepted methodology refined over two decades of experience.
 + Users not intimately familiar with the underlying modules are encouraged to change on parameter or assumption at a time and to carefully evaluate the effects compared to previous run using the default inputs.
 + It might be tempting to zero out the social costs associated with VOC calculations under the presumption that users do not perceive or pay them. The differences between perceived out-of-pocket and full-cost accounting is important when using behavioral models, but correctly simulating user perceptions are not the point in VisionEval. Rather, an unbiased and objective analysis of future consequences of decisions and trends are desired. Thus, full-cost accounting metrics such as social costs and extra mileage taxes should simply be ignored when ranking alternatives rather than removing them from the simulation, as they are outcomes rather than factors that influence allocations or other modules within the model. 
-
-# 8. Scenarios
-What is a scenario, [what to do with results]
-spin-off from reference scenario(s)
-one dimensional vs. multi (household synthsis run in all runs), 
-VEGUI with multiruns
-Best Practices/Use case
 
 # 9. Setup & Validation
 
