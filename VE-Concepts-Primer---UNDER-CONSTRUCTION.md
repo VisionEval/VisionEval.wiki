@@ -269,16 +269,17 @@ Note: Energy consumption is calculated in gas gallon equivalents (GGE) or kilowa
 
 ## INPUTS
 
-### **Powertrain Options** ============== NEEDS MORE WORK
+### **Powertrain and Fuel Options by Vehicle Group** 
 
-|Vehicle Group|Vehicle Types|Powertrain Options|Fuel input options|
-|----|--------|-------|----------|
-|Household  |automobile, light truck| ICE, HEV, PHEV, EV| default, fuel/biofuel mix, region composite|
-|Car Service  |automobile, light truck|  ICE, HEV, PHEV, EV| default, fuel/biofuel mix, region composite|
-|Commercial Service  |automobile, light truck|  ICE, HEV, PHEV, EV| default, fuel/biofuel mix, region composite|
-|Heavy Truck  |heavy truck|  ICE, HEV, PHEV, EV| default, fuel/biofuel mix, region composite|
-|Public Transit  |van, bus, rail|  ICE, HEV, PHEV, EV| default, fuel/biofuel mix, region composite|
- [Add conceptual discussion of input options(see [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 32): major vehicle groups (LDnd additional Vehicle Access records are added to reach the household’s number of workers. Each Vehicle record is populated with household ID and geography fields (azone, marea) and time-to-access vehicle attributes. Each VehicleAccess record is either “own” or (worker without a vehicle) assigned access to a Low or High Car Service, depending upon coverage in the household’s home Azone.
+|Vehicle Group|Vehicle Types|Powertrain Options|Veh Inputs|Fuel Options|Fuel input options|
+|----|--------|-------|----------|----------|----------|
+|Household|automobile, light truck|ICE, HEV, PHEV, EV|age, %LtTrk|gas/ethanol, diesel/biodiesel, CNG/RNG|default, region composite|
+|Car Service|automobile, light truck|ICE, HEV, EV|veh mix, age|gas/ethanol, diesel/biodiesel, CNG/RNG|default, region composite|
+|Commercial Service|automobile, light truck|ICE, HEV, EV|veh mix, age, %LtTrk|gas/ethanol, diesel/biodiesel, CNG/RNG|default, region composite|
+|Heavy Truck|heavy truck|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/LNG|veh mix,|default, region composite|
+|Public Transit  |van, bus, rail|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/RNG|default, fuel/biofuel mix, marea or region composite|
+ [Add conceptual discussion of input options(see [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 32): major vehicle groups (LDnd additional Vehicle Access records are added to reach the household’s number of workers. Each Vehicle record is populated with household ID and geography fields (azone, marea) and time-to-access vehicle attributes. Each VehicleTable record is either “own” or (worker without a vehicle) assigned access to a Low or High Car Service, depending upon coverage in the household’s home Azone.
+Note:  Households get individual vehicles, other groups vehicle and fuel attributes apply to VMT.  As a result, PHEVs in all but household should be split into miles in HEVs and miles in EVs.
 
 
 ### **Fuel Options**
@@ -300,8 +301,6 @@ Note: The proportions in option (2) do not represent volumetric proportions (e.g
 * **Freight Vehicles & Fuels.** [`Commercial Service`]() vehicle characteristics ([`Metropolitan areas`]() only) by Azone and model run year, including [`vehicle type`]() shares, and average vehicle age by [`vehicle type`](). (optional) Region-wide composite fuel carbon intensity by [`vehicle type`](). Heavy Truck vehicle characteristics are region-level, including [`powertain`]() mix and composite fuel carbon intensity by model (not sales) year.[region_comsvc_powertrain_prop.csv][region_comsvc_lttrk_prop.csv][region_comsvc_veh_mean_age.csv][region_ave_fuel_carbon_intensity.csv] [region_hvytrk_powertrain_prop.csv]
 
 * **Electric Carbon Intensity.** Electricity [`carbon intensity`]() by AZone and model run year. [azone_electricity_carbon_intensity.csv]
-
-
 
 ## HOW and [More How-Tutorials](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#6-vehouseholdvehicles-package)
 
