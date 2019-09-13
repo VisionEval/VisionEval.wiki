@@ -1,53 +1,35 @@
-This page summarizes the inputs by concept [this should include links to example input .csv files, such as this for [azone_hh_pop_by_age.csv](https://github.com/VisionEval/VisionEval/blob/master/sources/models/VERSPM/Test1/inputs/azone_hh_pop_by_age.csv)] 
+==FUTURE:  DAN fix section HYPER LINKS? TARA REORG (weave in/move/delete extra on bottom?).
+Add links to example input .csv files, such as this for [azone_hh_pop_by_age.csv](https://github.com/VisionEval/VisionEval/blob/master/sources/models/VERSPM/Test1/inputs/azone_hh_pop_by_age.csv)
 
-A set of sample inputs for VERSPM can be found [here](https://github.com/VisionEval/VisionEval/tree/master/sources/models/VERSPM/Test1/inputs/).  Definitions can be found [here](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION).
+# VisionEval Inputs
+This page summarizes VisionEval inputs by Concept, noting the general types of information that needs to be developed and for what dimensions.  It also includes links to further documentation of the specific input files for VE-RSPM. 
 
-**Definitions used by VisionEval, organized by the following VERPSM Concepts**
- * [Household Synthesis](#1)
- * [Vehicles & Fuels](#2)
- * [Congestion, freight, and emissions](#3)
- * [Household Travel, Costs, & Budgets](#4)
- * [Local policy actions](#5)
- * [Setup & Validation](#6)
+This page organizes VisionEval Input summaries by the following VE Concepts:
+ * [Household Synthesis & Land Use](inputs-1-household-synthesis--land-use)
+ * [Household Multi-modal Travel](inputs-2-household-multi--modal-travel)
+ * [Vehicles, Fuels & Emissions](#3)
+ * [Congestion](#4)
+ * [Household Costs & Budgets](#5)
 
-# 1. Inputs -- Household Synthesis
-[repeat intro from Concepts page]VisionEval takes statewide population inputs, assembles them into households with demographic attributes, and allocates them to input BZone-level dwelling units. Separately BZones are attributed with employment and land use attributes (location type, built form ‘D’ values, mixed use, .  Household members are identified as workers and drivers and number of household vehicles are estimated. Each home and work location is tied to a specific BZone and its associated attributes.
+FOR MORE INFORMATION:  [VE Concepts](https://github.com/VisionEval/VisionEval/wiki/VE-Concepts-Primer---UNDER-CONSTRUCTION), [VE-RSPM full input set](https://github.com/VisionEval/VisionEval/tree/master/sources/models/VERSPM/Test1/inputs/), [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION). [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION)
 
-## Household Attributes
-  * PUMS data (rebuild in VESimHousehold package); Oregon default data
-  * Azone level forecast number of persons by 6 age groups 
-    * for regular households [[azone_hh_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)]
-    * for group quarters households (can be 0)[[azone_gq_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)]
-  * Azone-level forecast of average per capita income for regular & non-institutional group quarters households [filename]
-  * Optional constraints on regular households (else assume PUMS value?) [filename]
-    * Azone level forecast of average household size for regular households 
-    * Azone level forecast of proportion of regular households that are single-person households 
-## Land Use Attributes
-  * bzone_unprotected_area.csv file lists the Urban area, Town area, and Rural area in each Bzone that is developable by model run year. Land that is developable excludes large water bodies and areas that are protected from being developed (e.g. park land).
-  * bzone_network_design.csv file tabulates pedestrian-oriented intersections per square mile by Bzone and model run year. Pedestrian-oriented intersections are intersections having four or more legs of low-speed roads (<= 30 MPH) which permit pedestrian travel and other pedestrian paths.
-  * BZone level employment  identifies the number of total jobs, retail jobs, and service jobs by Bzone and model run year.[bzone_employment.csv]
-  * (Optional) constraints on employment. employment rate by age and Azone relative to the employment rate for the model  [azone_relative_employment.csv]
-  * numbers of single-family dwelling units, multifamily dwelling units, and group quarters units by Bzone and model run year.[ bzone_dwelling_units.csv]
-  * Costliness of housing.  distribution of households by Azone income quartile by Bzone and model run year.[bzone_hh_inc_qrtl_prop.csv]
-  * bzone_lat_lon.csv file lists the latitudes and longitudes of the centroids of each Bzone.
+# Inputs: 1. Household Synthesis & Land Use
+* **Pool of Available Households.** Modelwide, Census PUMS data represents actual households and representative mix of household composition and demographics for your area it is built into the code (must rebuilt VESimHousehold package for local PUMS data, Oregon data is the default, see [instructions to rebuilt packages])
+ 
+* **Population by Age Control Totals.** Azone-level inputs for
+(1) regular households and (2) group quarters households (can be 0) include population by [`age group`](), average per capita income.[azone_hh_pop_by_age.csv][[azone_gq_pop_by_age.csv](https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Modules_and_Outputs.md/#createhouseholds)][azone_per_cap_inc] 
 
-## Land Use-Household linkages
-  * bzone_urban-town_du_proportions.csv file lists the proportions for single-family, multifamily, and group quarters dwelling units in each Bzone in each model run year that are in Urban locations, and the proportions that are in Townlocations.
-  * bzone_urban-mixed-use_prop.csv file allows users to establish targets for the proportion of households in each Bzone that are located in urban mixed use neighborhoods. If the value NA is entered, the model will calculate the proportion .
+* **Optional Household adjustments.** (Optional) constraints on regular households include average household size and proportion of single-person households, adjustments to [`licensure rate`]() for driving age persons. [azone_hhsize_targets.csv][region_hh_driver_adjust_prop.csv]
 
-## Policy Levers
-* bzone_parking.csv file identifies for each Bzone and model run year
-  * Average number of free parking spaces per single-family dwelling
-  * Average number of free parking spaces per multifamily dwelling unit
-  * Average number of free parking spaces per group quarters resident
-  * Proportion of workers working in the Bzone who pay for parking
-  * Proportion of workers paying for parking who are part of a cash-out program
-  * Average daily cost for long-term parking
-* bzone_carsvc_availability.csv file identifies the level of car service (high or low) by Bzone and model run year.
-* bzone_travel_demand_mgt.csv file identifies by Bzone and model run year the proportion of workers working in the Bzone who participate in a strong employee commute options program and the proportion of households residing the the Bzone who participate 
+* **BZone Employment by type.** Inputs for count of [`employment by type`]() in each model year (BZone). (Optional) constraints on aggregated [employment rate`]() for working age persons (Azone). [bzone_employment.csv][azone_relative_employment.csv]
+     
+* **BZone Dwelling Units.** Bzone-level numbers of [`dwelling units by type`]() in each model year and proportions of each in each [`development type`](). Income quartiles tied to households in dwelling units help VisionEval assign households to a compatible BZone location. [bzone_dwelling_units.csv][bzone_hh_inc_qrtl_prop.csv][bzone_urban-town_du_proportions.csv] 
 
-Table below identifies the inputs used in this concept. 
+* **BZone Land Use.** BZone inputs set the total [`developable land area`](), by [`development type`](), its location (centroid latitude-longitude) for spatially linking to source data, and input assumptions on the built form [`Design 'D'`]().  These inputs can change by model run year. [bzone_unprotected_area.csv][bzone_lat_lon.csv][bzone_network_design.csv] 
 
+* **Land Use-Household linkages.** VisionEval assigns a BZone to each household's home and to each household worker's work location, with the associated BZone attributes. The VisionEval-calculated [`urban mixed use`]() designation of the BZone can optionally be modified by input targets on the proportion of households assigned that designation in each Bzone  in this process.[bzone_urban-mixed-use_prop.csv]
+
+========delete below???
 [from [filesummary.xls](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) -- what columns to keep?]
 [should include links to actual csv input files eg. [azone_hh_pop_by_age.csv](https://github.com/VisionEval/VisionEval/blob/master/sources/models/VERSPM/Test1/inputs/azone_hh_pop_by_age.csv)]
 
@@ -65,32 +47,77 @@ Table below identifies the inputs used in this concept.
 |VELandUse/AssignLocTypes|land use|bzone_urban-town_du_proportions.csv|Share of Bzone Dwelling units (SF, MF, GQ) within urban and town location types by year  (town unlikely to be used in Oregon MPO applications of VE-RSPM)|
 |VELandUse/Calculate4DMeasures|land use|bzone_network_design.csv|Design D (D3bpo4, pedestrian-oriented network measure as defined by EPA Smart Location Database) by year by Bzone|
 |VELandUse/Calculate4DMeasures|land use|bzone_unprotected_area.csv|Land Area (water and large protected lands removed) by location type (Urban, Town, Rural) by year by Bzone|
-|VELandUse /LocateEmployment|land use|bzone_lat_lon.csv	Bzone Centroid Latitute/Longitude by year by Bzone|
+|VELandUse /LocateEmployment|land use|bzone_lat_lon.csv  Bzone Centroid Latitute/Longitude by year by Bzone|
 |VELandUse/CalculateUrbanMixMeasure|land use|bzone_urban-mixed-use_prop.csv|(optional) Share of HHs in Urban Mixed Use Neighborhoods by Year and Bzone [NHTS Claritas Urban Mixed Use definition]|
 
-# 4. Household Travel & Budgets Inputs 
-  * bzone_transit_service.csv: Input within metropolitan areas, that defines the neighborhood (Bzone) transit accessibility and service frequency, or [Transit D](). CAUTION: Needs to be consistent with overall marea_transit_service.csv. 
-  * marea_transit_service.csv file identifies the annual revenue service miles for each of the 8 transit modes listed above by Marea and model run year.
-  * marea_lane_miles.csv file identifies the lane-miles of freeways and lane-miles of arterials in the urbanized area portion of each Marea by model run year.
+========delete above???
 
-# 5. Inputs -- Pricing [Add table like in ODOT UG, maybe better in best practices?]
-Pricing is one of the most effective and market-based policy in reducing vehicle miles travelled, promoting healthy active modes, and reducing energy use and emissions.  In VE the following pricing types combine to make up the travel costs faced by households relative to household budget:
-  * **Energy Costs to run vehicles and associated variable use taxes**; This includes fuel and/or electricity costs, gas taxes, mileage (i.e. VMT) taxes, congestion taxes (typically only implemented in the statewide version), carbon taxes, pay-as-you-drive (PAYD) insurance, and parking pricing.
-Per Mile Fees (Gas, VMT, Carbon in 2005$)(DEFAULT)
-Several per mile fees combine to make up the roadway travel costs faced by households in RSPM.  As discussed above they are typically default values used consistently across the state for each modeled year.  They reside in the costs.csv file, as shown in Table 4 and 5.
-    * Fuel & Electricity Costs – Cost for fuel and or electricity to run vehicles.  This is defined as the average cost of gasoline fuels excluding taxes in dollars per gasoline equivalent gallon. 
-    * Gas Tax – Taxes on gasoline (in dollars per gallon)
-    * VMT Fee– Road user fee collected from all vehicles per mile travelled (in dollars per vehicle mile)
+# Inputs: 2. Household Multi-modal Travel
+* **Transport Supply(metropolitan areas only).**
+Inputs define roadway capacity (lane-miles of arterials and freeways) and transit service levels (annual revenue service miles for each of the 8 transit modes) for the urbanized area portion of each Marea by model run year. A separate Bzone-level input sets neighborhood transit accessibility or [`Transit D`]().  [marea_lane_miles.csv]()[marea_transit_service.csv]()[bzone_transit_service.csv]()
+* **Alt Modes.**  Use policies for transit, bike and walk modes include: transit service levels and transit accessibility ([`Transit D`]()) [per Transit Supply above]; Goals for the proportion of SOV diversion (20 miles or less round-trip); while walk is dependent upon....[azone_prop_sov_dvmt_diverted.csv] 
 
-  * **Congestion Charges** – The fee collected to manage congestion, by charging a higher price during congested periods, and thereby reducing demand and freeing capacity for higher value users such a freight movement. Separate price schemes can be set by year to be imposed only during severe or extreme congestion (in 2005 dollars per vehicle mile, where imposed (congestion_charges.csv)
-  
-  * **Other costs of vehicle ownership and use that the household pays directly**; This includes vehicle depreciation, vehicle maintenance, tires, finance charges, insurance, and registration. These costs primarily affect vehicle ownership, including CarService substitution with indirect impacts on VMT.  
-  * **External costs** that are paid for by society as a result of the household's vehicle travel; This includes social and environmental costs that accrue to society but are not typically paid for by vehicle users. These costs include air pollution, climate change, energy security, safety, noise, and other resource impacts(e.g., water pollution). Social costs are calculated on a per VMT, per gallon, or per metric ton of CO2 basis so that they can be added to other taxes for scenarios in which it is assumed that some or all of these external costs will be paid by drivers.
-  * **Road system costs**; This includes costs for roadway expansion, other modernization projects, preservation, operations, maintenance and administration. These costs were developed for the STS to compare with total vehicle use taxes (e.g. gas, mileage, congestion) to determine whether sufficient revenues were generated to cover costs.
-  * **Parking pricing** is a trip-based cost, commonly paid for at one or both ends of a trip, and sometimes paid for on a monthly basis. The standard practice for handling parking pricing in urban travel demand models is to include it in the trip costs for auto travel. GreenSTEP handles parking pricing in a more general way within a household budget framework, where overall travel costs impact a household’s daily VMT. Two types of parking costs are addressed in the model - parking costs at places of employment and parking costs at other places. Daily parking costs are calculated for each household and added in with other variable costs.  This includes fees for parking at workplace (including cash-out policies) and for non-work trips.
-  * **Pay-as-you-drive (PAYD) insurance** is automobile insurance that is paid strictly on a mileage traveled basis, rather than on a lump-sum periodic basis. On average, PAYD insurance does not change the amount that households pay for insurance. However, since the cost of PAYD to the motorist varies with the number of miles driven, there is an incentive to reduce travel to save money. It has been estimated that a PAYD insurance rate of 4 to 6 cents per mile, could reduce VMT from light vehicles by about 3.8%.  In RSPM the estimated effect of PAYD insurance will depend on what other travel costs are being paid as well, influencing the VMT estimated based on travel costs relative to the household budget. RSPM requires input on the proportion of households in the full Metropolitan area buying car insurance using PAYD (payd.csv).  A cost of 5 cents per mile (2005$) of PAYD insurance is used, a default value estimated through literature review and testing (payd.csv),
 
-# 5. Inputs -- Local policy actions
+
+# Inputs 3. Vehicles, Fuels and Emissions
+### **Powertrain and Fuel Options by Vehicle Group** 
+
+|Vehicle Group|Vehicle Types|Powertrain Options|Veh Inputs|Fuel Options|Fuel input options|
+|----|--------|-------|----------|----------|----------|
+|Household|automobile, light truck|ICE, HEV, PHEV, EV|(default veh mix), age, %LtTrk|gas/ethanol, diesel/biodiesel, CNG/RNG|default, region composite|
+|Car Service|automobile, light truck|ICE, HEV, EV|veh mix, age (HH veh mix)|gas/ethanol, diesel/biodiesel, CNG/RNG|default, region composite|
+|Commercial Service|automobile, light truck|ICE, HEV, EV|veh mix, age, %LtTrk|gas/ethanol, diesel/biodiesel, CNG/RNG|default, region composite|
+|Heavy Truck|heavy truck|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/LNG|default, region composite|
+|Public Transit|van, bus, rail|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/RNG|default, fuel/biofuel mix, marea or region composite|
+
+[Add conceptual discussion of input options(see [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 32)
+
+**Fuel Input Options**.  
+Three options are available for fuel assumptions. The choices are outlined in the table above and the options described below. User choice of option can vary by [`vehicle group`]() and where applicable, [`vehicle type`]():
+(1) Default package datasets.  These may represent federal or statewide fuel policies that apply to all [`metropolitan areas`]() and all [`vehicle groups`] in the model (e.g., state ethanol regulations, low carbon fuel policies). NAs would be placed in all user input files. 
+(2) Detailed fuel and biofuel inputs. Values for the proportions of [`base fuels types`]() (gasoline, diesel, compressed natural gas), as well as [`fuel blend`]() proportions (gasoline blended with ethanol, biodiesel blended with diesel, renewable natural gas is blended with natural gas). A third assumption specifies the carbon_intenaity of the fuels (input or default). For example Hvy trucks can be set to 95% diesel, 5% natural gas, with diesel having a 5% biodiesel blend. 
+(3) Composite carbon intensity. This option simplifies the process of modeling emissions policies, particularly low carbon fuels policies by bypasses the need to specify fuel types and biofuel blends. Average carbon intensity by [`vehicle group`]() and if applicable, [`vehicle type`]() is specified directly. These inputs, if present and not 'NA', supercede other transit inputs. 
+ 
+Note:  Given that transit agencies in different metropolitan areas may have substantially different approaches to using biofuels, transit vehicles have the option of region or metropolitan area specifications for Options (1) and (2).  
+Note: The proportions in option (2) do not represent volumetric proportions (e.g. gallons), they represent energy proportions (e.g. gasoline gallon equivalents) or DVMT proportions.
+Note:  Individual vehicles are modeled for households. Other groups vehicle and fuel attributes apply to VMT.  As a result, PHEVs in all but household vehicles should be split into miles driven in HEVs and miles in EVs.
+
+Specific files for each Vehicle group are noted below: [redundant with table above? split table above into V & F?]
+
+* **Household vehicles and fuels**. Household vehicle characteristics by Azone and model run year, including [`vehicle type`]() shares, average vehicle age by [`vehicle type`]().  (optional) Region-wide composite fuel carbon intensity by [`vehicle type`]. AZone availability of residential electric vehicle charging stations by [`dwelling type'](), by modele run year. [azone_hh_lttrk_prop.csv][azone_hh_veh_mean_age.csv]
+[region_ave_fuel_carbon_intensity.csv] [azone_charging_availability.csv]
+
+* **CarService vehicles and fuels**.  Car service characteristics by Azone and model run year, including cost per mile by [`CarService Level`](), average age of car service vehicles, and limits on households’ [`substitutability`]() by [`vehicle type`]() for owned vehicles. Region-level inputs on [`powertrain`]() mix by model (not sales) year and (optional) region-wide composite fuel carbon intensity. [azone_carsvc_characteristics.csv][region_carsvc_powertrain_prop.csv][region_ave_fuel_carbon_intensity.csv]
+
+* **Transit.** Transit vehicles characteristics by marea and model run year for [`transit vehicle types`]() (van, bus, rail), including [`powertain`]() mix by model (not sales) year and (detailed option)  fuel-biofuel shares.  Alternatively [`metropolitan area`]() or region-wide composite fuel carbon intensity may be input by [`transit vehicle types`]().[marea_transit_powertrain_prop.csv][marea_transit_biofuel_mix.csv][marea_transit_fuel.csv][marea_transit_ave_fuel_carbon_intensity.csv][region_ave_fuel_carbon_intensity.csv]
+
+* **Freight Vehicles & Fuels.** [`Commercial Service`]() vehicle characteristics ([`Metropolitan areas`]() only) by Azone and model run year, including [`vehicle type`]() shares, and average vehicle age by [`vehicle type`](). (optional) Region-wide composite fuel carbon intensity by [`vehicle type`](). Heavy Truck vehicle characteristics are region-level, including [`powertain`]() mix and composite fuel carbon intensity by model (not sales) year.[region_comsvc_powertrain_prop.csv][region_comsvc_lttrk_prop.csv][region_comsvc_veh_mean_age.csv][region_ave_fuel_carbon_intensity.csv] [region_hvytrk_powertrain_prop.csv]
+
+* **Electric Carbon Intensity.** Electricity [`carbon intensity`]() by AZone and model run year. [azone_electricity_carbon_intensity.csv]
+
+# Inputs: 4. Congestion
+* **ITS/Operational Policies.** Proportion of DVMT by [road class]() affected by pre-set ITS-Operation policies on Freeways (xxx) and Arterials (xxx). While pre-set policies have built in effectiveness based on PSU research (refxxx),"other ops" provides flexibility for future user-defined freeway and arterial operations program coverage and  effectiveness. [marea_operations_deployment.csv][other_ops_effectiveness.csv]
+
+* **Congestion Fees.** [marea_congestion_charges.csv]
+* **EcoDrive Programs.**
+* **Set-up Files.** Baseyear DVMT, both urban and state LDV, HvyTruck (default via state/UzaLookup or input) and growth basis for HvyTrk (population or income) and CommService DVMT (population, income, or household DVMT), share of LDV, HyTrk, Bus DVMT on urban roads by [road class]() [region_base_year_dvmt.csv][marea_base_year_dvmt.csv][marea_dvmt_split_by_road_class.csv]* 
+
+
+# Inputs: 5. Household Costs & Budgets
+* **Household Budget.**  US BLS CES data is used to estimate the maximum proportion of income the household is willing to pay for vehicle operations. The proportion varies with income.
+* **Road Infrastructure Costs.**  For estimating the VMT fee to fully recover road costs, inputs specify road unit costs ($/light-duty VMT or $/lane-mile) for freeway and arterial operation, preservation, modernization, and other. [`Passenger Care Equivalent (PCE)`]() input is used in optional mileage fee for full road cost recovery [[and congestion model?]] [region_road_cost.csv]
+
+* **Per Mile Vehicle Costs.**  paragraph.....
+[azone_vehicle_access_times.csv][azone_fuel_power_cost.csv][azone_veh_use_taxes.csv][region_prop_externalities_paid.csv]
+[Optional region_co2e_costs.csv]
+
+* **Vehicle Ownership costs.** Azone inputs by year includes annual vehicle fees (flat fee and/or tax on vehicle value), and PAYD participation rates, residential parking limitations, that are combined with model-estimated ownership costs (financing, depreciation, insurance)  [azone_hh_veh_own_taxes.csv] [azone_payd_insurance_prop.csv]+ Concept#1[Payd][res pkg]
+
+* **CarService**.  ..... substitution probability. Concept#1[carSvc inputs]
+
+===========KEEP THIS?
+
+# Inputs -- Local policy actions
 ITS/Operations programs
 
 ITS impact is modeled within RSPM, through speed reductions from basic and enhanced traffic operations, and active management of speed smoothing operational programs. Average speed on roadways in RSPM, is calculated as a function of congestion level and the type and amount of deployment of traffic operations programs. An average speed is associated with each roadway functional class (freeway or arterial) and congestion level. Those speeds are modified depending on the cumulative effect of user-specified deployment of the following traffic operations programs:
@@ -137,10 +164,10 @@ The key local contribution to these inputs is the bus electric/fuels inputs; alt
 Vehicle age, fuel economy, and congestion 
 
 Several input files specify vehicle attributes and fuel economy for autos, light trucks, heavy truck, and transit vehicles.  Four vehicle powertrain types are modeled : 
-•	ICE - Internal Combustion Engines  having no electrical assist; 
-•	HEV - Hybrid-Electric Vehicles  where all motive power is generated on-board; 
-•	PHEV - Plug-in Hybrid Electric Vehicles where some motive power comes from charging an on-board battery from external power supplies; 
-•	EV - Electric Vehicles where all motive power comes from charging an on-board battery from external power supplies. 
+•  ICE - Internal Combustion Engines  having no electrical assist; 
+•  HEV - Hybrid-Electric Vehicles  where all motive power is generated on-board; 
+•  PHEV - Plug-in Hybrid Electric Vehicles where some motive power comes from charging an on-board battery from external power supplies; 
+•  EV - Electric Vehicles where all motive power comes from charging an on-board battery from external power supplies. 
 
 Household owned vehicles -- sales mix; %LtTrks & veh age from household and the regional trends for its area.  These combine with sales mix (powertain mix). Each Powertrain in each year has an associated fuel efficiency and power efficiency assumptions for PHEVs (MPG for PHEVs in charge-sustaining mode). For EVs and PHEVs, battery range is specified.  
 All other vehicles -- skip sales and jump directly to the mix of vehicles on the road in the modeled year, adjusted by inputs. 
@@ -167,7 +194,7 @@ Electric Emissions Rate (Co2e lbs/ kwhr) of electricity consumed
 Since electricity generation varies across the state, a local input to the model is the average cost and GHG emission rates of the local area.  The average cost of electricity per kilowatt hour (kWh) in dollars across the metropolitan study area is included in the file costs.csv, while the emissions rate (in average pounds of CO2 equivalents generated per kilowatt hour of electricity consumed by the end user) by district and forecast year is found in a separate input file (power_co2.csv).  Statewide default values for these inputs are available, if no local source is obtained.
 
 
-## 4 Household Travel, Costs, & Budgets
+## 5 Household Costs & Budgets
 * azone_vehicle_access_times.csv file contains user inputs regarding the average access times for owned vehicles and car service vehicles by Azone and model run year. Access time includes the time to get from the origin to the vehicle (or in the case of taxi or TNC, the time for the vehicle to get to the traveler) and the time to get from the vehicle to the destination (including time to park the vehicle). The input fields are:
   * OwnedVehAccessTime: Average amount of time in minutes required for access to and egress from a household-owned vehicle for a trip.
   * HighCarSvcAccessTime: Average amount of time in minutes required for access to and egress from a high service level car service for a trip.
@@ -195,4 +222,4 @@ Since electricity generation varies across the state, a local input to the model
   * RoadOtherCost: Average other road cost (e.g. administration, planning, project development, safety) per light-duty vehicle mile traveled (dollars per vehicle mile).
   * FwyLnMiCost: Average cost to build one freeway lane-mile (dollars per lane-mile).
   * ArtLnMiCost: Average cost to build one arterial lane-mile (dollars per lane-mile).
-  * HvyTrkPCE: Passenger car equivalent (PCE) for heavy trucks. PCE indicates the number of light-duty vehicles a heavy truck is equivalent to in calculating road capacity.
+  * HvyTrkPCE: Passenger car equivalent (PCE) for heavy trucks. PCE indicates the number of light-duty vehicles a heavy truck is equivalent to in calculating road capacity.* 
