@@ -13,10 +13,10 @@ This page organizes VisionEval Definitions by the following VE Concepts:
 Other useful information:  A conceptual discussion of VisionEval is [here](). 
 
 # VisionEval Geography
-Region (modelwide) 
-MArea (Metropolitan area)
-Azones (optional)(group of Bzones, often counties or cities)
-Bzones (often census tracts or block group size, group of travel model TAZs)
+- Region (modelwide) 
+- MArea (Metropolitan area)
+- Azones (optional)(group of Bzones, often counties or cities)
+- Bzones (often census tracts or block group size, group of travel model TAZs)
 
 
 # DEFINITIONS: 1. Household Synthesis & Land Use
