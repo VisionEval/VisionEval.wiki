@@ -20,6 +20,16 @@ Bzones (often census tracts or block group size, group of travel model TAZs)
 
 Something like slide 11 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf). 
 
+* **Region**: The model area such as metropolitan planning area or state
+* **Azone**: Large-scale zones such as cities, counties, or PUMAs; geography of most inputs.
+* **Bzone**: Subdivisions of Azones representing neighborhoods such as census block groups; land use geography for VE-RSPM.
+* **Marea**: Groups of Azones that are associated with a common urbanized area; often separate models are applied for Mareas, so information on road, transit and urban-mixed use variables, only present there can be applied. 
+
+Not geographic areas, but related:
+* **Location Type**:  Defines whether households are located in an Urban (i.e. urbanized area), Town, or Rural area. [[MORE ON URBANIZED Vs. MArea]]
+* **Place Type**: Defines the level of urbanization (area type) and the mixing of jobs and housing (development type); Used most frequently in VE-State to synthesize Bzones from more aggregate inputs.
+* (NOT USED CURRENTLY) Czone: Subdivisions of Bzones representing developments. 
+
 # 1. Household Synthesis
 VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDrivers?
 ## DEFINITIONS
