@@ -3,7 +3,7 @@ Add links to example input .csv files, such as this for [azone_hh_pop_by_age.csv
 Do we pull from training on monetary dollar year conversions in files, etc.
 
 # VisionEval Inputs
-This page summarizes VisionEval inputs by Concept, noting the general types of information that needs to be developed and for what dimensions.  It also includes links to further documentation of the specific input files for VE-RSPM. A [filesummary.xls](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) is a valuable Quick-Start-Guide to all VisionEval inputs. 
+This page summarizes VisionEval inputs by Concept, noting the general types of information that needs to be developed and for what dimensions.  It also includes links to further documentation of the specific input files for VE-RSPM. The VisonEVal [filesummary.xls](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) is a valuable Quick-Start-Guide to all VisionEval inputs. 
 
 This page organizes VisionEval Input summaries by the following VE Concepts:
  * [Household Synthesis & Land Use](inputs-1-household-synthesis--land-use)
