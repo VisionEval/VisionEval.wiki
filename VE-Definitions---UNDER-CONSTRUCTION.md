@@ -1,19 +1,28 @@
-*** NOTE: This page will be a cliff-notes version of Mar2019 VE Training notes which better integrates with other existing wiki resources, and can be used in training.***
+FUTURE:  Add links to example input .csv files, such as this for [azone_hh_pop_by_age.csv](https://github.com/VisionEval/VisionEval/blob/master/sources/models/VERSPM/Test1/inputs/azone_hh_pop_by_age.csv)] 
 
-**Definitions used by VisionEval, organized by the following VERPSM Concepts**
- * [Household Synthesis](#1)
- * [Vehicles & Fuels](#2)
- * [Congestion, freight, and emissions](#3)
- * [Household Travel, Costs & Budgets](#4)
- * [Local policy actions](#5)
- * [Setup & Validation](#6)
+# VisionEval Inputs
+This page summarizes VisionEval definitions by Concept, Explaining basic terminology used in VisionEval.  Terms may apply to multiple concepts, so searching the page may if you can't find it where you expect. 
+
+This page organizes VisionEval Definitions by the following VE Concepts:
+ * [Household Synthesis & Land Use](#1)
+ * [Household Multi-modal Travel](#2)
+ * [Vehicles, Fuels & Emissions](#3)
+ * [Congestion](#4)
+ * [Household Costs & Budgets](#5)* 
+
+Other useful information:  A conceptual discussion of VisionEval is [here](). 
+
+# VisionEval Geography
+Region (modelwide) 
+MArea (Metropolitan area)
+Azones (optional)(group of Bzones, often counties or cities)
+Bzones (often census tracts or block group size, group of travel model TAZs)
+
+Something like slide 11 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf). 
 
 # 1. Household Synthesis
 VERSPM Packages: (VESimHouseholds, VELandUse) + VEHouseholdVehicles-AssignDrivers?
-
 ## DEFINITIONS
-  * Geography:  Something like slide 11 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf). 
-
   * Age groups (for persons and workers): 0-14, 15-19, 20-29, 30-54, 55-64, 65+
   * Lifecycle (aggregated NHTS definition) – used in multi-modal travel module
     * 01: one adult, no children
