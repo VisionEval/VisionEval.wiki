@@ -1,5 +1,7 @@
 ==FUTURE:  DAN fix section HYPER LINKS? TARA REORG (weave in/move/delete extra on bottom?).
-Add links to example input .csv files, such as this for [azone_hh_pop_by_age.csv](https://github.com/VisionEval/VisionEval/blob/master/sources/models/VERSPM/Test1/inputs/azone_hh_pop_by_age.csv)
+Add links to example input .csv files, such as this for [azone_hh_pop_by_age.csv](https://github.com/VisionEval/VisionEval/blob/master/sources/models/VERSPM/Test1/inputs/azone_hh_pop_by_age.csv).
+Do we pull from training on monetary dollar year conversions in files, etc.
+
 
 # VisionEval Inputs
 This page summarizes VisionEval inputs by Concept, noting the general types of information that needs to be developed and for what dimensions.  It also includes links to further documentation of the specific input files for VE-RSPM. 
@@ -11,7 +13,8 @@ This page organizes VisionEval Input summaries by the following VE Concepts:
  * [Congestion](#4)
  * [Household Costs & Budgets](#5)
 
-FOR MORE INFORMATION:  [VE Concepts](https://github.com/VisionEval/VisionEval/wiki/VE-Concepts-Primer---UNDER-CONSTRUCTION), [VE-RSPM full input set](https://github.com/VisionEval/VisionEval/tree/master/sources/models/VERSPM/Test1/inputs/), [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION). [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION)
+FOR MORE INFORMATION:  [VE Concepts](https://github.com/VisionEval/VisionEval/wiki/VE-Concepts-Primer---UNDER-CONSTRUCTION), [VE-RSPM full input set](https://github.com/VisionEval/VisionEval/tree/master/sources/models/VERSPM/Test1/inputs/), [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION). [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION), 
+[VETRaining-InputFiles](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#18-input-files)
 
 # Inputs: 1. Household Synthesis & Land Use
 * **Pool of Available Households.** Modelwide, Census PUMS data represents actual households and representative mix of household composition and demographics for your area it is built into the code (must rebuilt VESimHousehold package for local PUMS data, Oregon data is the default, see [instructions to rebuilt packages])
