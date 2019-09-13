@@ -2,11 +2,13 @@
 
 VisionEval methods differ from traditional travel models.  This **Concepts Primer** is intended to provide a quick study for understanding VE approach. VisionEval is described as a disaggregate demand-aggregate supply model, i.e., it combines rich detail from a synthetic population with aggregate treatments of travel (multi-modal VMT and congestion without explicit trips, or transport networks).  This page is an entry-point for a basic user to understand at a high-level the main model components and overarching key concepts, to assist in developing inputs and evaluating outputs.  Further links will allow the reader to delve into further detail, as they choose.  There are several ways to present this data, but this is one way to get you started in a short amount of time.
 
-|Topics of Interest |  |  | 
-| ----------- | ----------- | ----------- |
-| **Local policy actions** | [Concepts](#Local-Policy-Actions)| Best Practices |
-| **Performance Metrics** | [Concepts](#Performance-Metrics)| Best Practices |
-| **Scenarios** | [Concepts](#Scenarios)| Best Practices |
+The following _Topics of Interest_ provide a summary of why you might want to use VisionEval, including what actions it can quantify and metrics it can report on for a region or a state.  The _Scenarios_ topic highlights how a quick runtime enables evaluation of a large number of scenarios.  We hope to provide Best Practices for these topics soon.  When you are ready, read further for a Concepts-level summary of how VisionEval works.
+
+|Topics of Interest |  |   
+| ----------- | ----------- 
+| [**Local policy actions**](#Local-Policy-Actions)| Best Practices |
+| [**Performance Metrics**](#Performance-Metrics)| Best Practices |
+| [**Scenarios**](#Scenarios)| Best Practices |
 
 **Outline of VERSPM Concepts**
 
