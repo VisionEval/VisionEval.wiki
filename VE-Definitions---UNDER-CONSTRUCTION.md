@@ -13,12 +13,7 @@ This page organizes VisionEval Definitions by the following VE Concepts:
 Other useful information:  A conceptual discussion of VisionEval is [here](). 
 
 # VisionEval Geography
-Region (modelwide) 
-MArea (Metropolitan area)
-Azones (optional)(group of Bzones, often counties or cities)
-Bzones (often census tracts or block group size, group of travel model TAZs)
-
-Something like slide 11 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf). 
+==Something like slide 11 of [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf). Or Inputs by geo doc pictures of region-azone-bzones..
 
 * **Region**: The model area such as metropolitan planning area or state
 * **Azone**: Large-scale zones such as cities, counties, or PUMAs; geography of most inputs.
