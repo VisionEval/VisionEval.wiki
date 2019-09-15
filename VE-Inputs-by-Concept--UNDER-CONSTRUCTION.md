@@ -76,11 +76,16 @@ Specific files for each Vehicle group are noted below: [redundant with table abo
 * **Electric Carbon Intensity.** Electricity [`carbon intensity`]() by AZone and model run year. [azone_electricity_carbon_intensity.csv]
 
 # Inputs: 4. Congestion
-* **ITS/Operational Policies.** Proportion of DVMT by [road class]() affected by pre-set ITS-Operation policies on Freeways (xxx) and Arterials (xxx). While pre-set policies have built in effectiveness based on PSU research (refxxx),"other ops" provides flexibility for future user-defined freeway and arterial operations program coverage and  effectiveness. [marea_operations_deployment.csv][other_ops_effectiveness.csv]
+* **Set-up Files.** Baseyear VMT, both urban and state LDV, HvyTruck (default via state/UzaLookup or input) and growth basis for HvyTrk (population or income) and CommService VMT (population, income, or household VMT), share of LDV, HyTrk, Bus VMT on urban roads by [`road class.`]() Values for UzaNameLookup must be present in the list provided in the module documentation, otherwise user inputs must specify the data directly. [region_base_year_dvmt.csv][marea_base_year_dvmt.csv][marea_dvmt_split_by_road_class.csv][marea_base_year_VMT.csv]
+
+* **ITS-Operational Policies.** Proportion of VMT by [road class]() affected by standard ITS-Operation policies on Freeways (xxx) and Arterials (xxx), and [`other ops`]() provides flexibility for future user-defined freeway and arterial operations program coverage and  effectiveness. These programs reduce delay.[marea_operations_deployment.csv][other_ops_effectiveness.csv]
+
+* **Speed smoothing programs.** Proportion of VMT by [`road class`]() covered by  [`ITS-speed smoothing programs`](), and [`Eco-drive programs`]()([`LDV`]() and Heavy Truck VMT).  These programs reduce vehicle accelerations and decelerations, but do not affect delay. 
+[marea_speed_smooth_ecodrive.csv] 
+
+xxxwhere fits?xxxNote:  Literature review of [`fuel efficiency`]() improvements found that [`Speed smoothing`] policies could only reasonably achieve a portion of the theoretical maximum; 50% from ITS-Speed Smoothing policies and 33%Fwys/21%Arterials for eco-drive programs. These ratios are applied to arrive at the highest achievable impact given a user input of full deployment (input of 1=100%). 
 
 * **Congestion Fees.** [marea_congestion_charges.csv]
-* **EcoDrive Programs.**
-* **Set-up Files.** Baseyear DVMT, both urban and state LDV, HvyTruck (default via state/UzaLookup or input) and growth basis for HvyTrk (population or income) and CommService DVMT (population, income, or household DVMT), share of LDV, HyTrk, Bus DVMT on urban roads by [road class]() [region_base_year_dvmt.csv][marea_base_year_dvmt.csv][marea_dvmt_split_by_road_class.csv]* 
 
 
 # Inputs: 5. Household Costs & Budgets
