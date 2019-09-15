@@ -75,11 +75,20 @@ CAUTION:  The model assumes high-caliber TDM programs are in place that produce 
 
 
 # 3. Congestion, freight, and emissions  
-(VETravelPerformance, VETravelPerformance-emissions/socCosts, Com+PtranEnergy&Emissions; VETransportSupply) ComSvc,HvyTrk, congestion adj to FC split, ITS/Rd performance, fuel economy adj, emissions
+* [`road class`]() (freeway, arterial, other)
+* [`urbanized area`]() -- define as used in CalculateRoadDvmt 
+* [`growth basis`]() -- define, and give options
+
+* **Speed smoothing.** Policies & programs that reduce fuel consumption by reducing acceleration and deceleration losses.  Adjustments are only made to [`ICE`]() powertrains, as electric moters are more efficientin acceleration and recover energy when decelerating.  Lower speeds have greater potential for improving fuel economy with speed smoothing.
+* [`ITS-Speed smoothing programs`]() through active traffic management on freeways and/or arterials.   
+* [`Eco-driving`] is the practice of driving in ways that increase fuel economy and reduce carbon emissions. This can occur via changes to driver behavior, e.g. as in marketing programs or commercial vehicle training programs, or by increased vehicle automation.  VisionEval allows for [`LDV`]() and [`Hvy Truck`]() eco-driving inputs. 
+
+Note:  Eco-driving as modeled, does not account for non-speed related improvements to fuel economy, e.g., proper tire inflation, regular maintenance, and reduced vehicle payload. 
+
+* **Fuel Efficiency.** used in the context of electric vehicles means the energy efficiency of the electric vehicle (i.e. miles per kilowatt-hour). 
 
 
 # 4. Household Travel, Costs & Budgets 
-(VEHouseholdTravel, VETravelPerformance-budget), HH VMT estim+trips, alt mode trips/diversion, TDM/IMP methods? 
 
   * Transit D:  Weekday PM Peak Period visits by transit service within 0.25 miles."EPA analyzed GTFS data to calculate the frequency of service for each transit route between 4:00 and 7:00 PM on a weekday. Then, for each block group, EPA identified transit routes with service that stops within 0.4 km (0.25 miles). Finally EPA summed total aggregate service frequency by block group. Values for this metric are expressed as service frequency per hour of service."
   * Transit Service Modes: Transit Service is characterized by 8 modes (as defined in the National Transit Database) 
