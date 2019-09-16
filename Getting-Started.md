@@ -7,7 +7,7 @@ There are two paths to getting VisionEval running:
 
 1. **Install from stand-alone Windows installer** Download a zipped folder with all dependencies include, for a specific version of R. This is the simplest way to quickly get VisionEval on your computer. This uses the installers on the [Releases](https://github.com/VisionEval/VisionEval/releases) page and further details are available on the [Downloads page of visioneval.org](https://visioneval.org/category/download.html). This currently is designed for the Windows operating system. This path is described first.
 
-2. **Clone or fork repository** If you area a Mac/Linux user, or if you are interested in contributing to the development of VisionEval modules, models, framework, or visualizer, choose this path. 
+2. **Clone or fork repository** If you area a Mac/Linux user, or if you are interested in contributing to the development of VisionEval modules, models, framework, or visualizer, choose this path.   Instructions for setting up the VisionEval development environment can be found in the <a target="_blank" href="https://github.com/VisionEval/VE-Installer">VE-Installer</a> repository.
 
 # Install for Windows
 
@@ -52,49 +52,20 @@ You can find the <a
 href="https://cran.r-project.org/bin/windows/base/" target="_blank">R 3.6.1 installer for Windows here</a>.
 
 #### RStudio (optional)
-Many users find that <a href="https://www.rstudio.com/products/rstudio/#Desktop" target="_blank">RStudio</a> is a better version of the
+Many users find that <a href="https://www.rstudio.com/products/rstudio/#Desktop" target="_blank">RStudio</a> is a more user-friendly version of the
 standard R interface.  RStudio is particularly recommended if you plan to clone and explore the
-<a target="_blank" href="https://github.com/VisionEval/VisionEval">Visioneval source code from GitHub</a>.
+<a target="_blank" href="https://github.com/VisionEval/VE-Installer">Visioneval source code from GitHub</a>.
 
-
-  3. See the VERPAT [tutorial](https://github.com/visioneval/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) for more information.
+**See the VERPAT [tutorial](https://github.com/visioneval/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model)** for more information on running models.
 
 ### Running VEGUI to then run a model
 
 After installing from the stand-alone installer (path 1, above), you can run the VEGUI using the helper functions `vegui()`.
 
-
-**Note: VEGUI works best using parallel processing** but some Windows machines have problems due to lack of administrator access to open ports.  In that case, set `planType = "sequential"` in `your/path/to/VisionEval/sources/VEGUI/global.R`.  
-
 ### Running Multiple Scenarios of a Model
 
-After installing from the stand-alone installer (path 1, above), you can run the multiple scenarios using the helper functions `verpat(scenarios = T)` and `verspm(scenarios = T)`.
+After installing from the stand-alone installer (path 1, above), you can run the multiple scenarios examples using the helper functions `verpat(scenarios = T)` and `verspm(scenarios = T)`.
 
-**Note: To run these using multiple processors**, be sure to specify `planType = "multiprocess"` in the `run_model.R` script.  Some Windows machines have problems with the parallel processing due to lack of administrator access to open ports.  In that case, set `planType = "sequential"`.  
+After you run the multiple scenarios tests, you can explore the relationship between input scenarios and results using VEScenarioViewer.  You can try the example interactive [VERPAT](http://htmlpreview.github.io/?https://github.com/VisionEval/VisionEval/blob/master/sources/VEScenarioViewer/verpat.html) and [VERSPM](http://htmlpreview.github.io/?https://github.com/VisionEval/VisionEval/blob/master/sources/VEScenarioViewer/verspm.html) scenario viewers (visualizers) online.
 
-  3. Explore the relationship between input scenarios and results using VEScenarioViewer.  Try the interactive [VERPAT](http://htmlpreview.github.io/?https://github.com/VisionEval/VisionEval/blob/master/sources/VEScenarioViewer/verpat.html) and [VERSPM](http://htmlpreview.github.io/?https://github.com/VisionEval/VisionEval/blob/master/sources/VEScenarioViewer/verspm.html) examples scenario viewers (visualizers).
-  4. See the VERPAT [tutorial](https://github.com/visioneval/VisionEval/wiki/VERPAT-Tutorial-Multiple-Scenarios) for more information.
-
-# Repository Organization
-
-The [repository](https://github.com/visioneval/VisionEval) is organized into two directories:
-- The **sources** directory contains the following directories:
-  - [visioneval framework](https://github.com/visioneval/VisionEval/tree/master/sources/framework/visioneval) package
-  - [VE modules](https://github.com/visioneval/VisionEval/tree/master/sources/modules) such as VESimHouseholds and VESyntheticFirms
-  - VE models such as [VERPAT](https://github.com/visioneval/VisionEval/tree/master/sources/models/VERPAT), [VERSPM](https://github.com/visioneval/VisionEval/tree/master/sources/models/VERSPM), and [VE-State](https://github.com/visioneval/VisionEval/tree/master/sources/models/VE-State).
-  - [VEGUI](https://github.com/visioneval/VisionEval/tree/master/sources/VEGUI) graphical user interface for running and viewing tabular results
-  - [VEScenarioViewer](https://github.com/visioneval/VisionEval/tree/master/sources/VEScenarioViewer) interactive multiple-run scenario viewer / visualizer for viewing results
-- The **api** directory contains documentation of the model system. The [model system design](https://github.com/visioneval/VisionEval/blob/master/api/model_system_design.md) document is the most complete at the present time. VisionEval framework functions are documented in a [network visualization](https://gregorbj.github.io/VisionEval/website/visioneval_functions.html) of the functions and their call relationships.
-
-
-## Develop Branch
-
-The current release version of VisionEval is on the **master** branch.  The current development version is on
-the **development** branch.  When working on develop (or a branch other than master), make sure to install the correct branch version of the packages and to use the branch example data.  To download, install, and test the develop branch resources, do the following:
-  1. Git clone (i.e. copy) the develop branch to your computer. 
-  ```
-  git clone --branch develop --depth 1 git@github.com:visioneval/VisionEval.git 
-  ```
-  2. Run the same R commands above
-
-A zipped version of the develop branch is available [here](https://github.com/visioneval/VisionEval/archive/development.zip).
+See the VERPAT [tutorial](https://github.com/visioneval/VisionEval/wiki/VERPAT-Tutorial-Multiple-Scenarios) for more information regarding the visualizers.
