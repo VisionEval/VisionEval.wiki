@@ -1,5 +1,6 @@
 # Concept Primer
-\*** NOTE: This page will be a cliff-notes version of [Mar2019 VE Training notes](https://github.com/gregorbj/VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md) which better integrates with other existing wiki resources, and can be used in training.
+
+<!-- NOTE: This page will be a cliff-notes version of [Mar2019 VE Training notes](https://github.com/gregorbj/VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md) which better integrates with other existing wiki resources, and can be used in training. -->
 
 ## Introduction
 
@@ -457,27 +458,30 @@ Considerable work has gone into the design, estimation, and verification of the 
 + Users not intimately familiar with the underlying modules are encouraged to change on parameter or assumption at a time and to carefully evaluate the effects compared to previous run using the default inputs.
 + It might be tempting to zero out the social costs associated with VOC calculations under the presumption that users do not perceive or pay them. The differences between perceived out-of-pocket and full-cost accounting is important when using behavioral models, but correctly simulating user perceptions are not the point in VisionEval. Rather, an unbiased and objective analysis of future consequences of decisions and trends are desired. Thus, full-cost accounting metrics such as social costs and extra mileage taxes should simply be ignored when ranking alternatives rather than removing them from the simulation, as they are outcomes rather than factors that influence allocations or other modules within the model. 
 
-# 9. Setup & Validation
+# 9. Validation
 
-Setting up the model includes the steps required to apply the model for a given study. It is somewhat related to validation, both for informing what types of studies that VisionEval are appropriately sensitive to and interpreting the results.
+Setting up the model includes the steps required to apply the model for a given study. It is somewhat related to validation, both for informing what types of studies that VisionEval are appropriately sensitive to and interpreting the results. See the Getting Started page on the wiki for an overview of getting started initially.
 
+<!--
 ## 9.1 Setup
 
 VisionEval uses a graphical user interface (VEGUI) that is recommended for most users. Through the GUI the user can enter the data required to run model, to include viewing and adjusting default inputs and parameters. The user can also review and visualize the model outputs, to include the performance metrics described in the previous section. The rest of the steps required to run the model in the background are handled by VEGUI. Previous runs can be reviewed in the GUI, to include tutorial examples. References for learning more about VEGUI include:
 
-+ A [video tutorial]() explains the layout of the VEGUI and walks the viewer through running and visualizing a simple scenario.
-+ A [brief tutorial](https://github.com/visioneval/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) on how to set up and run VERPAT through VEGUI is part of the [VisionEval wiki](https://github.com/visioneval/visioneval/wiki).
++ A video tutorial (coming soon) will explain the layout of the VEGUI and walks the viewer through running and visualizing a simple scenario.
++ A brief tutorial](https://github.com/visioneval/VisionEval/wiki/VERPAT-Tutorial-Running-the-Model) on how to set up and run VERPAT through VEGUI is part of the [VisionEval wiki](https://github.com/visioneval/visioneval/wiki).
 
 An important companion feature of VEGUI is the VEScenarioViewer. The latter allows the user to build, run, and compare multiple scenarios in a graphical environment. The many different available performance measures can be visualized, enabling users to zero in on those with the greatest differences or sensitivity to actions or assumptions coded within each scenario. Further information about the VEScenarioViewer include:
 
-+ An [introductory video tutorial]() explains basic VEScenarioViewer functionality and use.
-+ A separate [video tutorial]() shows how VEScenarioViewer can be used to compare two different scenarios.
++ An introductory video tutorial (coming soon) will explain basic VEScenarioViewer functionality and use.
++ A separate video tutorial  will show how VEScenarioViewer can be used to compare two different scenarios.
 + The viewers are customized for the VisionEval models they work with but display nearly identical information. A [VERPAT example](https://htmlpreview.github.io/?https://github.com/VisionEval/VisionEval/blob/master/sources/VEScenarioViewer/verpat.html) and [VERSPM example](https://htmlpreview.github.io/?https://github.com/VisionEval/VisionEval/blob/master/sources/VEScenarioViewer/verspm.html) illustrate typical comparisons. 
 
 Advanced users can run VisionEval by creating or modifying R scripts. The user is responsible for entering all inputs. Running VisionEval from scripts provides maximum flexibility in how scenarios are created and tested, capture intermediate outputs, and testing new or modified objects. For example, an advanced user might automatically build scenarios from a control file that varies certain inputs and writes the necessary input files rather than manually coding and running each of them.
+-->
 
-## 9.2 Validation
+## 9.1 Validation
 
+<!--
 _I would remove the following text, as it duplicates material above:_
 
 ```{
@@ -494,6 +498,7 @@ The metric used in validation can range from relatively few, such as per-capita 
 ```{
 see ODOT's VE-validation_AAMPO_20190614.docx
 ```
+-->
 
 There are several options for making adjustments in order to calibrate and validate the models. These adjustments vary in difficulty, and the most appropriate approach varies by module. From easiest to most difficult the options for making adjustments are:
 
@@ -504,6 +509,9 @@ There are several options for making adjustments in order to calibrate and valid
 
 The main validation targets have historically included household income, vehicle ownership, vehicle miles of travel, and fuel consumption. The number of workers and drivers within each geography have recently become more widely used. These statistical comparisons can be made for the modeled area as a whole or for large geographies nested within them (e.g., Azones, Mareas). 
 
+Additional detail on model validation can be found [here](https://github.com/visioneval/VisionEval/wiki/VE-Validation--UNDER-CONSTRUCTION).
+
+<!-- Moved to Validation Page 
 ## 9.3 More How
 Adjustments can be made to specific modules within each package:
 
@@ -547,6 +555,7 @@ The experience to date suggest that several model inputs and assumptions can be 
     + Lower employment rates, especially in certain age groups, should be reflected in [azone_relative_employment.csv]()
     + The reduction in driver licensing rates among young drivers should be accounted for in the [region_hh_driver_adjust_prop.csv]() file
  
+
 I suggest deleting this part:
 ```{}
 ## 8.3 Best practices
@@ -554,3 +563,4 @@ I suggest deleting this part:
 [Group last 3 "concepts" policy levers, perf measures, Valication, that don't have def'n, inputs, outputs?]
 There are no definitions that are unique to validation beyond the conceptual considerations noted above. However, the hierarchical nature of [geography in VisionEval](https://github.com/visioneval/visioneval/wiki/VERSPM-Training/VE-RSPM_Inputs_by_Geo.pdf) must be kept in mind, as many of the optional inputs that can used to influence validation outcomes described in the next section are coded at different levels of geography.
 ```
+-->
