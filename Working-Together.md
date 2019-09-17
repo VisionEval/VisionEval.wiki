@@ -47,3 +47,41 @@ A version will be tagged on VisionEval@master and VE-Installer will be used to c
 
 ## Website Workflow
   - The [website](http://VisionEval.org) is in the https://github.com/VisionEval/VisionEval.org repository.
+
+## Keeping `visioneval/VisionEval` up to date with `visioneval/VisionEval-Dev`
+
+This workflow describes how the `VisionEval` master branch is kept up to date with the `VisionEval-Dev` master, when substantial changes are made by pull request to the `VisionEval-Dev` master. This workflow assumes familiarity with command line git, e.g. [Git Bash for Windows](https://gitforwindows.org/). 
+
+Navigate to VisionEval and make sure have the latest code:
+```
+cd ~/Documents/git/VisionEval
+git status
+git pull
+```
+Do the same for VisionEval-Dev
+```
+cd ~/Documents/git/VisionEval-Dev
+git status
+git pull
+```
+
+Back in VisionEval, fetch upstream
+```
+cd ~/Documents/git/VisionEval
+git remote -v
+git fetch upstream
+```
+
+Merge
+```
+git merge upstream/master master
+```
+
+Add a commit message in the text editor, use Esc-:wq to save the commit message.
+
+Commit
+```
+git push
+```
+
+When doing this by command line, you can [reference the pull request from another repo](https://help.github.com/en/articles/autolinked-references-and-urls). For example, write in the commit message `See VisionEval/VisionEval-Dev#66 for a summary of changes`, and it will autolink to the PR as shown [in this commit](https://github.com/VisionEval/VisionEval/commit/27d8cbee9c2e9c9d54a74f4ee2005eb7b214e4dd).
