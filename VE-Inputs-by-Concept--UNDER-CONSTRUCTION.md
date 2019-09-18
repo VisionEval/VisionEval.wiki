@@ -31,13 +31,14 @@ FOR MORE INFORMATION:  [VE Concepts](https://github.com/VisionEval/VisionEval/wi
 
 * **Land Use-Household linkages.** VisionEval assigns a BZone to each household's home and to each household worker's work location, with the associated BZone attributes. The VisionEval-calculated [`urban mixed use`]() designation of the BZone can optionally be modified by input targets on the proportion of households assigned that designation in each Bzone  in this process.[bzone_urban-mixed-use_prop.csv]
 
+N
 
 # Inputs: 2. Household Multi-modal Travel
 * **Transport Supply(metropolitan areas only).**
 Inputs define roadway capacity (lane-miles of arterials and freeways) and transit service levels (annual revenue service miles for each of the 8 transit modes) for the urbanized area portion of each Marea by model run year. A separate Bzone-level input sets neighborhood transit accessibility or [`Transit D`]().  [marea_lane_miles.csv]()[marea_transit_service.csv]()[bzone_transit_service.csv]()
 * **Alt Modes.**  Use policies for transit, bike and walk modes include: transit service levels and transit accessibility ([`Transit D`]()) [per Transit Supply above]; Goals for the proportion of SOV diversion (20 miles or less round-trip); while walk is dependent upon....[azone_prop_sov_dvmt_diverted.csv] 
 
-
+Note:  Input files must be consistent.  This includes: (1) land area must be specified for each Azone location type that has households or employment assigned to it; (2) dwelling units must be a reasonable match with population (divided by houssehold size); (3) Shares of jobs within each AZone must sum to 1 for all Azones in the Marea.
 
 # Inputs 3. Vehicles, Fuels and Emissions
 ### **Powertrain and Fuel Options by Vehicle Group** 
