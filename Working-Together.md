@@ -55,12 +55,14 @@ This workflow describes how the `VisionEval` master branch is kept up to date wi
 Navigate to VisionEval and make sure have the latest code:
 ```
 cd ~/Documents/git/VisionEval
+git checkout master # if you are not there yet
 git status
 git pull
 ```
 Do the same for VisionEval-Dev
 ```
 cd ~/Documents/git/VisionEval-Dev
+git checkout master # again, if you are not there yet
 git status
 git pull
 ```
