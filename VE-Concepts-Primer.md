@@ -56,7 +56,7 @@ Notwithstanding its typical application as a strategic model, VisionEval does al
 
 | |  |  | 
 | ----------- | ----------- | ----------- |
-| **Processing & Validation** | [Concepts](#9-Setup--Validation) | Best Practices |
+| **Processing & Validation** | [Concepts](#9-Validation) | Best Practices |
 
 Each Concept is explored below with details and links to more detail.
 
@@ -480,9 +480,9 @@ An important companion feature of VEGUI is the VEScenarioViewer. The latter allo
 Advanced users can run VisionEval by creating or modifying R scripts. The user is responsible for entering all inputs. Running VisionEval from scripts provides maximum flexibility in how scenarios are created and tested, capture intermediate outputs, and testing new or modified objects. For example, an advanced user might automatically build scenarios from a control file that varies certain inputs and writes the necessary input files rather than manually coding and running each of them.
 -->
 
+<!--
 ## 9.1 Validation
 
-<!--
 _I would remove the following text, as it duplicates material above:_
 
 ```{
