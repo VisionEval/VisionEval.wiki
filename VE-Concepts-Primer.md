@@ -163,7 +163,6 @@ Policies are added that apply to each Bzone and thus to households via their ass
   * [`CarService`]() program availability 
 
 The following sections describe each module that contributes to this concept.
-The modules are performed in this sequence, including budget adjustments in [Concept#5](#5-household-costs--budgets): (1) CalculateHouseholdDvmt with adj (cashout, payd, carSvc)  (2) CalculateVehicleOperatingCost (3) Adjust it to fit within BudgetHouseholdDvmt (4) ApplyDvmtReductions due to TDM/IIMP and Short Trips SOV Diversion. (5) 'CalculateVehicleTrips' and 'CalculateAltModeTrips'. 
 
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
@@ -227,7 +226,8 @@ Travel of various modes by households (vehicle, transit, bike, and walk modes) i
 
 After adjusting VMT for household' budget limitations [see Concept #5](#5-household-costs--budgets), household VMT is further adjusted for household participation in TDM (home & work-based) and short trip SOV diversion, before calculating household trips for all modes. The household's bike miles are also adjusted to reflect SOV diversion input. 
 
-The following sections describe each module that contributes to this concept.
+The following sections describe each module that contributes to this concept.  
+The modules are performed in this sequence, including budget adjustments in [Concept#5](#5-household-costs--budgets): (1) CalculateHouseholdDvmt with adj (cashout, payd, carSvc)  (2) CalculateVehicleOperatingCost (3) Adjust it to fit within BudgetHouseholdDvmt (4) ApplyDvmtReductions due to TDM/IIMP and Short Trips SOV Diversion. (5) 'CalculateVehicleTrips' and 'CalculateAltModeTrips'.
 
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
