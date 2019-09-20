@@ -184,7 +184,7 @@ _Load NHTS2001 Dataset_. RUNS BEFORE MODEL RUN STARTS. Prepares a household data
 
 [_Assign LifeCyle_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#33-assignlifecycle-module>). Categorizes households into 6 [`lifecycle categories`]() given household age mix and employment status.
 
-[_Predict Income_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#34-predictincome-module>). The annual income for each simulated household is predicted as a function of the household's worker count by age group, the average [`per capita income`]() where the household resides, and interactions between age (all and seniors) and income. The models are estimated with [`Census PUMS`]() data.   
+[_Predict Income_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#34-predictincome-module>). The annual income for each simulated household is predicted as a function of the household's worker count by age group, the average [`per capita income`]() where the household resides(AZone), and interactions between neighborhood income and age (all and seniors) . The models are estimated with [`Census PUMS`]() data.   
 
 ### **Household Drivers and Autos**
 [_Assign Drivers_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#61-assigndrivers-module>). 
