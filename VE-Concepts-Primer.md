@@ -60,15 +60,19 @@ Notwithstanding its typical application as a strategic model, VisionEval does al
 
 Each Concept is explored below with details and links to more detail.
 
+<!-- 
 ==FUTURE: [add graphics such slide 4 & 12 of [April2019 VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), possibly modified to better match organizational structure above?] 
+-->
 
 # Local Policy Actions
 The table below identifies the inputs by category, consistent with [VE-RSPM inputs by geo](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-State_Inputs_by_Geo.pdf). A comparison to [VE-State inputs by geo]() shows that only the LandUse and the BZone inputs signficantly differ from those below. 
 [More inputs]() provides more description of these inputs by concept, and links to the input spec. 
 
+<!-- 
 ==FUTURE:  My idea here is to describe all policy action inputs in one place. Do we need a next layer down wiki page? Also check that this matches "Categories" of [filesummary XLS](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) 
+-->
  
-**Category - Input Description (geo)**
+**Category - Input Description (geography)**
 
 Demographics (Azone)
 * Population by age (HH & non-institutional Group Quarters)
@@ -171,12 +175,12 @@ FOR MORE INFORMATION:
 
 ### **Synthesize Households**
 
-_Customize PUMS Dataset_. MUST BE DONE BEFORE RUNNING A MODEL. Prepares a household dataset from [`Census PUMS`]() for the local area. The default data in the VESimHousehold package is for Oregon. PUMs data for other regions may be used instead, if when the package is built, the tabulation(?) reflects their region.
+_Customize PUMS Dataset_. MUST BE DONE BEFORE RUNNING A MODEL. Prepares a household dataset from [`Census PUMS`]() for the local area. The default data in the VESimHousehold package is for Oregon. PUMs data for other regions may be used instead, rebuilding the package to reflect Census households for the region of interest.
 <!-- 
 _Load NHTS2001 Dataset_. RUNS BEFORE MODEL RUN STARTS. Prepares a household dataset from [`2001 National Household Travel Survey`]() public use datasets for the local area. Used in estimating household VMT, Vehicle trips, policies that require trip length distributions ([`Travel Demand Management`]() and [`Short trip diversion`]()), [`urban mixed use`]() classification, and vehicle age.
 -->
 
-[_Create Households_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module>). PUMS-identified types of sample households are expanded to meet user control totals and other demographic inputs. Census PUMS (public use micro-sample) data provide probabilities that a person in one of the 6 age groups would be found in each of hundreds of household types.
+[_Create Households_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#31-createhouseholds-module>). PUMS-identified types of sample households are expanded to meet user control totals and other demographic inputs. [`Census PUMS`]() (public use micro-sample) data provide probabilities that a person in one of the 6 [`age groups`]() would be found in each of hundreds of household types.
    * [`Regular households`](): the module uses a matrix balancing process to allocate persons by age to each of the PUMS household types, in a way that matches input control totals and optional constraints. 
    * [`Non-institutional group quarters`]() households are simulated as single-person households.
 
@@ -211,7 +215,12 @@ Determines the number of vehicles owned or leased by each household as a functio
 ### **Policy Levers** 
 
 [_Assign Parking Restrictions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#46-assignparkingrestrictions-module>). Households are assigned specifric [`parking restrictions`]() and [`parking prices`]() for their residence, workplace(s), and other places they are likely to visit based on parking inputs by BZone ([`Metropolitan area`]() only). 
-  * **Residential Parking Restrictions & Fees**. The number of free parking spaces available at the household's residence is set based on input value that identify the average residential parking spaces by [`dwelling unit type`]() in each Bzone. For household vehicles that can't be parked in a free space, a residential parking cost (part of [`auto ownership costs`]()) is identified given input parking rates for the home Bzone if any. Even no cost restrictions have an impact on...xxx
+  * **Residential Parking Restrictions & Fees**. The number of free parking spaces available at the household's residence is set based on input value that identify the average residential parking spaces by [`dwelling unit type`]() in each Bzone. For household vehicles that can't be parked in a free space, a residential parking cost (part of [`auto ownership costs`]()) is identified given input parking rates for the home Bzone if any. 
+
+<!-- 
+Even residential parking restrictions have have no cost can impact ...xxx
+-->
+
   * **Employer Parking & Fees**. Which workers pay for parking is set by inputs that define the proportion of workers facing parking fees in each Bzone. Whether their payment is part of a [`cash-out-buy-back program`](), is similarly set by input proportions by Bzone, and associated fees set by input parking rates for the work Bzone.
   * **Non-work Parking Fees**. The cost of parking for other activities such as shopping is estimated as the likelihood that a household would visit each Bzone and the [`parking fee`]() in that Bzone.  The likelihood is calculated with a gravity-type model, given the relative amount of activity in the Bzone (numbers of households by Bzone and the scaled retail and service job attractions by Bzone as marginals) and the proximity to each destination (inverse distance matrix from home Bzone seed matrix).  The average daily parking cost is a weighted average of the fee faced in each destination bzone and the likelihood of visiting that Bzone.
 
@@ -219,13 +228,13 @@ Determines the number of vehicles owned or leased by each household as a functio
 
 CAUTION:  The model assumes high-caliber TDM programs are in place that produce significant VMT savings. Inputs should reflect this. 
 
-[_Assign CarSvc Availability_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#48-assigncarsvcavailability-module>). [`Car service level`]() is assigned to each household based on the input car service coverage for where the household resides (Bzone). High Car Service availability can have an impact on [`auto ownership costs`]() (which affects number of autos owned by the household), and [`auto operating cost`]() (which is subject to household's budget limitation on VMT).
+[_Assign CarSvc Availability_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#48-assigncarsvcavailability-module>). [`Car service level`]() is assigned to each household based on the input car service coverage for where the household resides (Bzone). High Car Service availability can have an impact on [`auto ownership costs`]() (which affects number of autos owned by the household), and [`auto operating cost`]() [Concept #5](#5-household-costs--budgets).
 
 
 # 2. Household Multi-modal Travel 
 Travel of various modes by households (vehicle, transit, bike, and walk modes) is estimated as a simple function of the rich demographic and land use attributes of the household [see Concept #1](#1-household-synthesis--land-use). In [`metropolitan areas`](), travel is also influenced by inputs on transport supply on a per capita basis, i.e., available [`roadway capacity`]() and [`bus-equivalent transit service`]() levels. Compared to traditional travel models that build up trip purpose and Origin-Destinations of trips tied to network, VisionEval uses simple regression equations that directly estimate trips and miles by mode (linked by average trip lengths). 
 
-After adjusting VMT for household' budget limitations [see Concept #5](#5-household-costs--budgets), household VMT is further adjusted for household participation in TDM (home & work-based) and short trip SOV diversion, before calculating household trips for all modes. The household's bike miles are also adjusted to reflect SOV diversion input. 
+After adjusting VMT for household' budget limitations [Concept #5](#5-household-costs--budgets), household VMT is further adjusted for household participation in TDM (home & work-based) and [`short trip SOV diversion`](), before calculating household trips for all modes. The household's bike miles are also adjusted to reflect SOV diversion input. 
 
 The following sections describe each module that contributes to this concept.  
 The modules are performed in this sequence, including budget adjustments in [Concept#5](#5-household-costs--budgets): (1) CalculateHouseholdDvmt with adj (cashout, payd, carSvc)  (2) CalculateVehicleOperatingCost (3) Adjust it to fit within BudgetHouseholdDvmt (4) ApplyDvmtReductions due to TDM/IIMP and Short Trips SOV Diversion. (5) 'CalculateVehicleTrips' and 'CalculateAltModeTrips'.
@@ -236,9 +245,9 @@ FOR MORE INFORMATION:
 
 ### **Transport Supply (Metropolitan areas only)**
 [_Assign Transit Service_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#51-assigntransitservice-module).
-In [`Metropolitan areas`](), transit service levels are input.  to the metropolitan area (Marea) and neighborhoods (Bzones). MArea-wide annual revenue-miles (i.e. transit miles in revenue service) by [`8 transit mode types`]() are read from inputs [best practices relies on NTD history]. A bzone-level [`Transit D`]() attribute establishes metropolitan household's access to transit (not yet work access), based on inputs on relative transit accessibility. Using factors derived from the National Transit Database (NTD), input annual [`transit revenue miles`]() of each of the [`8 transit mode`]() are converted to [`bus-equivalent-miles`]() by [`3 transit vehicle types`]() (van, bus, and rail). Computes the relative transit supply, bus-equivalent lane-miles per capita.
+In [`Metropolitan areas`](), transit service levels are input.  to the [`metropolitan area`]() and neighborhoods (Bzones). MArea-wide annual revenue-miles (i.e. transit miles in revenue service) by [`8 transit service modes`]() are read from inputs. A bzone-level [`Transit D`]() attribute establishes metropolitan household's access to transit (not yet work access), based on inputs on relative transit accessibility. Using factors derived from the National Transit Database (NTD), input annual [`transit service miles`]() of each of the [`8 transit mode`]() are converted to [`bus-equivalent-miles`]() by [`3 transit vehicle types`]() (van, bus, and rail). Computes the relative [`transit supply`](), bus-equivalent service-miles per capita.
 
-[_Assign Road Miles_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#52-assignroadmiles-module). Stores input on the numbers of freeway lane-miles and arterial lane-miles by Marea and year. Computes the relative roadway supply, arterial and freeway lane-miles per capita.
+[_Assign Road Miles_](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#52-assignroadmiles-module). Stores input on the numbers of freeway lane-miles and arterial lane-miles by [`Metropolitan area`]() and year. Computes the relative [`roadway supply`](), arterial and freeway lane-miles per capita.
 
 ### **Household Vehicle Travel**
 [_Calculate Household Dvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#71-calculatehouseholddvmt-module>). 
@@ -281,7 +290,9 @@ The table below summarizes the vehicle and fuel options available within VisionE
 |Heavy Truck VMT|heavy truck|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/LNG|
 |Public Transit VMT|van, bus, rail|ICE, HEV, EV|veh mix|gas/ethanol, diesel/biodiesel, CNG/RNG|
 
+<!-- 
 ==FUTURE [Add conceptual discussion of input options(see [VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 32)
+-->
 
 Note:  Individual vehicles are modeled for households, based on sales year default datasets and age of the owned vehicle. Other groups' vehicle and fuel attributes apply to VMT in the scenario modeled year.  As a result, PHEVs don't exist other than household vehicles, instead PHEVs are represented as miles driven in HEVs and miles in EVs.
 
@@ -315,14 +326,17 @@ Assigns vehicle ages to each household vehicle and [`Car Service`]() vehicle use
 ### **Assign Non-Household Powertrains And Fuels.**
 [_Calculate Transit Energy And Emissions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#911-calculateptranenergyandemissions-module>). This module calculates the energy consumption and carbon emissions from transit vehicles in urbanized areas. Assumptions (package default or user input) on[`powertrain mix`]() and fuels for three [`Transit Vehicle types`]() by [`Metropolitan area`](), are applied to associated [`Metropolitan area`]() [`transit service miles`]() for these types [Concept#3]. Assumptions (package default or user input) on average carbon intensity of fuel and electricity by [`transit vehicle modes`]() are then applied to [`Metropolitan area`]() fuel and electricity usage across types to calculate carbon emissions.
 
-[_Calculate Commercial Energy And Emissions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#910-calculatecomenergyandemissions-module>). The energy consumption and carbon emissions of [`heavy trucks`]() and [`commercial service`]() VMT (no vehicles) are calculated by on-road (not sales) year. VMT shares of [`Commercial Service`]() [`powertrains`]() by [`vehicle type`]() and [`Heavy truck`]() [`powertrains`]() are calculated (package default or user input). Any [`fuel efficiency`]() (MPG and MPKWH) adjustments are then applied, due to policies ([`ecodriving`](), [`ITS speed-smoothing`]()) and/or congestion (including effects of any [`ITS-operational`]() policies)[see Concept #4](#4-congestion). Ecodriving applies only to [`ICE`]() vehicles, and [`ITS-operational policies`]() and congestion apply only in [`Metropolitan area`]().  Both vary by [`powertrain`]() and for commercial vehicles, [`vehicle type`](). Combining [`fuel efficiency`]() and VMT [Concept #2](#2-household-multi-modal-travel) results in estimates of energy usage (fuel and electricity). Fuel carbon intensity for these modes is calculated by [`Metropolitan area`]() and/or region and applied to fuel and electricity usage to estimate CO2e emissions.
+[_Calculate Commercial Energy And Emissions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#910-calculatecomenergyandemissions-module>). The energy consumption and carbon emissions of [`heavy trucks`]() and [`commercial service`]() VMT (no vehicles) are calculated by on-road (not sales) year. VMT shares of [`Commercial Service`]() [`powertrains`]() by [`vehicle type`]() and [`Heavy truck`]() [`powertrains`]() are calculated (package default or user input). Any [`fuel efficiency`]() (MPG and MPKWH) adjustments are then applied, due to policies ([`ecodriving`](), [`ITS speed-smoothing`]()) and/or congestion (including effects of any [`ITS-operational`]() and [`congestion fee`]() policies)[see Concept #4](#4-congestion). Ecodriving applies only to [`ICE`]() vehicles, and [`ITS-operational policies`]() and congestion apply only in [`Metropolitan area`]().  Both vary by [`powertrain`]() and for commercial vehicles, [`vehicle type`](). Combining [`fuel efficiency`]() and VMT [Concept #2](#2-household-multi-modal-travel) results in estimates of energy usage (fuel and electricity). Fuel carbon intensity for these modes is calculated by [`Metropolitan area`]() and/or region and applied to fuel and electricity usage to estimate CO2e emissions.
 
 
 # 4. Congestion  
 Congestion, only calculated on [`urbanized`]() roads, a subset of [`metropolitan area`]() roads, requires estimating and combining together the VMT of all [`Vehicle Groups.`]() For non-household vehicles, baseyear VMT is calculated directly from inputs and model parameters, while future year is a function of the input [`growth basis.`]() Initial allocations of DMVT across [`road class`]() is based on input values. 
-[`LDV`]() VMT is allowed to re-allocate between freeways and arterials to balance demand (VMT) and roadway supply (lane-miles) through a generalized cost framework (including roadway speed and congestion fees, if any). Roadway supply (i.e., capacity) is adjusted by dealy-reducing [`ITS-operations policies.`]() Based on fuel-speed curves by [`powertrain`](), the resulting congested speeds impact vehicle [`fuel-efficiency.`]() Further adjustments are applied to reflect any [`ITS-speed smoothing`]() and [`eco-drive`]() programs that may not affect delay but reduce acceleration and deceleration with associated impacts on fuel efficiency.  xxxNo fuel efficiency adjustments for congestion or policies are made to non-urban roadway VMT.  The delays faced by each household and associated fuel economy impacts are applied to each individual household's VMT and vehicles. Resulting overall average speeds, delays, and DMVT proportions, by road class at each congestion level on urban and non-urban roads are also tabulated along with the resulting average per mile congestion fees paid, if any, and overall [`vehicle hours of delay (VHD)`] by [`vehicle group`]().
 
+[`LDV`]() VMT is allowed to re-allocate between freeways and arterials to balance demand (VMT) and roadway supply (lane-miles) through a generalized cost framework (including roadway speed and congestion fees, if any). Roadway supply (i.e., capacity) is adjusted by delay-reducing [`ITS-operations policies.`]() Based on fuel-speed curves by [`powertrain`](), the resulting congested speeds impact vehicle [`fuel-efficiency.`]() Further adjustments are applied to reflect any [`ITS-speed smoothing`]() and [`eco-drive`]() programs that may not affect delay but reduce acceleration and deceleration with associated impacts on fuel efficiency.  xxxNo fuel efficiency adjustments for congestion or policies are made to non-urban roadway VMT.  The delays faced by each household and associated fuel economy impacts are applied to each individual household's VMT and vehicles. Resulting overall average speeds, delays, and DMVT proportions, by road class at each congestion level on urban and non-urban roads are also tabulated along with the resulting average per mile congestion fees paid, if any, and overall [`vehicle hours of delay (VHD)`] by [`vehicle group`]().
+
+<!-- 
 ==FUTURE DAN add congestion model figure from ([VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 33)
+-->
 
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
@@ -347,16 +361,19 @@ The resulting average speeds, delay and DMVT proportions, by road class at each 
 
 [_Calculate Mpg Mpkwh Adjustments_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#95-calculatempgmpkwhadjustments-module>). Adjustments to [`fuel efficiency`]() (MPG and MPKwhr) for all [`Vehicle Groups`]() resulting from traffic congestion, [`congestion fees`](), [`ITS-speed smoothing`]() (i.e. active traffic management which reduces speed variation), and [`eco-driving`]() are calculated. The fuel-speed curves vary by [`road class`](), [`congestion powertrains`]() (LdIce, LdHev, LdEv, HdIce) and, where applicable [`vehicle type`](), relative to reference speeds by [`road class`](). The adjustments are based on drive-cycle level simulation research ([Bigazzi and Clifton, Task 1 Report, 2011](https://github.com/VisionEval/VisionEval/tree/master/sources/modules/VETravelPerformance/inst/extdata/sources)).
 
-xxxNote:  No adjustments are made for [`ITS policies`]() (standard and speed smoothing policies) or [`eco-drive`]() programs on 'other' road classes (non-freeway or arterials) and non-urbanized roads, which are assumed to be uncongested. 
+Note:  No adjustments are made for [`ITS policies`]() (standard and speed smoothing policies) or [`eco-drive`]() programs on 'other' road classes (non-freeway or arterials) and non-urbanized roads, which are assumed to be uncongested. 
 
-[_Adjust Household Vehicle MPg Mpkwh_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#96-adjusthhvehiclempgmpkwh-module>). Implements the [`fuel economy`]() (MPG and MPKwh) adjustments of household vehicles (including Car Service VMT), reflecting the effects of [`congestion`](), [`congestion fees`](), [`ITS-speed smoothing`](), and [`eco-driving`]() that were calculated elsewhere. These adjustments vary by vehicle [`powertrain`](), [`vehicle type`](), and the proportion of the household's travel that is driven on urban and non-urban[xxxsame as rural?] roads within the [`metropolitan area`](). Joint effects are calculated as the product of congestion speed effects and the maximum of implemented speed-smoothing policies (eco-driving & ITS-speed smoothing).
+[_Adjust Household Vehicle MPg Mpkwh_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#96-adjusthhvehiclempgmpkwh-module>). Implements the [`fuel efficiency`]() (MPG and MPKwh) adjustments of household vehicles (including Car Service VMT), reflecting the effects of [`congestion`](), [`congestion fees`](), [`ITS-speed smoothing`](), and [`eco-driving`]() that were calculated elsewhere. These adjustments vary by vehicle [`powertrain`](), [`vehicle type`](), and the proportion of the household's travel that is driven on urban and non-urban[xxxsame as rural?] roads within the [`metropolitan area`](). Joint effects are calculated as the product of congestion speed effects and the maximum of implemented speed-smoothing policies (eco-driving & ITS-speed smoothing).
 
 # 5. Household Costs & Budgets
 
 Two adjustments are made in response to household budgets.
-[`Auto ownership costs`]() are calculated and an adjustment is made to the number of household owned autos if the costs are less than switching to a 'High' level [`Car Service`](), where available (subject to input limits on [`Car Service substitutability`]()). [`Vehicle ownership costs`]() include [`financing, depreciation, insurance`]() (unless in [`PAYD program`]()), [`annual registration fees`](), and [`residential parking fees`]().[redundant definition?xxx]
+[`Auto ownership costs`]() are calculated and an adjustment is made to the number of household owned autos if the costs are less than switching to a 'High' level [`Car Service`](), where available (subject to input limits on [`Car Service substitutability`]()). [`Vehicle ownership costs`]() include [`financing, depreciation, insurance`]() (unless in [`PAYD program`]()), [`annual registration fees`](), and [`residential parking fees`]().
 
-Additionally, in order to respond to pricing policies and energy costs, VisionEval imposes a budget limitation. Household VMT is constrained such that annual [`vehicle operating costs`]() must stay below a maximum share of annual household income, or budget limit.  A household-specific average annual vehicle operating costs is first calculated, including [`out-of-pocket per mile costs`]() for each household owned and Car Service vehicles used by the household, as well as time-equivalent cost ([`input access times`](), estimates of VMT  at congested speeds, and [`value-of-time`]() input). Vehicle operating costs determine the proportional split of VMT among household vehicles. Out-of-pocket costs include the energy, [`Maintnance, Rxxx, Tires`], [`road use taxes`]() (including [`EV surcharge`]() and optional calculation of [`fee to fully recover road costs`]()), work/non-work [`parking`](), [`PAYD insurance`](), input share of [`carbon`]() and other [`social costs`](), as well as [`CarService fees`]() by the household. [redundant definition?xxx]
+Additionally, in order to respond to pricing policies and energy costs, VisionEval imposes a budget limitation. Household VMT is constrained such that annual [`vehicle operating costs`]() must stay below a maximum share of annual household income, or budget limit.  A household-specific average annual vehicle operating costs is first calculated, including [`out-of-pocket per mile costs`]() for each household owned and Car Service vehicles used by the household, as well as time-equivalent cost ([`input access times`](), estimates of VMT  at congested speeds, and [`value-of-time`]() input). Vehicle operating costs determine the proportional split of VMT among household vehicles. Out-of-pocket costs include the energy, [`Maintenance, Repair, & Tires`], [`road use taxes`]() (including [`EV surcharge`]() and optional calculation of [`fee to fully recover road costs`]()), work/non-work [`parking`](), [`PAYD insurance`](), input share of [`carbon`]() and other [`social costs`](), as well as [`CarService fees`]() by the household. 
+
+<!--[redundant definition?xxx]
+-->
 
 The following sections describe each module that contributes to this concept.
 
@@ -376,10 +393,10 @@ Household vehicle ownership is adjusted based on a comparison of the cost of own
 ### **Auto Operating Cost & Adjustment**
 
 [_Calculate Vehicle Operating Cost_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#97-calculatevehicleoperatingcost-module>).
-A composite per mile costs are calculated as out-of-pocket cost for various household and CarService vehicle VMT (see below) is combined with cost equivalent of travel time (access and VMT times average speed). Total costs result from applying this vehicle-specific cost rate to each vehicle's VMT, where VMT is split among household vehicles (including car services used by household members) as a (reciprocal) function of this vehicle-specific composite cost rate:
+A composite per mile cost is calculated as [`out-of-pocket cost`]() for various household and CarService vehicle VMT (see below), combined with cost equivalent of travel time (access time and travel time at congested speeds times [Value-of-time (VOT)`]()). Total costs result from applying this vehicle-specific cost rate to each vehicle's VMT, where VMT is split among household vehicles (including car services used by household members) as a (reciprocal) function of this vehicle-specific composite cost rate:
 * **Vehicle maintenance, repair, and tire cost** [`(MRT)`]() is calculated as a function of the [`vehicle type`](), [`vehicle powertrain`]() and vehicle age is calculated based on data from the American Automobile Association (AAA) and the Bureau of Labor Statistics (BLS). 
 * **Fuel and energy costs** are calculated as energy rates time average fuel efficiency (miles per gallon or Kwhr electricity). 
-* **Gas taxes** ($/gallon or EV vehicle surcharge tax)  .....
+* **Gas taxes** Federal, state and local per gallon taxes to cover road costs. For Electric vehicles, an equivalent per mile cost is calculated and can be applied to some or all electric vehicles ($/gallon or EV vehicle surcharge tax).
 * **Other Road Cost Recovery taxes** (i.e. VMT tax) is a user input. If the (optional) [BalanceRoadCostsAndRevenues module]() is run, an extra VMT tax is calculated that recovers household share of road costs, consistent across all model households.
 * **Congestion fees** is calculated from the average congestion price ($/mile) calculated for travel in urban roads in the Marea multiplied by the proportion of household travel occurring on urban roads[what is this?xxx]. 
 * **Carbon tax** & **other social cost fees**: Carbon cost per mile is calculated as the input price of carbon times the average household emissions rate (grams/mile), a VMT-weighting of all vehicles in the household.  Of the other social costs, some are per gallon (non-EV vehicle miles) others per mile (regardless of powertrain).  The full per mile costs are discounted to only reflect the input [`proportion of social cost paid by user`]().
@@ -390,16 +407,19 @@ NOTE:  Residential parking costs are included in the vehicle ownership not per m
 
 [_Balance Road Costs And Revenues_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#99-balanceroadcostsandrevenues-module>).
 Optionally, an extra mileage tax ($/mile) for household vehicles needed to make up any difference in the cost of constructing, maintaining, and operating roadways and the revenues from fuel, VMT, and congestion taxes. 
-Optionally, an additional mileage fee ($/mile) on household travel is calculated that would fully pay for roadway costs attributable to household vehicle travel. The cost of existing and new freeway and arterial lane-miles by Marea is calculated from the difference in input lane-miles relative to the base year and input unit road costs (constructing, maintaining, and operating). Reductions in lane-miles are ignored. The proportion of road costs attributable to households is set as the ratio of household VMT divided by the sum of household (including CarService), commercial service, and car-equivalent heavy truck VMT (multiply by [`PCE`]()).  [[Average road taxes collected per household vehicle mile are calculated as a weighted average of the average road tax per mile of each household (calculated by the 'CalculateVehicleOperatingCost' module) using the household VMT (calculated by the 'BudgetHouseholdDvmt' module) as the weight. -- Doesn't annual veh reg fee also contribute?xxx]]
+Optionally, an additional mileage fee ($/mile) on household travel is calculated that would fully pay for roadway costs attributable to household vehicle travel. The cost of existing and new freeway and arterial lane-miles by Marea is calculated from the difference in input lane-miles relative to the base year and input unit road costs (constructing, maintaining, and operating). Reductions in lane-miles are ignored. The proportion of road costs attributable to households is set as the ratio of household VMT divided by the sum of household (including CarService), commercial service, and car-equivalent heavy truck VMT (multiply by [`PCE`]()).  Average road taxes collected per household vehicle mile are calculated as a weighted average of the average road tax per mile of each household (calculated by the 'CalculateVehicleOperatingCost' module) using the household VMT (calculated by the 'BudgetHouseholdDvmt' module) as the weight. Currently no annual fees contribute to road cost recovery. 
 
 [_Budget Household Dvmt_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#98-budgethouseholddvmt-module>).  Household VMT is adjusted to keep within the household's vehicle operating cost budget. The maximum proportion of income the household is willing to pay for vehicle operations is estimated based CES data, where the proportions vary with income. The household's DMVT is then reduced as needed to keep annual vehicle operating cost within that share of the household's annual income. Annual vehicle operating costs include the household's VMT times their own [`per mile vehicle costs`](), adding credits for selected annual payments (annual work parking fee if in a [`work parking cash-out program`](), annual vehicle insurance if in a [`PAYD insurance program`](), and annual auto ownership costs if [`car service program`]() reduced auto ownership). The module relies on aggregate survey data from the U.S. Bureau of Labor Statistics (BLS) Consumer Expenditure Survey (CES) for years 2003-2015.
 
-
+<!-- 
 [[========DELETE BELOW HERE]]
 ==FUTURE:  RICK to provide top-level version for Perf measures to update above.  Detail will go on a "more" page and/or into Concepts above or their "more" pages. Set-up, Processing & Validation topics will be a separate page possibly linked to "Getting Started"
+-->
 
 # 7. Performance Metrics
 VisionEval generates a large set of performance metrics at varying summary levels. Several pre-defined metrics are compiled for mobility, economic, land use, environmental, and energy categories in each model run. They can be tabulated for individual scenarios or compared to other scenarios, as well as visualized using VEGUI. 
+
+<!--  Tara thinks this is too detail and a repeat of early concepts...is there another home?
 
 The assumptions, data, and calculations required to compile the metrics are quite complex, and a substantially amount of the VisionEval inputs and code are devoted to this task. Default values have been compiled from a variety of sources, enabling the user to begin using VisionEval without acquiring the domain knowledge that would enable them to build the input data themselves. The assumptions and inputs can be modified by advanced users, as all of the parameters are specified as input data. It is planned that several different databases will be contributed by users and vetted by the VisionEval community, enabling a variety of different futures to be simulated.  
 
@@ -417,10 +437,12 @@ The performance metrics are generated through several steps:
 + The vehicle operating cost (VOC) is used to allocate VMT across all vehicles in each simulated household. The average out-of-pocket costs are calculated, as well as social and enviromental costs and road use taxes. These metrics are all calculated per mile of vehicle travel. 
 + The average household VMT is adjusted to fit within household VOC budgets. If the calculated VMT exceeds the maximum amount the household is assumed to be willing to pay their VMT is reduced to fit within the budget.
 + An extra mileage tax is calculated for household vehicles needed to make up any difference in the cost of constructing, maintaining, and operating roadways and projected revenues from fuel, VMT, and congestion taxes. The costs and revenues are calculated based upon assumed rates per mile for the modeled region.
+-->
 
-The intermediate data generated during these steps are compiled as systemwide performance metrics, both in absolute and per-capita terms. Traditional transportation network metrics such as VMT, vehicle and person hours of travel, and total delay are easily compiled by defined areas within the model. Likewise, emission estimates and fuel consumption are tabulated. These can be viewed in standard reports, but often more effectively view in the VEGUI dashboard, especially when comparing such values between scenarios. 
+The intermediate data generated during the various VisionEval module steps can be compiled as performance metrics, both in absolute and per-capita terms and at various geographies. Traditional transportation network metrics such as VMT, vehicle and person hours of travel, and total delay are easily compiled by overall or focused areas within the model. Likewise, emission estimates and fuel consumption are tabulated. These can be viewed in standard reports, but often more effectively view in the VEGUI dashboard, especially when comparing such values between scenarios. 
 
-* INPUTS [ does this apply here?xxx] examples follow...
+One Example of a set of region-wide performance metrics used by Oregon DOT follows:
+
   * Mobility
     * Daily VMT per capita
     * Annual walk trips per capita
@@ -443,14 +465,21 @@ The intermediate data generated during these steps are compiled as systemwide pe
     * Average all vehicle fuel efficiency (net miles per gallon)
     * Annual external social costs per households (total/% paid)
 
+<!--
 _Specific list of metrics under each category above could correspond to standard CSV/GUI outputs we are working on. ODOT outputs use classification above, like in [RV Strategic Assessment Report](https://www.rvmpo.org/images/studies/2015-strategic-assessment/Strategic_Asessment_Final_Report.pdf)  (Table 2 basic scenarios & appendix Table 3C for selected unidimensional multiruns)._
+-->
 
 * EXPORTING DATA
 
-Most of the data generated during a VisionEval model run can be exported using [exporter.R](https://github.com/VisionEval/VisionEval-Dev/blob/development/sources/tools/exporter.R) if desired for further analyses. The user can mine and visualize the data using a variety of open source and proprietary tools.  This provides the user with considerable flexibility for creating more detailed statistics than those provided by the program, as inputs to other models (e.g., emissions models, economic impact models) and visualization tools, and compilation of additional performance metrics.
+Most of the data generated during a VisionEval model run can be exported (using [exporter.R](https://github.com/VisionEval/VisionEval-Dev/blob/development/sources/tools/exporter.R)) if desired for further analyses. The user can then mine and visualize the data using a variety of open source and proprietary tools.  This provides the user with considerable flexibility for creating more detailed statistics than those provided by the program. These VisionEval outputs might further serve as inputs to other models (e.g., emissions models, economic impact models) and visualization tools, and compilation of additional performance metrics.
+
+<!-- 
+Brian Gregor has an idea of how to use code input specs to identify what modules influence what other modules...much like Tara's idea below but at a more aggregate level.
 
 _Add a matrix that maps the outputs to the "influencing variables", so people know what levers to get that outcome, and diagnostics can figure out why expected output did not occur. I've created such a [cheat sheet](https://github.com/VisionEval/VisionEval/wiki/documents/RSPM-TFLmodelVariables_May2017.pdf) for PSU multi-modal model equations (input variables for each equation), but is still too detailed (eg. equations for urban & non-urban and trips & trip length), or maybe keep detailed version for elsewhere, and less detailed version for here.  There is also the Q of how to represent secondary effects,eg. income impacts auto-ownership, which indirectly impacts bike usage. Alternatively could just discuss each topic and influencing factors in text._
+-->
 
+<!--  These seem like considerations that are too detailed for the top-level Primer
 * BEST PRACTICES
 
 Considerable work has gone into the design, estimation, and verification of the calculations and the data used for them. Most of the underlying data can be revised or replaced by advanced users, but there are otherwise few user-defined inputs or options. In a sense there are few best practices that typical users will need to consider:
@@ -458,6 +487,7 @@ Considerable work has gone into the design, estimation, and verification of the 
 + Staying within the same data series used to build the default datasets is recommended, as it ensures that underlying methods of creating the data are consistent and well-understood. For example, the congestion estimates by metropolitan areas from the [Urban Mobility Report](https://mobility.tamu.edu/umr/) is not only consistently calculated by urban area, but also benefits from a widely accepted methodology refined over two decades of experience.
 + Users not intimately familiar with the underlying modules are encouraged to change on parameter or assumption at a time and to carefully evaluate the effects compared to previous run using the default inputs.
 + It might be tempting to zero out the social costs associated with VOC calculations under the presumption that users do not perceive or pay them. The differences between perceived out-of-pocket and full-cost accounting is important when using behavioral models, but correctly simulating user perceptions are not the point in VisionEval. Rather, an unbiased and objective analysis of future consequences of decisions and trends are desired. Thus, full-cost accounting metrics such as social costs and extra mileage taxes should simply be ignored when ranking alternatives rather than removing them from the simulation, as they are outcomes rather than factors that influence allocations or other modules within the model. 
+-->
 
 # 9. Validation
 
@@ -508,7 +538,9 @@ There are several options for making adjustments in order to calibrate and valid
 + _Model estimation data_: Several modules use data specific to the region where the model is deployed, such as household synthesis. Functions within each module generate cross-tabulations required from these data.  Census PUMS data from Oregon were used to develop the original models, and should be replaced with [`Census PUMS`]() data for the modeled area.
 + _Model estimation scripts:_ An advanced user or developer can make adjustments to the model code itself in order to facilitate better matching observed local behavior or patterns. This, of course, is the most difficult option and opens up potential for significant errors, but it is possible for users that know what they are doing.
 
-The main validation targets have historically included household income, vehicle ownership, vehicle miles of travel, and fuel consumption. The number of workers and drivers within each geography have recently become more widely used. These statistical comparisons can be made for the modeled area as a whole or for large geographies nested within them (e.g., Azones, Mareas). 
+The main validation targets have historically included household income, vehicle ownership, vehicle miles of travel, and fuel consumption. The number of workers and drivers within each geography have recently become more widely used. These statistical comparisons can be made for the modeled area as a whole or for large geographies nested within them (e.g., Azones, Mareas). Sensitivity tests should be performed to evaluate the reasonableness (eg. correct direction and magnitude) of the VisionEval output estimates. Comparable community applications of VisionEval may also provide a reasonableness check that the model is functioning appropriately. 
+
+Note: HPMS definition of VMT differs from that of VisionEval.  VisionEVal reports on all household travel regardless of where it occurs, and adds Commercial vehicle and Heavy Duty Truck and Bus travel on MPO roads.  HPMS reports vehicular travel of all modes on roads within the MPO boundary. 
 
 Additional detail on model validation can be found [here](https://github.com/visioneval/VisionEval/wiki/VE-Validation--UNDER-CONSTRUCTION).
 
