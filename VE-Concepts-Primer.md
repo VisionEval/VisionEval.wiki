@@ -45,7 +45,7 @@ Notwithstanding its typical application as a strategic model, VisionEval does al
 
 | Base Concept |  |  |  |  |
 | ------ | ----------- | ----------- | ----------- | ----------- |
-| **Household Synthesis & Land Use** | [Concepts](#1-household-synthesis--land-use) | [Definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions)| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION) |
+| **Household Synthesis & Land Use** | [Concepts](#1-household-synthesis--land-use) | [Definitions]()| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices]() |
 | **Household Multi-modal Travel** | [Concepts](#2-household-multi-modal-travel) | Definitions | Inputs | Best Practices |
 | **Vehicles, Fuels & Emissions** | [Concepts](#3-vehicles--fuels--emissions) | Definitions | Inputs | Best Practices |
 
