@@ -85,20 +85,28 @@ Specific files for each Vehicle group are noted below: [redundant with table abo
 
 xxxwhere fits?xxxNote:  Literature review of [`fuel efficiency`]() improvements found that [`Speed smoothing`] policies could only reasonably achieve a portion of the theoretical maximum; 50% from ITS-Speed Smoothing policies and 33%Fwys/21%Arterials for eco-drive programs. These ratios are applied to arrive at the highest achievable impact given a user input of full deployment (input of 1=100%). 
 
-* **Congestion Fees.** [marea_congestion_charges.csv]
+* **Congestion Fees.**  xxxalso in Concept#5 Budgets? [marea_congestion_charges.csv]
 
 
 # Inputs: 5. Household Costs & Budgets
-* **Household Budget.**  US BLS CES data is used to estimate the maximum proportion of income the household is willing to pay for vehicle operations. The proportion varies with income.
-* **Road Infrastructure Costs.**  For estimating the VMT fee to fully recover road costs, inputs specify road unit costs ($/light-duty VMT or $/lane-mile) for freeway and arterial operation, preservation, modernization, and other. [`Passenger Care Equivalent (PCE)`]() input is used in optional mileage fee for full road cost recovery [[and congestion model?]] [region_road_cost.csv]
+* **Household Travel Budget.**  US BLS CES data is used to estimate the maximum proportion of income the household is willing to pay for vehicle operations . The proportion are default parameters within the model that vary with income, ranging from 30% for low income to less than 10% for high income. [xxxNot an input, should we include here?]
 
-* **Per Mile Vehicle Costs.**  paragraph.....
-[azone_vehicle_access_times.csv][azone_fuel_power_cost.csv][azone_veh_use_taxes.csv][region_prop_externalities_paid.csv]
-[Optional region_co2e_costs.csv]
+* **Household CarService-Owned Auto substitution ** Per [Concept #1](), Car service characteristics by Azone and model run year, including cost per mile by [`CarService Level`](), average age of car service vehicles, and limits on households’ [`substitutability`]() by [`vehicle type`]() for owned vehicles. [azone_carsvc_characteristics.csv]
 
-* **Vehicle Ownership costs.** Azone inputs by year includes annual vehicle fees (flat fee and/or tax on vehicle value), and PAYD participation rates, residential parking limitations, that are combined with model-estimated ownership costs (financing, depreciation, insurance)  [azone_hh_veh_own_taxes.csv] [azone_payd_insurance_prop.csv]+ Concept#1[Payd][res pkg]
+* **Per Mile Vehicle Out-Of-Pocket Costs.**  Input assumptions on per mile costs used in calculating User annual operating costs that may be limited by the household's income-based maximum annual travel budget. This includes energy costs, car service fees, and fees to recover road and social costs, as noted below. 
+    * Energy Costs. Unit cost of energy to power household vehicles, both fuel ($/gallon) and electricity ($/kilowatt-hour). [azone_fuel_power_cost.csv]
 
-* **CarService**.  ..... substitution probability. Concept#1[carSvc inputs]
+    * CarService Fees. If Car Service are used, the per mile fees paid for that service, outside of energy costs. Per [Concept #1](), Car service characteristics cost per mile by [`CarService Level`]() by Azone and model run year.[]
+
+    * Road Cost Recovery VMT fee. Inputs include per mile gas tax or levying a fuel-equivalent tax on travel by some/all electric vehicles (PevSurchgTaxProp), for their use of roads in lieu of gas purchases. User can also directly specify a VMT (mileage) fee, to further recover road costs, or (optional) flag VisionEval to iteratively estimate the VMT fee to fully recover road costs incurred by household VMT.  This user-estimated VMT fee, utilizes user inputs on unit costs for freeway and arterial operation, preservation, modernization, and other($/light-duty VMT or $/lane-mile). [xxxIs PCE used here or only in congestion model?][xxxflag??.csv][region_road_cost.csv][azone_veh_use_taxes.csv]
+
+    * Social Cost Recovery/Carbon Fees.  (Optional) Inputs allow per mile fee to cover social costs or externalities, not recovered in this way today, but instead incur costs elsewhere in the economy (e.g., safety, health).  This is the cost imposed on society and future generations, not the cost to the vehicle user. This requires assumptions on the cost incurred from these externalities (per mile, per gallon) and the proportion to be paid by drivers as a per mile fee (varies by vehicle powertrain).  The proportion of carbon costs (e.g., impact on fuel price from cap & trade policy) imposed on drivers is specified separately from other social costs, so it can be assessed on its own if desired; including (optionally) specifying the cost of carbon to over-ride the default value of carbon. [region_prop_externalities_paid.csv][region_co2e_costs.csv]
+
+* **Per Mile Time-Equivalent Costs.**  Only included in XXX calculations...includes travel time (model-calculated), plus time to access vehicle on both ends of trip (between vehicle parking location and origin or end destination), multiplied by value of time (default model parameter).[azone_vehicle_access_times.csv][model_parameters.jsn]
+
+* **Annual Vehicle Ownership costs.** Azone inputs by year includes annual vehicle fees (flat fee and/or tax on vehicle value), PAYD insurance participation rates, residential parking limitations and fees, that are combined with model-estimated ownership costs (financing, depreciation, insurance)  [azone_hh_veh_own_taxes.csv] [azone_payd_insurance_prop.csv]+ xxxConcept#1[Payd][res pkg]
+
+* **Congestion Fees.** xxxIs this only in Concept#4 re: congestion?[marea_congestion_charges.csv]
 
 ===========KEEP THIS?
 
@@ -178,33 +186,3 @@ Electric Emissions Rate (Co2e lbs/ kwhr) of electricity consumed
 
 Since electricity generation varies across the state, a local input to the model is the average cost and GHG emission rates of the local area.  The average cost of electricity per kilowatt hour (kWh) in dollars across the metropolitan study area is included in the file costs.csv, while the emissions rate (in average pounds of CO2 equivalents generated per kilowatt hour of electricity consumed by the end user) by district and forecast year is found in a separate input file (power_co2.csv).  Statewide default values for these inputs are available, if no local source is obtained.
 
-
-## 5 Household Costs & Budgets
-* azone_vehicle_access_times.csv file contains user inputs regarding the average access times for owned vehicles and car service vehicles by Azone and model run year. Access time includes the time to get from the origin to the vehicle (or in the case of taxi or TNC, the time for the vehicle to get to the traveler) and the time to get from the vehicle to the destination (including time to park the vehicle). The input fields are:
-  * OwnedVehAccessTime: Average amount of time in minutes required for access to and egress from a household-owned vehicle for a trip.
-  * HighCarSvcAccessTime: Average amount of time in minutes required for access to and egress from a high service level car service for a trip.
-  * LowCarSvcAccessTime: Average amount of time in minutes required for access to and egress from a low service level car service for a trip.
-
-* azone_fuel_power_cost.csv file contains user inputs regarding the unit cost of vehicle fuel and electrical power. The input fields are:
-  * FuelCost: Retail cost of fuel per gas gallon equivalent in dollars.
-  * PowerCost: Retail cost of electric power per kilowatt-hour in dollars.
-
-* azone_veh_use_taxes.csv file contains user inputs regarding vehicle use taxes including fuel tax and VMT (mileage) tax. It also includes input for levying a fuel-equivalent tax on travel by plug-in vehicles. The input fields are:
-  * FuelTax: Tax per gas gallon equivalent of fuel in dollars.
-  * VmtTax: Tax per mile of vehicle travel in dollars.
-  * PevSurchgTaxProp: Proportion of equivalent gas tax per mile paid by hydrocarbon fuel consuming vehicles to be charged to plug-in electric vehicles per mile of travel powered by electricity.
-
-* region_prop_externalities_paid.csv file contains user inputs regarding the proportion of vehicle externality costs (climate change costs, other costs) that are paid by vehicle users. The input fields are:
-  * PropClimateCostPaid: Proportion of climate change costs paid by users (i.e. ratio of carbon taxes to climate change costs).
-  * PropOtherExtCostPaid: Proportion of other social costs paid by users.
-
-* Optional region_co2e_costs.csv file allows users to specify a different cost of carbon pollution than the cost included as a model parameter. Note that this is the cost imposed on society and future generations, not the cost to the vehicle user. To calculate the user cost, this cost is multiplied by the PropClimateCostPaid.
-  * CO2eCost: Environmental and social cost of CO2e emissions per metric ton.
-
-* region_road_cost.csv file includes unit costs for freeway and arterial operation, preservation, modernization, and other costs. Following are the input fields:
-  * RoadBaseModCost: Average base modernization cost per light-duty vehicle mile traveled (dollars per vehicle mile). Base modernization includes roadway improvements exclusive of addition of lanes.
-  * RoadPresOpMaintCost: Average road preservation, operations, and maintenance cost per light-duty vehicle mile traveled (dollars per vehicle mile).
-  * RoadOtherCost: Average other road cost (e.g. administration, planning, project development, safety) per light-duty vehicle mile traveled (dollars per vehicle mile).
-  * FwyLnMiCost: Average cost to build one freeway lane-mile (dollars per lane-mile).
-  * ArtLnMiCost: Average cost to build one arterial lane-mile (dollars per lane-mile).
-  * HvyTrkPCE: Passenger car equivalent (PCE) for heavy trucks. PCE indicates the number of light-duty vehicles a heavy truck is equivalent to in calculating road capacity.* 
