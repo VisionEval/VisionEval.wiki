@@ -305,7 +305,7 @@ FOR MORE INFORMATION:
 
 ### **Household Vehicle Table**
 [_Create Vehicle Table_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#64-createvehicletable>).
-Creates a [`vehicle table`]() with a record for every vehicle owned by the household, and additional vehicle records are added to reach the household’s number of workers. Each vehicle record is populated with household ID and geography fields (azone, marea) and [`time-to-access vehicle`]() attributes. Each vehicle record is either “own” or (worker without a vehicle) assigned access to a [`Car Service level`](), depending upon coverage in the household’s home Azone.
+Creates a [`vehicle table`]() with a record for every vehicle owned by the household, and additional vehicle records are added to reach the household’s number of driving age persons. Each vehicle record is populated with household ID and geography fields (azone, marea) and [`time-to-access vehicle`]() attributes. Each vehicle record is either “own” or (worker without a vehicle) assigned access to a [`Car Service level`](), depending upon coverage in the household’s home Azone.
 
 [_Assign Vehicle Type_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#63-assignvehicletype>).
 Identifies how many household vehicles are light trucks and how many are automobile as a function of number of vehicles, person-to-vehicle and vehicle-to-driver ratios, number of children, dwelling unit type, income, density, and urban mixed use (in metropolitan areas).
