@@ -51,8 +51,8 @@ Notwithstanding its typical application as a strategic model, VisionEval does al
 
 |Adjustments |  |  | 
 | ----------- | ----------- | ----------- |
-| **Congestion** | [Concepts](#4-congestion) | Definitions | Inputs | Best Practices |
-| **Household Costs & Budgets** | [Concepts](#5-household-costs--budgets) | Definitions | Inputs | Best Practices |
+| **Congestion** | [Concepts](#4-congestion-adjustment) | Definitions | Inputs | Best Practices |
+| **Household Costs & Budgets** | [Concepts](#5-household-costs--budgets-adjustment) | Definitions | Inputs | Best Practices |
 
 | |  |  | 
 | ----------- | ----------- | ----------- |
@@ -340,7 +340,7 @@ Assigns vehicle ages to each household vehicle and [`Car Service`]() vehicle use
 [_Calculate Commercial Energy And Emissions_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#910-calculatecomenergyandemissions-module>). The energy consumption and carbon emissions of [`heavy trucks`]() and [`commercial service`]() VMT (no vehicles) are calculated by on-road (not sales) year. VMT shares of Commercial Service [`powertrains`]() by [`vehicle type`]() and [`Heavy truck`]() powertrains are calculated (package default or user input). Any [`fuel efficiency`]() (MPG and MPKWH) adjustments are then applied, due to policies ([`ecodriving`](), [`ITS speed-smoothing`]()) and/or congestion (including effects of any [`ITS-operational`]() and [`congestion fee`]() policies)[see Concept #4](#4-congestion). Ecodriving applies only to [`ICE`]() vehicles, and [`ITS-operational policies`]() and congestion apply only in [`Metropolitan area`]().  Both vary by [`powertrain`]() and for commercial vehicles, [`vehicle type`](). Combining [`fuel efficiency`]() and VMT [Concept #2](#2-household-multi-modal-travel) results in estimates of energy usage (fuel and electricity). Fuel carbon intensity for these modes is calculated by [`Metropolitan area`]() and/or region and applied to fuel and electricity usage to estimate CO2e emissions.
 
 
-# 4. Congestion  
+# 4. Congestion Adjustment 
 Congestion, only calculated on [`urbanized`]() roads, a subset of [`metropolitan area`]() roads, requires estimating and combining together the VMT of all [`Vehicle Groups.`]() For non-household vehicles, baseyear VMT is calculated directly from inputs and model parameters, while future year is a function of the input [`growth basis.`]() Initial allocations of DMVT across [`road class`]() is based on input values. 
 
 [`LDV`]() VMT is allowed to re-allocate between freeways and arterials to balance demand (VMT) and roadway supply (lane-miles) through a generalized cost framework (including roadway speed and congestion fees, if any). Roadway supply (i.e., capacity) is adjusted by delay-reducing [`ITS-operations policies.`]() Based on [`fuel-speed curves`]() by [`powertrain`](), the resulting congested speeds impact vehicle [`fuel-efficiency.`]() Further adjustments are applied to reflect any [`ITS-speed smoothing`]() and [`eco-drive`]() programs that may not affect delay but reduce acceleration and deceleration with associated impacts on fuel efficiency.  xxxNo fuel efficiency adjustments for congestion or policies are made to non-urban roadway VMT.  The delays faced by each household and associated fuel economy impacts are applied to each individual household's VMT and vehicles. Resulting overall average speeds, delays, and DMVT proportions, by [`road class`]() at each [`congestion level`]() on urbanized and other roads are also tabulated along with the resulting average per mile [`congestion fees`]() paid, if any, and overall [`vehicle hours of delay (VHD)`] by [`vehicle group`]().
@@ -376,7 +376,7 @@ Note:  No adjustments are made for [`ITS policies`]() (standard and speed smooth
 
 [_Adjust Household Vehicle MPg Mpkwh_](<https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#96-adjusthhvehiclempgmpkwh-module>). Implements the [`fuel efficiency`]() (MPG and MPKwh) adjustments of household vehicles (including Car Service VMT), reflecting the effects of [`congestion`](), [`congestion fees`](), [`ITS-speed smoothing`](), and [`eco-driving`]() that were calculated elsewhere. These adjustments vary by vehicle [`powertrain`](), [`vehicle type`](), and the proportion of the household's travel that is driven on urban and non-urban[xxxsame as rural?] roads within the [`metropolitan area`](). Joint effects are calculated as the product of congestion speed effects and the maximum of implemented speed-smoothing policies (eco-driving & ITS-speed smoothing).
 
-# 5. Household Costs & Budgets
+# 5. Household Costs & Budgets Adjustment
 
 Two adjustments are made in response to household budgets.
 [`Auto ownership costs`]() are calculated and an adjustment is made to the number of household owned autos if the costs are less than switching to a 'High' level [`Car Service`](), where available (subject to input limits on [`Car Service substitutability`]()). [`Vehicle ownership costs`]() include [`financing, depreciation, insurance`]() (unless in [`PAYD program`]()), [`annual registration fees`](), and [`residential parking fees`]().
