@@ -32,6 +32,7 @@
 ### Software Management
 - [[Goals and Objectives|Goals-and-Objectives-of-VisionEval-Model-System]]
 - [[Working Together |Working-Together]]
+  - [[Release Notes Template and Changelog | Changelog-for-new-versions]]
 - [[Automated Testing|Automated-Testing]]
 - [[Contribution Review Criteria|Contribution-Review-Criteria]]
 - [[Modules and Packages|Modules-and-Packages]]
