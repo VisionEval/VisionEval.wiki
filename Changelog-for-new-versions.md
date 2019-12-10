@@ -44,4 +44,4 @@ d. Note that there’s no helper function to run VESTATE from the command line y
 | 0.1.1   |  Numerous updates to VELandUse and other modules              |
 | 1.0     |  Added `ve.export` <br> Fixed bugs in unit conversions <br> Fixed issue with Azone file order dependence <br> |
 | 1.0.1   |                 |
-| 1.0.2   |                 |
+|         |                 |
