@@ -9,8 +9,8 @@ VisionEval differs from traditional travel demand models both in how it works an
 Throughout this primer, segments of a training recorded in September 2019 are included. This first video presents the key concepts in VisionEval as well as the geography:
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=4690
-" target="_blank"><img src="http://img.youtube.com/vi/-ylFbyLfhbw/0.jpg" 
-alt="VisionEval Training Concepts Overview" width="240" height="180" border="1" /></a>
+" target="_blank"><img src="Training/VE_Training_PSU_Overview.png" 
+alt="VisionEval Training Concepts Overview" width="240" height="180" border="5" /></a>
 
 
 ## What can I do with VisionEval?
@@ -24,6 +24,14 @@ VisionEval won't help us determine if a particular highway segment should be bui
 Ultimately, VisionEval is a system for asking a very broad range of "what if" questions about how the transportation system might perform, and how its benefits and costs might be distributed over the community.  It can efficiently process hundreds of scenarios looking at many different types of interventions, alternative policies, and hypothetical future conditions and travel behaviors. The results can inform strategic questions, helping decision makers answer questions such as "What are our options for achieving this performance result?" or "What are our risks if new transportation technologies develop in these different ways?"
 
 Using VisionEval to answer such questions does not make other types of modeling obsolete (such as travel demand models or corridor microsimulations). Instead, it helps to determine what is worth the effort to code into these more detailed models, and also to explore and document novel assumptions about the future that may require extra effort to implement, and that would be prohibitively expensive to explore through traditional planning models.
+
+Video overview of VisionEval strengths and limitations:
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=9304
+" target="_blank"><img src="Training/VE_Training_PSU_Strengths.png" 
+alt="VisionEval Training HH Strengths and Limitations" width="240" height="180" border="5" /></a>
+
+
 
 ## What does this page address?
 
@@ -186,6 +194,12 @@ Policies are added that apply to each Bzone and thus to households via their ass
 
 The following sections describe each module that contributes to this concept.
 
+Video overview of Household Synthesis and Land Use:
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=5371
+" target="_blank"><img src="Training/VE_Training_PSU_HHSynthesis.png" 
+alt="VisionEval Training Household Synthesis and Land use" width="240" height="180" border="5" /></a>
+
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
 [inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis), [best practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION), 
@@ -257,6 +271,13 @@ After adjusting VMT for household' budget limitations [Concept #5](#5-household-
 The following sections describe each module that contributes to this concept.  
 The modules are performed in this sequence, including budget adjustments in [Concept#5](#5-household-costs--budgets): (1) CalculateHouseholdDvmt with adj (cashout, payd, carSvc)  (2) CalculateVehicleOperatingCost (3) Adjust it to fit within BudgetHouseholdDvmt (4) ApplyDvmtReductions due to TDM/IIMP and Short Trips SOV Diversion. (5) 'CalculateVehicleTrips' and 'CalculateAltModeTrips'.
 
+Video overview of multi-modal travel:
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=5927
+" target="_blank"><img src="Training/VE_Training_PSU_HHMulti-Modal.png" 
+alt="VisionEval Training Household Multi-modal travel" width="240" height="180" border="5" /></a>
+
+
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
 [inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis), [best practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION), [Tutorials](),or [TrainingNotes]()
@@ -316,6 +337,13 @@ Note:  Individual vehicles are modeled for households, based on sales year defau
 
 The following sections describe each module that contributes to this concept.
 
+Video overview of Vehicles, Fuels, and Emissions
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=6747
+" target="_blank"><img src="Training/VE_Training_PSU_Vehicles.png" 
+alt="VisionEval Training Vehicles, Fuels, and Emissions" width="240" height="180" border="5" /></a>
+
+
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
 [inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis), [best practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION), 
@@ -356,6 +384,12 @@ Congestion, only calculated on [`urbanized`]() roads, a subset of [`metropolitan
 ==FUTURE DAN add congestion model figure from ([VE Training Slides](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_Training_Draft_Slides_3-15-19.pdf), slide 33)
 -->
 
+Video overview of congestion adjustment:
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=4690
+" target="_blank"><img src="Training/VE_Training_PSU_Congestion.png" 
+alt="VisionEval Training Adjust for Congestion" width="240" height="180" border="5" /></a>
+
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
 [inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis), [best practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION), 
@@ -394,6 +428,12 @@ Additionally, in order to respond to pricing policies and energy costs, VisionEv
 -->
 
 The following sections describe each module that contributes to this concept.
+
+Video overview of costs and budgets:
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=8739
+" target="_blank"><img src="Training/VE_Training_PSU_Budget.png" 
+alt="VisionEval Training HH Costs and Budgets" width="240" height="180" border="5" /></a>
 
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 

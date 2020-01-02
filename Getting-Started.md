@@ -6,7 +6,7 @@ This 45 minute video was recorded during a VisionEval Training at Portland State
 2019:
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=2203
-" target="_blank"><img src="http://img.youtube.com/vi/-ylFbyLfhbw/0.jpg" 
+" target="_blank"><img src="Training/VE_Training_PSU_Using.png" 
 alt="VisionEval Training Installation" width="240" height="180" border="5" /></a>
 
 ## Installation and Setup
