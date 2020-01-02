@@ -5,8 +5,7 @@ The VisionEval software framework is written in the R programming language for s
 This 45 minute video was recorded during a VisionEval Training at Portland State University in September 
 2019:
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=2203
-" target="_blank"><img src="Training/VE_Training_PSU_Using.png" 
+<a href="https://youtu.be/-ylFbyLfhbw?t=2203" target="_blank"><img src="Training/VE_Training_PSU_Using.png" 
 alt="VisionEval Training Installation" width="240" height="180" border="5" /></a>
 
 ## Installation and Setup
