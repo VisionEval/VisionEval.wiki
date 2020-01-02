@@ -32,7 +32,6 @@ Video overview of VisionEval strengths and limitations:
 alt="VisionEval Training HH Strengths and Limitations" width="300" height="166" border="5" /></a>
 
 
-
 ## What does this page address?
 
 The following _Topics of Interest_ provide more information about why and how you might want to use VisionEval, including what actions it can quantify and metrics it can report on for a region or a state.  The _Scenarios_ topic highlights how the quick runtime of VisionEval models enables evaluation of a large number of scenarios.
