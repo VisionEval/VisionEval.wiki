@@ -9,7 +9,7 @@ VisionEval differs from traditional travel demand models both in how it works an
 Throughout this primer, segments of a training recorded in September 2019 are included. This first video presents the key concepts in VisionEval as well as the geography:
 
 
-<a href="https://youtu.be/-ylFbyLfhbw?t=0" target="_blank"><img src="Training/VE_Training_PSU_Overview.png" alt="VisionEval Training Concepts Overview" width="300" height="166" border="5" /></a>
+<a href="https://youtu.be/-ylFbyLfhbw?t=4690" target="_blank"><img src="Training/VE_Training_PSU_Overview.png" alt="VisionEval Training Concepts Overview" width="300" height="166" border="5" /></a>
 
 
 ## What can I do with VisionEval?
