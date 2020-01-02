@@ -10,7 +10,7 @@ Throughout this primer, segments of a training recorded in September 2019 are in
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=4690
 " target="_blank"><img src="Training/VE_Training_PSU_Overview.png" 
-alt="VisionEval Training Concepts Overview" width="240" height="180" border="5" /></a>
+alt="VisionEval Training Concepts Overview" width="300" height="166"" border="5" /></a>
 
 
 ## What can I do with VisionEval?
@@ -29,7 +29,7 @@ Video overview of VisionEval strengths and limitations:
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=9304
 " target="_blank"><img src="Training/VE_Training_PSU_Strengths.png" 
-alt="VisionEval Training HH Strengths and Limitations" width="240" height="180" border="5" /></a>
+alt="VisionEval Training HH Strengths and Limitations" width="300" height="166"" border="5" /></a>
 
 
 
@@ -198,7 +198,7 @@ Video overview of Household Synthesis and Land Use:
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=5371
 " target="_blank"><img src="Training/VE_Training_PSU_HHSynthesis.png" 
-alt="VisionEval Training Household Synthesis and Land use" width="240" height="180" border="5" /></a>
+alt="VisionEval Training Household Synthesis and Land use" width="300" height="166"" border="5" /></a>
 
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
@@ -275,7 +275,7 @@ Video overview of multi-modal travel:
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=5927
 " target="_blank"><img src="Training/VE_Training_PSU_HHMulti-Modal.png" 
-alt="VisionEval Training Household Multi-modal travel" width="240" height="180" border="5" /></a>
+alt="VisionEval Training Household Multi-modal travel" width="300" height="166"" border="5" /></a>
 
 
 FOR MORE INFORMATION:
@@ -341,7 +341,7 @@ Video overview of Vehicles, Fuels, and Emissions
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=6747
 " target="_blank"><img src="Training/VE_Training_PSU_Vehicles.png" 
-alt="VisionEval Training Vehicles, Fuels, and Emissions" width="240" height="180" border="5" /></a>
+alt="VisionEval Training Vehicles, Fuels, and Emissions" width="300" height="166"" border="5" /></a>
 
 
 FOR MORE INFORMATION:
@@ -388,7 +388,7 @@ Video overview of congestion adjustment:
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=4690
 " target="_blank"><img src="Training/VE_Training_PSU_Congestion.png" 
-alt="VisionEval Training Adjust for Congestion" width="240" height="180" border="5" /></a>
+alt="VisionEval Training Adjust for Congestion" width="300" height="166"" border="5" /></a>
 
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
@@ -433,7 +433,7 @@ Video overview of costs and budgets:
 
 <a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=8739
 " target="_blank"><img src="Training/VE_Training_PSU_Budget.png" 
-alt="VisionEval Training HH Costs and Budgets" width="240" height="180" border="5" /></a>
+alt="VisionEval Training HH Costs and Budgets" width="300" height="166"" border="5" /></a>
 
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
