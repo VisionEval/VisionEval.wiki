@@ -192,7 +192,7 @@ The following sections describe each module that contributes to this concept.
 
 Video overview of Household Synthesis and Land Use:
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=5371" target="_blank"><img src="Training/VE_Training_PSU_HHSynthesis.png" alt="VisionEval Training Household Synthesis and Land use" width="300" height="166"" border="5" /></a>
+<a href="https://youtu.be/-ylFbyLfhbw?t=5371" target="_blank"><img src="Training/VE_Training_PSU_HHSynthesis.png" alt="VisionEval Training Household Synthesis and Land use" width="300" height="166"" border="5" /></a>
 
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
@@ -267,7 +267,7 @@ The modules are performed in this sequence, including budget adjustments in [Con
 
 Video overview of multi-modal travel:
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=5927" target="_blank"><img src="Training/VE_Training_PSU_HHMulti-Modal.png" alt="VisionEval Training Household Multi-modal travel" width="300" height="166" border="5" /></a>
+<a href="https://youtu.be/-ylFbyLfhbw?t=5927" target="_blank"><img src="Training/VE_Training_PSU_HHMulti-Modal.png" alt="VisionEval Training Household Multi-modal travel" width="300" height="166" border="5" /></a>
 
 
 FOR MORE INFORMATION:
@@ -331,8 +331,7 @@ The following sections describe each module that contributes to this concept.
 
 Video overview of Vehicles, Fuels, and Emissions
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=6747
-" target="_blank"><img src="Training/VE_Training_PSU_Vehicles.png" 
+<a href="https://youtu.be/-ylFbyLfhbw?t=6747" target="_blank"><img src="Training/VE_Training_PSU_Vehicles.png" 
 alt="VisionEval Training Vehicles, Fuels, and Emissions" width="300" height="166" border="5" /></a>
 
 
@@ -378,7 +377,7 @@ Congestion, only calculated on [`urbanized`]() roads, a subset of [`metropolitan
 
 Video overview of congestion adjustment:
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=4690" target="_blank"><img src="Training/VE_Training_PSU_Congestion.png" alt="VisionEval Training Adjust for Congestion" width="300" height="166" border="5" /></a>
+<a href="https://youtu.be/-ylFbyLfhbw?t=8401" target="_blank"><img src="Training/VE_Training_PSU_Congestion.png" alt="VisionEval Training Adjust for Congestion" width="300" height="166" border="5" /></a>
 
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
@@ -421,7 +420,7 @@ The following sections describe each module that contributes to this concept.
 
 Video overview of costs and budgets:
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=8739" target="_blank"><img src="Training/VE_Training_PSU_Budget.png" alt="VisionEval Training HH Costs and Budgets" width="300" height="166" border="5" /></a>
+<a href="https://youtu.be/-ylFbyLfhbw?t=8739" target="_blank"><img src="Training/VE_Training_PSU_Budget.png" alt="VisionEval Training HH Costs and Budgets" width="300" height="166" border="5" /></a>
 
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
