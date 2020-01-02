@@ -1,6 +1,14 @@
 # Overview 
 The VisionEval software framework is written in the R programming language for statistical computing and graphics.  The purpose of the model system and framework is to enable models be created in a plug-and-play fashion from modules that are also distributed as R packages. A simple R script is used to implement a model by initializing the model environment and then calling modules successively.
 
+## Video Description of Tool installation, setup, and basic usage
+This 45 minute video was recorded during a VisionEval Training at Portland State University in September 
+2019:
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=2203
+" target="_blank"><img src="http://img.youtube.com/vi/-ylFbyLfhbw/0.jpg" 
+alt="VisionEval Training Installation" width="240" height="180" border="5" /></a>
+
 ## Installation and Setup
 
 There are two paths to getting VisionEval running:
