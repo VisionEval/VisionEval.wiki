@@ -8,6 +8,13 @@ Start with the [[Getting Started|Getting-Started]] page, the description of the 
 
 [**Releases** of VisionEval are available here](https://github.com/VisionEval/VisionEval/releases).
 
+An video introduction to VisionEval and the system design is available (37 minutes). This was recorded at a VisionEval training in September 2019:
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw
+" target="_blank"><img src="http://img.youtube.com/vi/-ylFbyLfhbw/0.jpg" 
+alt="VisionEval Training Overview" width="240" height="180" border="5" /></a>
+
+
 ### Contributions
 
 When considering contributing to VisionEval, start by reviewing the [Goals and Objectives](Goals-and-Objectives-of-VisionEval-Model-System) page and the [Contribution Review Criteria](https://github.com/visioneval/VisionEval/wiki/Contribution-Review-Criteria).  In addition, the [Working Together](Working-Together) page describes how we use version control and our test system, and the [Automated Testing](Automated-Testing) describes our test setup in more detail. Our [Development Roadmap](Development-Roadmap) should also be reviewed. 
