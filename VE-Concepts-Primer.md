@@ -6,6 +6,13 @@
 
 VisionEval differs from traditional travel demand models both in how it works and what kind of planning concerns it helps to address. This **Concepts Primer** provides a quick introduction approach to the unique features and applications of VisionEval. It reviews the main model components and key concepts at a high level, to assist new users in understanding concepts they will apply as they set up scenarios, develop inputs and evaluate outputs.  Links to more detailed documentation will allow the reader to delve further into each topic, as they choose.
 
+Throughout this primer, segments of a training recorded in September 2019 are included. This first video presents the key concepts in VisionEval as well as the geography:
+
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=-ylFbyLfhbw?start=4690
+" target="_blank"><img src="http://img.youtube.com/vi/-ylFbyLfhbw/0.jpg" 
+alt="VisionEval Training Concepts Overview" width="240" height="180" border="1" /></a>
+
+
 ## What can I do with VisionEval?
 
 Structurally, VisionEval may be described as a "disaggregate demand/aggregate supply" model. That is, it combines rich demographic and socioeconomic detail from a synthetic population with aggregate treatments of travel (multi-modal VMT and congestion without explicit trips, or transport networks). The implication of the "aggregate supply" model is that VisionEval cannot be used to evaluate performance of specific projects or corridors.
