@@ -192,7 +192,7 @@ The following sections describe each module that contributes to this concept.
 
 Video overview of Household Synthesis and Land Use:
 
-<a href="https://youtu.be/-ylFbyLfhbw?t=5371" target="_blank"><img src="Training/VE_Training_PSU_HHSynthesis.png" alt="VisionEval Training Household Synthesis and Land use" width="300" height="166"" border="5" /></a>
+<a href="https://youtu.be/-ylFbyLfhbw?t=5371" target="_blank"><img src="Training/VE_Training_PSU_HHSynthesis.png" alt="VisionEval Training Household Synthesis and Land use" width="300" height="166" border="5" /></a>
 
 FOR MORE INFORMATION:
 [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION#definitions), 
