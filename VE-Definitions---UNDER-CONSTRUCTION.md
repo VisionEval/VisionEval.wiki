@@ -78,8 +78,9 @@ CAUTION:  The model assumes high-caliber TDM programs are in place that produce 
 * [`road class`]() (freeway, arterial, other)
 * [`urbanized area`]() -- define as used in CalculateRoadDvmt 
 * [`growth basis`]() -- define, and give options
+* ['Congestion Levels.']() -- VisionEval uses congestion levels defined in the 2009 Urban Mobility Study by the Texas Transportation Institute, Exhibit A-6.  The 2009 report's data-relationships used in VE are provided [here](https://github.com/VisionEval/VisionEval/blob/master/sources/modules/VETravelPerformance/inst/extdata/ums_2009.csv), and embodied in [this chart](https://github.com/VisionEval/VisionEval/blob/master/sources/modules/VETravelPerformance/inst/module_docs/art_dvmt_cong_prop.png).
 
-* **Speed smoothing.** Policies & programs that reduce fuel consumption by reducing acceleration and deceleration losses.  Adjustments are only made to [`ICE`]() powertrains, as electric moters are more efficientin acceleration and recover energy when decelerating.  Lower speeds have greater potential for improving fuel economy with speed smoothing.
+* **Speed smoothing.** Policies & programs that reduce fuel consumption by reducing acceleration and deceleration losses.  Adjustments are only made to [`ICE`]() powertrains, as electric motors are more efficient in acceleration and recover energy when decelerating.  Lower speeds have greater potential for improving fuel economy with speed smoothing.
 * [`ITS-Speed smoothing programs`]() through active traffic management on freeways and/or arterials.   
 * [`Eco-driving`] is the practice of driving in ways that increase fuel economy and reduce carbon emissions. This can occur via changes to driver behavior, e.g. as in marketing programs or commercial vehicle training programs, or by increased vehicle automation.  VisionEval allows for [`LDV`]() and [`Hvy Truck`]() eco-driving inputs. 
 
