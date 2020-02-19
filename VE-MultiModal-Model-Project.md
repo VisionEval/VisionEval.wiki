@@ -28,7 +28,7 @@ This project also served as the pilot for a VisionEval Contributor Review Team p
 The following people were involved either in the original research project, the VE Contributor Review Team pilot, or in the current implementation in VE code repositories. 
 
   - Tony Knudson, ODOT Research Lead
-  - Liming Want, PSU PI, Lead Academic Researcher
+  - Liming Wang, PSU PI, Lead Academic Researcher
   - Huajie Yang, Portland State University
   - Brian Gregor, OSA
   - Tara Weidner, ODOT
