@@ -16,7 +16,7 @@ Several pre-processors are under consideration to develop connectivity and quali
 
 The following figures highlight the selected changes that the model makes to the VE-RSPM packages and modules.
 
-<<Figure from Proposal>>
+< Add Figure from Proposal>
 
 Note:  The project also intends to synchronize the disaggregate Bike Network assumptions with the Bike Module in Metro's new Activity Based Model, where the full network, not just the aggregated metrics of VE, could be utilized directly.
 
