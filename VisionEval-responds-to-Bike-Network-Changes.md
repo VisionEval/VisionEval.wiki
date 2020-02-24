@@ -1,43 +1,45 @@
 ## Project Overview
 A 2020 OregonDOT-Metro-NITC research project being led by Joe Broach of Portland State University, will update VisionEval code (VE-RSPM) to enable VisionEval to respond to bike networks as perceived by differnt users. This includes the following elements.  
 
-/* - Incorporation of **land use built form "Ds"** as variables in core VE methods. Previously such attribtues were limited largely to either a simplified mixed use measure and post-processing travel elasticities applied in VE-RPAT.  The following built form attributes are included as zonal attributes and link to a household's home and work locations, as estimated with 2010 EPA Smart Location Database census block group data:
-  - Activity Density - Density of households and jobs per land area
-  - Diversity - Mix of households and jobs
-  - Destination Accessibility - Various measures of the accessibility of households and jobs for the bzone. 
-  - Transit D - Transit frequency Level of service within an accessible distance of the bzone.    
-- Updated estimation of the core VisionEval TravelDemand package using **2009 NHTS** (previously 2001 NHTS)
-- Updated **output travel metrics of all household modes** (Vehicle, transit, bike, walk), incorporating the built form variables noted above. Both VMT and trips are estimated for each household in each modeled year. 
-/*
+In the current VE-RSPM light vehicle (e.g. bicycle, electric bicycle, scooter) diversion module users specify the proportion of single-occupant vehicle (SOV) mileage diverted to light-vehicle travel in the base and future years.  Historical value can be derived from household travel surveys bike usage; future year inputs are specified through aspirational goals or exploratory processes. Methods for generating realistic bicycle diversion input have not been established, and the inputs are hard to tie to specific investment actions. The exploratory or aspirational approaches can be useful for strategic planning purposes, providing decision makers with information about what levels of SOV diversion to bicycle travel are necessary to meet identified goals, but they do not offer information about the level of infrastructure or other transportation system investments needed to achieve the given levels of bicycle diversion. 
+
+The objective of the proposed research is to develop a new bicycle diversion module for the GreenSTEP-derived family of scenario planning models that internalizes bicycle diversion within the model by allowing users to specify changes in cycling infrastructure (and allow the model to estimate diversion), rather than assuming the outcome of cycling investments.
+
+The research will develop new VE-RSPM modules to estimate SOV short-trip diversion, using input variables related to:
+1.	Socio-demographic and other household characteristics (drawing from existing variables in the model), 
+2.	Land use characteristics (again drawing from existing variables in the model), and
+3.	Bicycle network characteristics.
+
+Because VisionEval does not use an explicit network, bicycle network indicators will be used to represent the attractiveness of the bicycle facilities near the home location. The anticipated work includes pre-processors to extract bicycle network indicators from detailed bike network data, and potentially terrain data (from a digital elevation model) to capture the effects of hills on cycling propensity. Bicycle network indicators that may be included in VisionEval include the coverage, connectivity, and quality of bicycle facilities, and other measures shown in past research to have a significant relationship with cycling volumes, cycling mode share, or cycling attractiveness. 
+
+Several pre-processors are under consideration to develop connectivity and quality of bike networks, including:  Bike Level of Traffic Stress (LTS)([see ODOT APMv2_Ch14](https://www.oregon.gov/ODOT/Planning/Documents/APMv2_Ch14.pdf)), Highway Capacity Manual Multi-Modal LOS methods ([see TRB](https://trid.trb.org/view/1326489)), and Scalable-Risk Analysis Method ([SCRAM](https://safety.fhwa.dot.gov/ped_bike/tools_solve/fhwasa17041/index.cfm)).
 
 The following figures highlight the selected changes that the model makes to the VE-RSPM packages and modules.
 
+<<Figure from Proposal>>
 
 ### User Impact
 The VisionEval Bike upgrades will change both methods, inputs and outputs.  Methods will reflect the new functional form of travel by mode, and new data (updated NHTS2009 and EPA SLD land use data), leading to different outcomes for household travel by bike.  
 
-Users will need to input more assumptionson the bike network at the most detailed Bzone level. 
+Users will likely need to provide more detailed bike network data (for historic and forecast years) to a pre-processor to develop Bzone inputs for use in VisionEval.
 
 ### Status
 The multi-agency research agreement was signed in early 2020.  The Research team anticipates the project will last roughly 12-18 months.  As with other VE research, additional efforts may be needed to implement the work within the VE codebase. 
 
 ### For More information
-The original research project is documented by ODOT ([here](https://www.oregon.gov/odot/Programs/ResearchDocuments/SPR788RSPMTool.pdf)) and NITC ([here](https://trec.pdx.edu/research/project/881/Incorporate_Emerging_Travel_Modes_in_the_Regional_Strategic_Planning_Model_(RSPM)_Tool)). An article in the Nov 2018 Journal of Transportation and Land Use ([JTLU Vol.11, No.1](https://www.jtlu.org/index.php/jtlu/article/view/1191)) documents the vehicle travel portion of the research.  
 
-This project also served as the pilot for a VisionEval Contributor Review Team process in 2017.  Additional Documentation on the model shared in that review can be found [here](https://github.com/VisionEval/VisionEval/wiki/Meeting-%233-Example-Contribution).
-
-The following people were involved either in the original research project, the VE Contributor Review Team pilot, or in the current implementation in VE code repositories. 
+The following people are involved in the Research. 
 
   - Joe Broach, Portland State University
   - Josh Roll, ODOT Research
-  - Kristi Currans, Arizona State Universion
-TAC:
+  - Kristi Currans, Arizona State University
+TAC:****FIx LIST**
   - Brian Gregor, OSA
   - Tara Weidner, ODOT
-  - Liming Wang, PSU PI, Lead Academic Researcher
+  - Liming Wang, PSU 
   - Jeremy Raw, FHWA
 
-****FIx LIST**
 
-Contact:  Joe Broach, PSU 
-If you are interested in implementing the model in your region, please contact Tara Weidner/ODOT. 
+
+Contact:  Joe Broach, PSU
+If you are interested in implementing the model in your region, please contact Josh Roll or Tara Weidner at OregonDOT. 
