@@ -18,6 +18,8 @@ The following figures highlight the selected changes that the model makes to the
 
 <<Figure from Proposal>>
 
+Note:  The project also intends to synchronize the disaggregate Bike Network assumptions with the Bike Module in Metro's new Activity Based Model, where the full network, not just the aggregated metrics of VE, could be utilized directly.
+
 ### User Impact
 The VisionEval Bike upgrades will change both methods, inputs and outputs.  Methods will reflect the new functional form of travel by mode, and new data (updated NHTS2009 and EPA SLD land use data), leading to different outcomes for household travel by bike.  
 
@@ -30,10 +32,12 @@ The multi-agency research agreement was signed in early 2020.  The Research team
 
 The following people are involved in the Research. 
 
+Research Team:
   - Joe Broach, Portland State University
   - Josh Roll, ODOT Research
   - Kristi Currans, Arizona State University
-TAC:****FIx LIST**
+
+Technical Advisory Committee:****FIx LIST**
   - Brian Gregor, OSA
   - Tara Weidner, ODOT
   - Liming Wang, PSU 
