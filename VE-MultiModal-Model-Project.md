@@ -11,6 +11,9 @@ A 2018 OregonDOT research project implemented by Liming Wang of Portland State U
 
 The following figures highlight the selected changes that the model makes to the VE-RSPM packages and modules.
 
+![VE-RSPM Modules](VE_PackagesModules/VERSPM_Modules_Packages.JPG)
+
+![MultiModal Modules](VE_PackagesModules/MultiModal_Modules_Packages.JPG)
 
 ### User Impact
 The VisionEval MM model will change both methods, inputs and outputs.  Methods will reflect the new functional form of travel by mode, and new data (updated NHTS2009 and EPA SLD land use data), leading to different outcomes for household travel by mode.  
