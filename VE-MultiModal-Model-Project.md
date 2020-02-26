@@ -9,7 +9,7 @@ A 2018 OregonDOT research project implemented by Liming Wang of Portland State U
 - Updated estimation of the core VisionEval TravelDemand package using **2009 NHTS** (previously 2001 NHTS)
 - Updated **output travel metrics of all household modes** (Vehicle, transit, bike, walk), incorporating the built form variables noted above. Both personal miles traveled (PMT) and trip lengths (via trip length frequency (TLF)) are estimated for each household in each modeled year. 
 
-The following figures highlight the selected changes that the model makes to the VE-RSPM packages and modules.
+The following figures highlight how the current VEHouseholdTravel model will be replaced with an "MM" version that incorporates the updated methods. 
 
 ![VE-RSPM Modules](VE_PackagesModules/VERSPM_Modules_Packages.JPG)
 
