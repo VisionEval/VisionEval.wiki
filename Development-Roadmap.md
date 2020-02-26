@@ -1,5 +1,7 @@
 This page maintains our development roadmap, including a wishlist for VisionEval.  The current set of work packages are:
   - [VEState - ODOT GreenSTEP Migration Project](https://github.com/gregorbj/VisionEval/milestone/16)
+  - [VE MultiModal Model Project](https://github.com/VisionEval/VisionEval/wiki/VE-MultiModal-Model-Project)
+  - [VE Responds to Bike Network Changes](https://github.com/VisionEval/VisionEval/wiki/VisionEval-responds-to-Bike-Network-Changes)
   - [UX - Improve End User Experience](https://github.com/gregorbj/VisionEval/milestone/17)
 
 ## Wishlist
