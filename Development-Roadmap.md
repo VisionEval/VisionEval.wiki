@@ -3,6 +3,7 @@ This page maintains our development roadmap, including a wishlist for VisionEval
   - [VE MultiModal Model Project](https://github.com/VisionEval/VisionEval/wiki/VE-MultiModal-Model-Project)
   - [VE Responds to Bike Network Changes](https://github.com/VisionEval/VisionEval/wiki/VisionEval-responds-to-Bike-Network-Changes)
   - [UX - Improve End User Experience](https://github.com/gregorbj/VisionEval/milestone/17)
+  - [Safety output performance indicator]()
 
 ## Wishlist
 * **Safety and security**: link policies to safety outcomes including ITS, autonomous vehicles, multimodal countermeasures
