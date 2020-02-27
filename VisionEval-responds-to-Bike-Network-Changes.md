@@ -35,7 +35,7 @@ The following people are involved in the Research.
 Research Team:
   - Joe Broach, Portland State University
   - Josh Roll, ODOT Research
-  - Kristi Currans, Arizona State University
+  - Kristi Currans, University of Arizona
 
 Technical Advisory Committee:****FIx LIST**
   - Brian Gregor, OSA
@@ -43,6 +43,7 @@ Technical Advisory Committee:****FIx LIST**
   - Liming Wang, PSU 
   - Jeremy Raw, FHWA
 
+More information you can find it in:  https://nitc.trec.pdx.edu/research/project/1314/Incorporating_Bicycle_Activity_and_Vehicle_Travel_Reduction_from_Bicycle_Infrastructure_into_Strategic_Planning_Tools
 
 
 Contact:  Joe Broach, PSU
