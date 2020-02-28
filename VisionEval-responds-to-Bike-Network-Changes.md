@@ -18,7 +18,7 @@ The following figures highlight the selected changes that the model makes to the
 
 ![Bike Network Research](VE_PackagesModules/VERSPM_Bike.JPG)
 
-Note:  The project also intends to synchronize the disaggregate Bike Network assumptions with the Bike Module in Metro's new Activity Based Model, where the full network, not just the aggregated metrics of VE, could be utilized directly.
+Note:  The project also intends to synchronize the disaggregate Bike Network assumptions with the Bike Module in Portland Metro's new Activity Based Model, where the full network, not just the aggregated metrics of VisionEval, could be utilized directly.
 
 ### User Impact
 The VisionEval Bike upgrades will change both methods, inputs and outputs.  Methods will reflect the new functional form of travel by mode, and new data (updated NHTS2009 and EPA SLD land use data), leading to different outcomes for household travel by bike.  
