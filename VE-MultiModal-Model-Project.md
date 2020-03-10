@@ -5,6 +5,7 @@ A 2018 OregonDOT research project implemented by Liming Wang of Portland State U
   - Activity Density - Density of households and jobs per land area
   - Diversity - Mix of households and jobs
   - Destination Accessibility - Various measures of the accessibility of households and jobs for the bzone. 
+  - Design - Walkable design (based on surrogate of multi-modal intersection density)
   - Transit D - Transit frequency Level of service within an accessible distance of the bzone.    
 - Updated estimation of the core VisionEval TravelDemand package using **2009 NHTS** (previously 2001 NHTS)
 - Updated **output travel metrics of all household modes** (Vehicle, transit, bike, walk), incorporating the built form variables noted above. Both personal miles traveled (PMT) and trip lengths (via trip length frequency (TLF)) are estimated for each household in each modeled year. 
