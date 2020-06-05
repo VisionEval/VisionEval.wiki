@@ -56,14 +56,14 @@ Notwithstanding its typical application as a strategic model, VisionEval does al
 
 | Base Concept |  |  |  |  |
 | ------ | ----------- | ----------- | ----------- | ----------- |
-| **Household Synthesis & Land Use** | [Concepts](#1-household-synthesis--land-use) | [Definitions]()| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices]() |
-| **Household Multi-modal Travel** | [Concepts](#2-household-multi-modal-travel) | Definitions | Inputs | Best Practices |
-| **Vehicles, Fuels & Emissions** | [Concepts](#3-vehicles--fuels--emissions) | Definitions | Inputs | Best Practices |
+| **1: Household Synthesis & Land Use** | [Concepts](#1-household-synthesis--land-use) | [Definitions]()| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices]() |
+| **2: Household Multi-modal Travel** | [Concepts](#2-household-multi-modal-travel) | Definitions | Inputs | Best Practices |
+| **3: Vehicles, Fuels & Emissions** | [Concepts](#3-vehicles--fuels--emissions) | Definitions | Inputs | Best Practices |
 
 |Adjustments |  |  | 
 | ----------- | ----------- | ----------- |
-| **Congestion** | [Concepts](#4-congestion-adjustment) | Definitions | Inputs | Best Practices |
-| **Household Costs & Budgets** | [Concepts](#5-household-costs--budgets-adjustment) | Definitions | Inputs | Best Practices |
+| **4: Congestion** | [Concepts](#4-congestion-adjustment) | Definitions | Inputs | Best Practices |
+| **5: Household Costs & Budgets** | [Concepts](#5-household-costs--budgets-adjustment) | Definitions | Inputs | Best Practices |
 
 | |  |  | 
 | ----------- | ----------- | ----------- |
