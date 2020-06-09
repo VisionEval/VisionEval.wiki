@@ -1,3 +1,6 @@
+# Concepts Primer
+The VisionEval model uses methods that differ from traditional travel demand models. This page uses a conceptual framework to explain the model in three base steps with two feedback adjustments.  Each Concept is explored below the table, with link to more detail.  The concepts are illustrative for the purpose of understanding core methods in VisionEval, but do not directly follow the order of operations within the code.  A final section outlines how the model is customized and can be validated for a particular region application.
+
 | Base Concept |  |  |  |  |
 | ------ | ----------- | ----------- | ----------- | ----------- |
 | **1: Household Synthesis & Land Use** | [Concepts](#1-household-synthesis--land-use) | [Definitions]()| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices]() |
@@ -13,7 +16,6 @@
 | ----------- | ----------- | ----------- |
 | **Processing & Validation** | [Concepts](#9-Validation) | Best Practices |
 
-Each Concept is explored below with details and links to more detail.  The concepts are illustrative for the purpose of understanding core methods in VisionEval, but do not directly follow the order of operations within the code.
 
 # 1. Household Synthesis & Land Use
 
@@ -298,7 +300,7 @@ Optionally, an extra mileage tax ($/mile) for household vehicles needed to make 
 ==FUTURE:  RICK to provide top-level version for Perf measures to update above.  Detail will go on a "more" page and/or into Concepts above or their "more" pages. Set-up, Processing & Validation topics will be a separate page possibly linked to "Getting Started"
 -->
 
-# 7. Performance Metrics
+# Processing & Validation
 VisionEval generates a large set of performance metrics at varying summary levels. Several pre-defined metrics are compiled for mobility, economic, land use, environmental, and energy categories in each model run. They can be tabulated for individual scenarios or compared to other scenarios, as well as visualized using VEGUI. 
 
 <!--  Tara thinks this is too detail and a repeat of early concepts...is there another home?
@@ -393,7 +395,7 @@ Advanced users can run VisionEval by creating or modifying R scripts. The user i
 -->
 
 <!--
-## 9.1 Validation
+## Validation
 
 _I would remove the following text, as it duplicates material above:_
 
