@@ -18,28 +18,28 @@ Terms are alphabetized within each of the major thematic areas below. _Searching
 
 + [`Region`](): The region defines the entire modeled area represented in the model. There is no limit to the size of the modeled region, although sub-state areas, states, and [megaregions](https://en.wikipedia.org/wiki/Megaregions_of_the_United_States) are often simulated using VisionEval.
 + [`MAreas`](): Metropolitan areas are defined within the model-wide Region. The primary benefit of doing so is to enable the coding of transit systems with higher levels of service and accessibility and to denote higher levels of background congestion.
-+ [`Bzones`](): The smallest levels of geography coded in VisionEval, and often correspond to Census tracts or block groups. In most instances the BZones are larger than traffic analysis zones used in traditional travel demand forecasting models.
++ [`Bzones`](): The smallest levels of geography coded in VisionEval, and often correspond to Census tracts or block groups. In most instances the Bzones are larger than traffic analysis zones used in traditional travel demand forecasting models.
 + [`Azones`](): Optional aggregations of Bzones, often corresponding to county, city, Census named place, or comparable political divisions.
 
 ## 2. Household Synthesis and Land Use
 
 + [`5D variables`](): Built form variables relating to housing _density_, land use _diversity_, _destination_ accessibility, and neighborhood _design_, _demographics_ and employment, and transit service proposed by Ewing & Cervero ([2001](https://journals.sagepub.com/doi/abs/10.3141/1780-10), [2010](https://www.tandfonline.com/doi/abs/10.1080/01944361003766766)). These variables are used to measure the relative efficiency of a location, particularly with respect to smart cities visions. These variables are coded at the Bzone level, and correspond to definitions found in the [EPA Smart Location Database](https://www.epa.gov/smartgrowth/smart-location-database-technical-documentation-and-user-guide).
-+ [`Age groups`](): // (for persons and workers)
++ [`Age groups`](): VisionEval classifies persons in the population as a child (0-10 years old), teenager (11-19 years old), young adult (20-44 years old), mid-life (25-64 years old), and seniors (65+ years old).
 + [`Auto ownership cost`](): 
 + [`Built form 'D' variables`](): see `5D variables`
 + [`Car service`]():  // Low and High service, including taxis, car sharing services (e.g. Car-To-Go, Zipcar), and future automated taxi services. 
 + [`Census PUMS`](): see `Public Use Microsample`
-+ [`Developable land area`]() //(unprotected, removing parks and water)
++ [`Developable land area`](): The amount of developable land area within a Bzone in acres. This can include vacant and under-developed land, as well as land available for reconstruction. The area calculation should exclude public spaces (e.g., parks, public buildings) and natural features such as water and ravines.
 + [`Dwelling Unit Types`](): Each synthetic household occupies a single family or multi-family dwelling, or is part of group quarters (GQ).
-+ [`Employment Rate`](): //
++ [`Employment Rate`](): The employment rate is the number potential workers aged 17 and over divided by the total number of persons in the Bzone. Note that it is a calculated rate based on zonal attributes, and is a proxy for the labor force participation rate. 
 + [`Employment Types`](): Employment is classified as Total, Retail, or Service. Retail employment corresponds to [NAICS](https://www.census.gov/eos/www/naics/) sector 44-45, while Service corresponds to sectors 51-81. The Total employment includes all sectors, to include Service and Retail. 
-+ [`Household Types`]():  // of : Regular & Non-instutional Group Quarters
++ [`Household Types`](): Household are classified as either a regular household or unrelated persons living in non-institutional group quarters. The `Household type` describes the type of household in terms of the interpersonal relationships, while `Dwelling type` describes the type of structure that the household occupies.
 + [`Licensure Rate`](): The percent of adults aged 17 and over that possess a drivers license, summarized from the PUMS data for the modeled region. 
 + [`Location Types`](): Each home and work location is labeled metropolitan, town, or rural.
 + [`Mean income`](): The mean household income by Azone is compiled from Census data.
 + [`National Household Travel Survey`]() (NHTS): The [NHTS](https://nhts.ornl.gov/) is conducted periodically by the Federal Highway Administration to collect household, traveler, and travel diary information from households across the nation. Data from the 2001 NHTS has been used to develop the travel demand rates and distributions used in VisionEval.
 + [`Parking restrictions`]() and [`Parking Fees`](): // including workplace [`parking cash-out-buy-back program`]()
-+ [`Per Capita Income`]()   // Annual household
++ [`Per Capita Income`]():   // Annual household
 + [`Public Use Microsample`]() (PUMS): The [PUMS data](https://www.census.gov/programs-surveys/acs/technical-documentation/pums.html) are untabulated and anonymized person and household records with individual responses coded in the Census, to include age, employment status, etc. Multi-dimensional summaries of these data are used in population synthesis and to create travel and vehicle use statistics used in VisionEval.
 + [`Short Trip diversion`]():
 + [`Transit service level`]():
