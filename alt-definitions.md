@@ -1,6 +1,8 @@
 # VisionEval Definitions
 
-> FUTURE:  TARA merge with definitions page. Delete what is not used. This is a dump of shorter definition lists than the original definitions list. This also includes a more comprehensive list of terms to include, and possibly some add'l definitions. 
+> FUTURE:  TARA merge with definitions page. Delete what is not used. This is a dump of shorter definition lists than the original definitions list. This also includes a more comprehensive list of terms to include, and possibly some add'l definitions.
+
+> Future possibility: Add links to deeper docs within VE repos
 
 This document summarizes the VisionEval definitions, organized into thematic areas. Collectively these provide a lexicon of the concepts and terminology used in VisionEval. It is designed to be used in conjunction with the [VisionEval concept primer](https://github.com/VisionEval/VisionEval/wiki/VE-Concepts-Primer) rather than a standalone document. However, one can learn quite a bit about the architecture and functionality of VisionEval by skimming through this document.
 
