@@ -7,6 +7,8 @@ When releasing a new version of VisionEval, we will:
 For [releases](https://github.com/VisionEval/VisionEval/releases)
 Make updates where marked with `**`
 
+If there are changes to inputs that users need to know, make a note of that.
+
 ```
 Packaged versions of the VisionEval framework are provided as .zip files. Each has an installation .bat file for Windows to automatically prepare the R environment.
 
