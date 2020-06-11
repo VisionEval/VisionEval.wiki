@@ -1,5 +1,6 @@
 When releasing a new version of VisionEval, we will:
 
+
 1. Include the significant changes in the release notes template below.
 2. Record the significant changes in the changelog here
 
