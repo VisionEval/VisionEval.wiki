@@ -56,18 +56,18 @@ Notwithstanding its typical application as a strategic model, VisionEval does al
 
 | Base Concept |  |  |  |  |
 | ------ | ----------- | ----------- | ----------- | ----------- |
-| **1: Household Synthesis & Land Use** | [Concepts](#1-household-synthesis--land-use) | [Definitions]()| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices]() |
-| **2: Household Multi-modal Travel** | [Concepts](#2-household-multi-modal-travel) | Definitions | Inputs | Best Practices |
-| **3: Vehicles, Fuels & Emissions** | [Concepts](#3-vehicles--fuels--emissions) | Definitions | Inputs | Best Practices |
+| **1: Household Synthesis & Land Use** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#1-household-synthesis--land-use) | [Definitions]()| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices]() |
+| **2: Household Multi-modal Travel** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#2-household-multi-modal-travel) | Definitions | Inputs | Best Practices |
+| **3: Vehicles, Fuels & Emissions** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#3-vehicles--fuels--emissions) | Definitions | Inputs | Best Practices |
 
 |Adjustments |  |  | 
 | ----------- | ----------- | ----------- |
-| **4: Congestion** | [Concepts](#4-congestion-adjustment) | Definitions | Inputs | Best Practices |
-| **5: Household Costs & Budgets** | [Concepts](#5-household-costs--budgets-adjustment) | Definitions | Inputs | Best Practices |
+| **4: Congestion** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#4-congestion-adjustment) | Definitions | Inputs | Best Practices |
+| **5: Household Costs & Budgets** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#5-household-costs--budgets-adjustment) | Definitions | Inputs | Best Practices |
 
 | |  |  | 
 | ----------- | ----------- | ----------- |
-| **Processing & Validation** | [Concepts](#9-Validation) | Best Practices |
+| **Processing & Validation** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#processing--validation) | Best Practices |
 
 Each Concept, using the links above, can be explored in more details.  The concepts are illustrative for the purpose of understanding core methods in VisionEval, but do not directly follow the order of operations within the code.
 
