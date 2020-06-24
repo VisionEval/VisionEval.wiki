@@ -8,13 +8,12 @@ This document summarizes the VisionEval definitions, organized into thematic are
 
 Terms are alphabetized within each of the major thematic areas below. _Searching this page may be the quickest way to find specific items,_ as terms are alphabetized within each of five major thematic areas below:
 
-1. [VisionEval Geography](#1)
-2. [Household Synthesis & Land Use](#2)
-3. [Household Multi-modal Travel](#3)
-4. [Vehicles, Fuels & Emissions](#4)
-5. [Congestion](#5)
-6. [Household Costs & Budgets](#6)
-
+1. [VisionEval Geography](#1-VisionEval-Geography)
+2. [Household Synthesis & Land Use](#2-Household-Synthesis-and-Land-Use)
+3. [Household Multi-modal Travel](#3-Household-Multi-Modal-Travel)
+4. [Vehicles, Fuels & Emissions](#4-Vehicles-Fuels-and-Emissions)
+5. [Congestion](#5-Congestion)
+6. [Household Costs & Budgets](#6-Household-Costs-and-Budget)
 
 ## 1. VisionEval Geography
 
