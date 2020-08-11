@@ -1,9 +1,5 @@
----
-title: Getting Started with VisionEval
----
+# <a name='overview'>Overview</a>
 
-<a name='overview'>Overview</a>
--------------------------------
 
 The VisionEval strategic modeling system allows rapid evaluation of land use and transportation
 scenarios to support scenario planning, and to develop strategies to manage transportation system
@@ -186,8 +182,7 @@ model area, and where to obtain the data you need.
 
 VisionEval includes simple R command-line instructions for running
 models and their outputs. Once you have received the
-<code style="color: red">Welcome to VisionEval!```message, you can
-perform these operations from the R console (either in R or RStudio):
+`Welcome to VisionEval!` message, you can perform these operations from the R console (either in R or RStudio):
 
 To list the available models (including those you may create as
 described below, provided you put them in the standard place), do this:
