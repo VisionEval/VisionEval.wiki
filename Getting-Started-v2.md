@@ -29,9 +29,8 @@ do with it after it is installed.
 VisionEval runs within the R Statistical Environment on any system for
 which R is available. There are two paths to installing VisionEval:
 
-1.  **Install from stand-alone Windows installer**\\ [Download a zipped
-    folder](https://visioneval.org/category/download.html) from the
-    VisionEval website for a specific version of R.
+1.  **Install from stand-alone Windows installer**:
+    + [Download a zipped folder](https://visioneval.org/category/download.html) from the VisionEval website for a specific version of R.
 
     This is the simplest way to quickly get VisionEval on your computer.
     You will first need to install
@@ -41,13 +40,12 @@ which R is available. There are two paths to installing VisionEval:
         (a widely-used platform-independent R Visual Environment)
 <br/><br/>
 
-2.  **Copy, clone or 'fork' the system code repository**\\ If you area a
-    Mac/Linux user, or if you are interested in contributing to the
-    development of VisionEval modules, models, framework, or visualizer,
+2.  **Copy, clone or 'fork' the system code repository**
+
+  + If you area a Mac/Linux user, or if you are interested in contributing to the development of VisionEval modules, models, framework, or visualizer,
     choose this path.
 
-    The current release is hosted at [VisionEval on
-    Github](https://VisionEval/VisionEval). Development releases are
+    The current release is hosted at [VisionEval on Github](https://VisionEval/VisionEval). Development releases are
     available at [VisionEval-dev](https://VisionEval/VisionEval-Dev). Once
     you have downloaded or cloned one of the VisionEval repositories,
     instructions for building a runtime are found in `build/Building.md`
@@ -198,7 +196,7 @@ You'll see a list of available models:
     [7] "VERSPM_MM"        "VERSPM_Scenarios"
 
 To open a model from that list, just do this (remember to save the
-result into an R variable, using the assignment operator `<-`):
+result into an R variable, using the assignment operator `<-` ):
 
 ```
 rspm <- openModel("VERSPM")
