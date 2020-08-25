@@ -356,7 +356,7 @@ You can list Tables by doing this:
     16   2038    Region     1      Yes
 ```
 
-You can get the available Fields by doing this:
+You can get the available Fields in all the tables by doing this:
 
 ```
     flds <- rspm$fields
@@ -368,15 +368,49 @@ We have in this example saved the result (an R `data.frame`) into a variable, si
     write.csv(flds, file = "Field-List.csv")
 ```
 
-To extract all the data from a scenario Datastore, you can execute this instruction:
+Alternatively, you can use the `list` function to filter the list of fields and select appropriate
+ones. The following command will get the names of all the fields that have been selected (that is, they are
+present in at least one selected group + table):
+
+```
+    rspm$list()
+```
+
+But mostly you'll use the list with a pattern, like this:
+
+```
+    rspm$list(pattern="Dvmt")
+```
+
+That will show you the names of all the fields that contain "Dvmt".  Then you can select just those fields by doing this:
+
+```
+    rspm$fields <- rspm$list(pattern="Dvmt")
+```
+
+If you want to get a complete view of the fields you now have selected for extraction, you can do this:
+
+```
+    rspm$list(index=TRUE)
+```
+
+Once you have figured out which groups, tables and fields you're interested in, you can extract them. Remember that if
+you don't select anything, you will get the _entire_ datastore, which might be pretty big!
+
+To extract data from a scenario Datastore, you can execute this instruction:
 
 ```
     rspm$extract()
 ```
 
-That will create a directory called `output` adjacent to the scenario `inputs` folder where it will write one comma-separated file for each Table, naming the files after the Group, Table and the date and time at which the model was run (_NOT_ the date and time at which the data was extracted).
+That will create a directory called `output` adjacent to the scenario `inputs` folder where it will
+write one comma-separated file for each Table, naming the files after the Group, Table and the date
+and time at which the model was run (_NOT_ the date and time at which the data was extracted).
 
-The default is to extract all Groups and Tables, and all the Fields within them.  You can select a subset just by pushing a list of names into the Groups, Tables or Fields.  For example, the following commands will generate output files containing only the scenario years 2010 and 2038 from the sample model, and leaving out the Global group:
+The default is to extract all Groups and Tables, and all the Fields within them. You can select a
+subset just by pushing a list of names into the Groups, Tables or Fields (see the instructions
+above). For example, the following commands will generate output files containing only the scenario
+years 2010 and 2038 from the sample model, and leaving out the Global group:
 
 ```
     rspm$groups <- c("2010","2038")
@@ -396,6 +430,8 @@ To clear a selection of `groups` (or `tables` or `fields`), you can just push an
 
 ```
     rspm$groups <- ""
+    rspm$tables <- ""
+    rspm$fields <- ""
 ```
 
 And then the groups will again have everything selected.
@@ -408,6 +444,23 @@ And then the groups will again have everything selected.
     3   2038     1      Yes
 ```
 
+A realistic example might be to select all the fields with 'vmt' in their name, from the Marea table in the
+year groups.  So we would do this:
+
+```
+   rspm$groups <- c("2010","2038")
+   rspm$tables <- "Marea"   # or c("Marea")
+   rspm$fields <- rspm$list(pattern="vmt")
+```
+
+And we can confirm that we are going to get what we want by doing this:
+
+```
+   rspm$list(index=TRUE)
+```
+
+And finally, we can just extract the results into files, using `rspm$extract()`.
+
 If you want to manipulate the model results within R, using R functions and packages, you can do the following:
 
 ```
@@ -415,9 +468,10 @@ If you want to manipulate the model results within R, using R functions and pack
 ```
 
 That instruction creates an R list of R data.frames, each of which contains a single Datastore
-table. Be aware that extract loads the entire Datastore into memory. So if your model is large, you
-may want to select a subset of groups or tables. Or you can just save the outputs into files and
-then load those back into R one at a time for further processing.
+table, applying whatever selections you made. Be aware that extract loads the entire Datastore into
+memory. So if your model is large, you may want to select a subset of groups or tables. Or you can
+just save the outputs into files and then load those back into R one at a time for further
+processing.
 
 The `saveTo` option can be used to specify an alternate directory, so you can do something like the
 following to create an alternate output directory with only selected groups or tables:
@@ -429,7 +483,7 @@ following to create an alternate output directory with only selected groups or t
 
 You will then find a directory called `years-only` next to the model scenario `inputs` containing the extracted subset.
 
-Finally, if you try to do a new Datastore extract into an existing folder (`outputs` or whatever),
+If you try to do a new Datastore extract into an existing folder (`outputs` or whatever),
 VisionEval will tell you that the directory already has things in it. You should specify the
 `overwrite` parameter like this to replace the existing files:
 
