@@ -11,8 +11,8 @@ While VisionEval outputs are limited in spatial resolution, the system is very d
 analysis of demographics and behavioral responses to a variety of transportation policies and system
 improvements (captured in a broad range of computed performance metrics).
 
-More detailed information on how VisionEval works and what it can do is contained in the [Concepts
-Primer](https://github.com/VisionEval/VisionEval/wiki/VisionEval-Primer).
+More detailed information on how VisionEval works and what it can do is contained in the **[Concepts
+Primer](https://github.com/VisionEval/VisionEval/wiki/VisionEval-Primer)**.
 
 The remainder of this document explains the mechanics of VisionEval: how to install it, and what to
 do with it after it is installed.
@@ -30,7 +30,7 @@ VisionEval runs within the R Statistical Environment on any system for
 which R is available. There are two paths to installing VisionEval:
 
 1.  **Install from stand-alone Windows installer**:
-    + [Download a zipped folder](https://visioneval.org/category/download.html) from the VisionEval website for a specific version of R.
+    + **[Download a zipped folder](https://visioneval.org/category/download.html)** from the VisionEval website for a specific version of R.
 
     This is the simplest way to quickly get VisionEval on your computer.
     You will first need to install
@@ -38,6 +38,7 @@ which R is available. There are two paths to installing VisionEval:
     -   [R, at least version 3.6.x](https://cran.r-project.org), and
     -   [RStudio](https://www.rstudio.com/products/rstudio/download/ "Download RStudio")
         (a widely-used platform-independent R Visual Environment)
+
 <br/><br/>
 
 2.  **Copy, clone or 'fork' the system code repository**
@@ -45,7 +46,7 @@ which R is available. There are two paths to installing VisionEval:
   + If you area a Mac/Linux user, or if you are interested in contributing to the development of VisionEval modules, models, framework, or visualizer,
     choose this path.
 
-    The current release is hosted at [VisionEval on Github](https://VisionEval/VisionEval). Development releases are
+    The current release is hosted at [VisionEval on **Github](https://VisionEval/VisionEval)**. Development releases are
     available at [VisionEval-dev](https://VisionEval/VisionEval-Dev). Once
     you have downloaded or cloned one of the VisionEval repositories,
     instructions for building a runtime are found in `build/Building.md`
@@ -56,6 +57,7 @@ which R is available. There are two paths to installing VisionEval:
 #### Pre-requisites
 
 You will need:
+
    - [R, at least version 3.6.x](https://cran.r-project.org)
    - [RStudio](https://www.rstudio.com/products/rstudio/download/ "Download RStudio")
 
@@ -69,6 +71,7 @@ installer itself:
 *Note: Almost 650 Mb download! Packaged for R 4.0.2*
 
 The link above will download a .zip file containing the following:
+
   - The VisionEval framework code
   - Sample models including VE-RSPM, VE-RPAT, VE-State and VE-ScenarioViewer
   - All necessary R packages
@@ -86,7 +89,9 @@ installer into an empty destination folder of your choice.
 To complete the installation and start VisionEval, do this: 1. navigate
 to the folder into which you unzipped the installer: 2. Double-click
 
-**<tt>VisionEval.Rproj</tt>**
+```
+**VisionEval.Rproj**
+```
 
 RStudio will start, and the VisionEval will load. You should see this
 message:
@@ -134,8 +139,8 @@ users need to set up:
         – VisionEval State-Level Model
 
     Instructions and tutorials for configuring these models are
-    presented in the [VisionEval
-    Wiki](https://github.com/VisionEval/VisionEval/wiki), which is your
+    presented in the **[VisionEval
+    Wiki](https://github.com/VisionEval/VisionEval/wiki)**, which is your
     entry point to a wealth of documentation on the VisionEval models.
 
 2.  Develop a *Base Scenario* for the region under analysis. The Base
