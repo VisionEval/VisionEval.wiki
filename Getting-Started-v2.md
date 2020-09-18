@@ -58,7 +58,7 @@ which R is available. There are two paths to installing VisionEval:
 
 You will need:
 
-   - [R, at least version 3.6.x](https://cran.r-project.org)
+   - [R, at least version 4.0.x](https://cran.r-project.org)
    - [RStudio](https://www.rstudio.com/products/rstudio/download/ "Download RStudio")
 
 Once you have R and RStudio installed, you can retrieve the VisionEval
