@@ -66,7 +66,9 @@ installer itself:
 
 #### Installer
 
-***[Get VisionEval Here](https://github.com/VisionEval/VisionEval/releases/download/v2.0.0/VE-installer-Windows-R4.0.2-latest.zip)***
+***[Get VisionEval Here](https://github.com/VisionEval/VisionEval-Dev/releases)***
+
+<!-- Eventually: https://github.com/VisionEval/VisionEval/releases/download/v2.0.0/VE-installer-Windows-R4.0.2-latest.zip) -->
 
 *Note: Almost 650 Mb download! Packaged for R 4.0.2*
 
