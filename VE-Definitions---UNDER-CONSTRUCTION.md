@@ -18,7 +18,7 @@ Other useful information:  A conceptual discussion of VisionEval is [here]().
 * **Region**: The model area such as metropolitan planning area or state
 * **Azone**: Large-scale zones such as cities, counties, or PUMAs; geography of most inputs.
 * **Bzone**: Subdivisions of Azones representing neighborhoods such as census block groups; land use geography for VE-RSPM.
-* **Marea**: Groups of Azones that are associated with a common urbanized area; often separate models are applied for Mareas, so information on road, transit and urban-mixed use variables, only present there can be applied. 
+* **Marea**: “Urbanized” portion of a select set of Azones that are associated with a common urbanized area; often separate models are applied for Mareas, making use of information on road, transit and urban-mixed use variables only present in the Marea.  Mareas are typically equivalent to a “census urbanized area”.
 
 Not geographic areas, but related:
 * **Location Type**:  Defines whether households are located in an Urban (i.e. urbanized area), Town, or Rural area. [[MORE ON URBANIZED Vs. MArea]]
