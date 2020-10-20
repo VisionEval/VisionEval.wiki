@@ -16,8 +16,12 @@ Place Types:  Something like slide 39 of [VE Training Slides](https://github.com
 Shouldn’t change much from the download, unless you want your own deflators, etc.  Will need to identify the years you will be running, etc.
 **ODOT’s VE-State Geographies (geo.csv):**
 * AZones = Counties; Mareas = MPOs (can be multi-county)
-* Location Type (Metro, Town, Rural) = MPOs are “Metro”, UGBs smaller than MPOs are “Town”, rest is “Rural”
-* MArea Area Types (Center, Inner, Outer, Fringe) = based on VE-State EAP-SLD-based definition here.  ODOT builds TAZ-level place type maps for all MPOs to generate. See below. 
+* Location Type (Urbanized, Town, Rural) = MPOs are “Metro”, UGBs smaller than MPOs are “Town”, rest is “Rural”
+* (VE-State only) MArea Area Types (Center, Inner, Outer, Fringe) = based on VE-State EAP-SLD-based definition here.  ODOT builds TAZ-level place type maps for all MPOs to generate. See below. 
+* (VE-RSPM only) Marea definition: “Urbanized” portion of a select set of Azones that are associated with a common urbanized area; often separate models are applied for Mareas, so information on road, transit and urban-mixed use variables, only present there can be applied (most notably VMT and other mode usage).  Marea is typically equivalent to a “census urbanized area” definition.
+
+Mareas do not include “town” location types within the MArea counties. As such, "towns" in the Marea counties typically fall outside of the continuous urbanized area (i.e. census urbanized area). Some exceptions may be made if the outside areas are contiguous enough with the official urbanized area or will be in the horizon of the modeled scenarios, such that they will use common (high frequency) transit systems, and share the same road/congestion. Some examples of this are Eugene VE model including the city of Coburg as "urbanized" rather than a "town" and Portland including Ridgefield in the urbanized area.  The recommendation can be summarized as designating an MArea city outside the census "Urbanized area" definition as “towns” unless: (1) they are continguous to the larger urbanized area, or will be in the planning horizon, or (2) if they have significant transit service, road congestion that the “town” formulas will not account for. 
+
 
 ## Land Use Inputs:  
 This would include all the inputs in the  attached File_Summary.XLSX with category="LandUse" or "Demog", roughly a dozen files. some sources identified in the attached file summary.  
