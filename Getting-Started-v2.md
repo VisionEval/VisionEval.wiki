@@ -35,7 +35,7 @@ which R is available. There are two paths to installing VisionEval:
     This is the simplest way to quickly get VisionEval on your computer.
     You will first need to install
 
-    -   [R, at least version 3.6.x](https://cran.r-project.org), and
+    -   [R, at least version 4.0.x](https://cran.r-project.org), and
     -   [RStudio](https://www.rstudio.com/products/rstudio/download/ "Download RStudio")
         (a widely-used platform-independent R Visual Environment)
 
@@ -70,7 +70,7 @@ installer itself:
 
 <!-- Eventually: https://github.com/VisionEval/VisionEval/releases/download/v2.0.0/VE-installer-Windows-R4.0.2-latest.zip) -->
 
-*Note: Almost 650 Mb download! Packaged for R 4.0.2*
+*Note: 530 Mb download! Packaged for R 4.0.2*
 
 The link above will download a .zip file containing the following:
 
@@ -79,13 +79,13 @@ The link above will download a .zip file containing the following:
   - All necessary R packages
   - Documentation (this Getting Started document)
 
-[See this page](https://github.com/VisionEval/VisionEval/releases/tag/v2.0.0) for other R versions
-(3.6.1 - 4.0.2) and eventually for other operating systems.
+[See this page](https://github.com/VisionEval/VisionEval/releases/tag/v2.0.0) for eventually for other R versions
+(3.6.1 - 4.0.2) and other operating systems.
 
 #### Completing the Installation
 
 After installing R 4.0.2 (or the version of R corresponding to the
-installer you are retrieving) and Rstudio, unzip the VisionEval
+installer you are retrieving) and RStudio, unzip the VisionEval
 installer into an empty destination folder of your choice.
 
 To complete the installation and start VisionEval, do this: 1. navigate
@@ -173,7 +173,7 @@ As described in the model tutorials [on the
 Wiki](https://github.com/VisionEval/VisionEval/wiki), a VisionEval
 Scenario contains the following components:
 
--   The model intiialization and description file, `run_model.R`
+-   The model intialization and description file, `run_model.R`
 -   Global parameters in the `/defs` folder
 -   Scenario Input data in the `/inputs` folder
 
