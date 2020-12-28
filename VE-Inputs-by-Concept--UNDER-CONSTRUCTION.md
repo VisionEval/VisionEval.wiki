@@ -16,7 +16,14 @@ FOR MORE INFORMATION:  [VE Concepts](https://github.com/VisionEval/VisionEval/wi
 [VETRaining-InputFiles](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#18-input-files)
 
 # Inputs: 1. Household Synthesis & Land Use
+Q: could repeat the following from Concepts Primer
+
+VisionEval takes user input statewide population by age group, assembles them into households with demographic attributes (lifecycle, per capita income) and allocates them to BZone-level dwelling units inputs. Separately BZones are attributed with employment and land use attributes (location type, built form ‘D’ values, mixed use, employment by type). Household members are identified as workers and/or drivers and number of household vehicles are estimated. Each home and work location is tied to a specific Bzone with its associated attributes. Additionally, some local policies are land use based.
+
 Note:  These inputs are specified as category "Demog" or "Land Use" in the [VE file summary](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190708.xlsx) spreadsheet
+
+Q: parking, TDM/IMP, and Car Service could be defined in multiple places: Concept#1LU, #2Multi-Modal or #5HHcosts
+
 * **Pool of Available Households.** Modelwide, Census PUMS data represents actual households and representative mix of household composition and demographics for your area it is built into the code (must rebuilt VESimHousehold package for local PUMS data, Oregon data is the default, see [instructions to rebuilt packages])
  
 * **Population by Age Control Totals.** Azone-level inputs for
