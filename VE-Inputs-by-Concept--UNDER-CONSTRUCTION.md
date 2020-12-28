@@ -6,11 +6,11 @@ Do we pull from training on monetary dollar year conversions in files, etc.
 This page summarizes VisionEval inputs by Concept, noting the general types of information that needs to be developed and for what dimensions.  It also includes links to further documentation of the specific input files for VE-RSPM. The VisonEVal [filesummary.xls](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190226.xlsx) is a valuable Quick-Start-Guide to all VisionEval inputs. 
 
 This page organizes VisionEval Input summaries by the following VE Concepts:
- * [Household Synthesis & Land Use](inputs-1-household-synthesis--land-use)
- * [Household Multi-modal Travel](inputs-2-household-multi--modal-travel)
- * [Vehicles, Fuels & Emissions](#3)
- * [Congestion](#4)
- * [Household Costs & Budgets](#5)
+ * [Household Synthesis & Land Use](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#inputs-1-household-synthesis--land-use)
+ * [Household Multi-modal Travel](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#inputs-2-household-multi--modal-travel)
+ * [Vehicles, Fuels & Emissions](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#inputs-3-vehicles-fuels-and-emissions)
+ * [Congestion](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#inputs-4-congestion)
+ * [Household Costs & Budgets](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#inputs-5-household-costs--budgets)
 
 FOR MORE INFORMATION:  [VE Concepts](https://github.com/VisionEval/VisionEval/wiki/VE-Concepts-Primer---UNDER-CONSTRUCTION), [VE-RSPM full input set](https://github.com/VisionEval/VisionEval/tree/master/sources/models/VERSPM/Test1/inputs/), [definitions](https://github.com/VisionEval/VisionEval/wiki/VE-Definitions---UNDER-CONSTRUCTION). [Best Practices](https://github.com/VisionEval/VisionEval/wiki/VE-Best-Practices-UNDER-CONSTRUCTION), 
 [VETRaining-InputFiles](https://github.com/gregorbj/Archive-VisionEval/blob/develop/api/VE_Training_March_13-14_2019/VE_Training.md#18-input-files)
@@ -32,14 +32,16 @@ Note:  These inputs are specified as category "Demog" or "Land Use" in the [VE f
      
 * **Land Use-Household linkages.** VisionEval assigns a BZone to each household's home and to each household worker's work location, with the associated BZone attributes. The VisionEval-calculated [`urban mixed use`]() designation of the BZone can optionally be modified by input targets on the proportion of households assigned that designation in each Bzone  in this process.[bzone_urban-mixed-use_prop.csv]
 
+Note:  Input files must be consistent.  This includes: (1) land area must be specified for each Azone location type that has households or employment assigned to it; (2) dwelling units must be a reasonable match with population (divided by houssehold size); (3) Shares of jobs within each AZone must sum to 1 for all Azones in the Marea.
 
 # Inputs: 2. Household Multi-modal Travel
 Note:  These inputs are specified as category "Actions-*" in the [VE file summary](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190708.xlsx) spreadsheet
 * **Transport Supply(metropolitan areas only).**
-Inputs define roadway capacity (lane-miles of arterials and freeways) and transit service levels (annual revenue service miles for each of the 8 transit modes) for the urbanized area portion of each Marea by model run year. A separate Bzone-level input sets neighborhood transit accessibility or [`Transit D`]().  [marea_lane_miles.csv]()[marea_transit_service.csv]()[bzone_transit_service.csv]()
-* **Alt Modes.**  Use policies for transit, bike and walk modes include: transit service levels and transit accessibility ([`Transit D`]()) [per Transit Supply above]; Goals for the proportion of SOV diversion (20 miles or less round-trip); while walk is dependent upon....[azone_prop_sov_dvmt_diverted.csv] 
-
-Note:  Input files must be consistent.  This includes: (1) land area must be specified for each Azone location type that has households or employment assigned to it; (2) dwelling units must be a reasonable match with population (divided by houssehold size); (3) Shares of jobs within each AZone must sum to 1 for all Azones in the Marea.
+Inputs define roadway capacity (lane-miles of arterials and freeways) and transit service levels (annual revenue service miles for each of the 8 transit modes) for the urbanized area portion of each Marea by model run year. A separate Bzone-level input sets neighborhood transit accessibility or [`Transit D`]().  [[marea_lane_miles.csv]()][[marea_transit_service.csv]()][[bzone_transit_service.csv]()]
+* **Personal Short Trip/Alt Modes.**  Use policies for transit, bike and walk modes include: transit service levels and transit accessibility ([`Transit D`]()) [per Transit Supply above]; Goals for the proportion of SOV diversion (20 miles or less round-trip); while walk is dependent upon....[azone_prop_sov_dvmt_diverted.csv] 
+* **Travel Demand Management.**  [[bzone_travel_demand_mgt.csv]()]
+* **Car Service.** See [Household Costs & Budgets](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#inputs-5-household-costs--budgets) for service levels, geographic coverage, and fees. See [Vehicles, Fuels & Emissions](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#inputs-3-vehicles-fuels-and-emissions) and for fleet characteristics.  
+* **Parking.** See [Household Costs & Budgets](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#inputs-5-household-costs--budgets) for geographic coverage and fees. Q:  This could be under Concept#1 land us... 
 
 # Inputs 3. Vehicles, Fuels and Emissions
 Note:  These inputs are specified as category "V+F" or "Actions-Transit" in the [VE file summary](https://github.com/VisionEval/VisionEval/wiki/VERSPM-Training/VE-RSPM_File_Summary_20190708.xlsx) spreadsheet
@@ -67,7 +69,7 @@ Note:  Individual vehicles are modeled for households. Other groups vehicle and 
 
 Specific files for each Vehicle group are noted below: [redundant with table above? split table above into V & F?]
 
-* **Household vehicles and fuels**. Household vehicle characteristics by Azone and model run year, including [`vehicle type`]() shares, average vehicle age by [`vehicle type`]().  (optional) Region-wide composite fuel carbon intensity by [`vehicle type`]. AZone availability of residential electric vehicle charging stations by [`dwelling type'](), by modele run year. [azone_hh_lttrk_prop.csv][azone_hh_veh_mean_age.csv]
+* **Household vehicles and fuels**. Household vehicle characteristics by Azone and model run year, including [`vehicle type`]() shares, average vehicle age by [`vehicle type`]().  (optional) Region-wide composite fuel carbon intensity by [`vehicle type`]. AZone availability of residential electric vehicle charging stations by [`dwelling type'](), by model run year. [azone_hh_lttrk_prop.csv][azone_hh_veh_mean_age.csv]
 [region_ave_fuel_carbon_intensity.csv] [azone_charging_availability.csv]
 
 * **CarService vehicles and fuels**.  Car service characteristics by Azone and model run year, including cost per mile by [`CarService Level`](), average age of car service vehicles, and limits on households’ [`substitutability`]() by [`vehicle type`]() for owned vehicles. Region-level inputs on [`powertrain`]() mix by model (not sales) year and (optional) region-wide composite fuel carbon intensity. [azone_carsvc_characteristics.csv][region_carsvc_powertrain_prop.csv][region_ave_fuel_carbon_intensity.csv]
