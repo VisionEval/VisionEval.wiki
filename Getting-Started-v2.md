@@ -143,7 +143,9 @@ users need to set up:
     Instructions and tutorials for configuring these models are
     presented in the **[VisionEval
     Wiki](https://github.com/VisionEval/VisionEval/wiki)**, which is your
-    entry point to a wealth of documentation on the VisionEval models.
+    entry point to a wealth of documentation on the VisionEval models. 
+
+    Tutorials for each model are available as well, refer to the [visioneval.org site](https://visioneval.org/category/users.html) for details.
 
 2.  Develop a *Base Scenario* for the region under analysis. The Base
     Scenario specifies:
