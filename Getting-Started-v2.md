@@ -68,9 +68,9 @@ installer itself:
 
 ***[Get VisionEval Here](https://github.com/VisionEval/VisionEval-Dev/releases)***
 
-<!-- Eventually: https://github.com/VisionEval/VisionEval/releases/download/v2.0.0/VE-installer-Windows-R4.0.2-latest.zip) -->
+<!-- Eventually: https://github.com/VisionEval/VisionEval/releases/download/v2.0.0/VE-installer-Windows-R4.0.3-latest.zip) -->
 
-*Note: 530 Mb download! Packaged for R 4.0.2*
+*Note: 530 Mb download! Packaged for R 4.0.3*
 
 The link above will download a .zip file containing the following:
 
@@ -80,11 +80,11 @@ The link above will download a .zip file containing the following:
   - Documentation (this Getting Started document)
 
 [See this page](https://github.com/VisionEval/VisionEval/releases/tag/v2.0.0) for eventually for other R versions
-(3.6.1 - 4.0.2) and other operating systems.
+(3.6.1 - 4.0.3) and other operating systems.
 
 #### Completing the Installation
 
-After installing R 4.0.2 (or the version of R corresponding to the
+After installing R 4.0.3 (or the version of R corresponding to the
 installer you are retrieving) and RStudio, unzip the VisionEval
 installer into an empty destination folder of your choice.
 
@@ -99,7 +99,7 @@ RStudio will start, and the VisionEval will load. You should see this
 message:
 
 ```
-Loading VisionEval for R 4.0.2
+Loading VisionEval for R 4.0.3
 Welcome to VisionEval!
 ```
 
