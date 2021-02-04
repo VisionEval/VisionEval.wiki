@@ -103,6 +103,12 @@ Loading VisionEval for R 4.0.3
 Welcome to VisionEval!
 ```
 
+If the `VisionEval.Rproj` file does not open RStudio when you double-click it,
+you can start RStudio directly, then choose `File / Open Project...` and get
+to the same place. By default, RStudio remembers the project you last loaded,
+so having done that once you should get back to VisionEval each time you start
+RStudio (unless you work on a different project).
+
 #### Starting VisionEval Manually<a name='changedir'></a>
 
 If you need to start VisionEval manually for some reason, just start
@@ -195,20 +201,19 @@ To list the available models (including those you may create as
 described below, provided you put them in the standard place), do this:
 
 ``` 
-dir("models") 
+  dir("models") 
 ```
 
 You'll see a list of available models:
 
-    [1] "VE-State"         "VE-State-Staged"  "VERPAT"          
-    [4] "VERPAT_Scenarios" "VERSPM"           "VERSPM-VehAdj"   
-    [7] "VERSPM_MM"        "VERSPM_Scenarios"
+    [1] "VE-State"         "VE-State-Staged"  "VERPAT"           "VERPAT_Scenarios"
+    [5] "VERSPM"           "VERSPM_MM"        "VERSPM_Scenarios"
 
 To open a model from that list, just do this (remember to save the
 result into an R variable, using the assignment operator `<-` ):
 
 ```
-rspm <- openModel("VERSPM")
+  rspm <- openModel("VERSPM")
 ```
 
 The resulting R object `rspm` now lets you work with the VERSPM model
@@ -218,7 +223,7 @@ copy the model and test scenario into a new model directory (which we
 are calling `MY-RSPM`):
 
 ```
-myrspm <- rspm$copy("MY-RSPM") 
+  myrspm <- rspm$copy("MY-RSPM") 
 ```
 
 After you run that, VisionEval will tell you the directory that contains
@@ -230,7 +235,7 @@ depend on your Windows user account and where you installed VisionEval):
 You can run the sample scenario like this:
 
 ```
-myrspm$run()
+  myrspm$run()
 ```
 
 The model will give you progress updates as it runs:
@@ -240,16 +245,16 @@ The model will give you progress updates as it runs:
   C:/Users/MyVisionEval/Documents/VisionEval/models/MY-RSPM
   run_model.R: script entered
   run_model.R: library visioneval loaded
-  [1] "2020-08-15 10:50:20 -- Initializing Model. This may take a while."
-  [1] "2020-08-15 10:50:41 -- Model successfully initialized."
+  [1] "2021-02-04 10:50:20 -- Initializing Model. This may take a while."
+  [1] "2021-02-04 10:50:41 -- Model successfully initialized."
   run_model.R: initializeModel completed 
-  [1] "2020-08-15 10:50:41 -- Starting module 'CreateHouseholds' for year '2010'."
-  [1] "2020-08-15 10:50:44 -- Finish module 'CreateHouseholds' for year '2010'."
+  [1] "2021-02-04 10:50:41 -- Starting module 'CreateHouseholds' for year '2010'."
+  [1] "2021-02-04 10:50:44 -- Finish module 'CreateHouseholds' for year '2010'."
   ...
   [... More messages ... ]
   ...
-  [1] "2020-08-15 10:56:13 -- Starting module 'CalculatePtranEnergyAndEmissions' for year '2038'."
-  [1] "2020-08-15 10:56:15 -- Finish module 'CalculatePtranEnergyAndEmissions' for year '2038'."
+  [1] "2021-02-04 10:56:13 -- Starting module 'CalculatePtranEnergyAndEmissions' for year '2038'."
+  [1] "2021-02-04 10:56:15 -- Finish module 'CalculatePtranEnergyAndEmissions' for year '2038'."
   run_model.R: run complete.
   Model stage C:/Users/MyVisionEval/Documents/VisionEval/models/VERSPM complete
   Model Stage: /models/MY-RSPM
@@ -259,57 +264,11 @@ The model will give you progress updates as it runs:
 If errors are reported and you would like to see the log, you can open
 this file from RStudio's file pane (in the directory in which your model
 scenario is located):
+ 
+  "C:/Users/MyVisionEval/Documents/VisionEval/models/MY-RSPM/Log_2021-02-04_10_50_20..txt"
 
-    "C:/Users/MyVisionEval/Documents/VisionEval/models/MY-RSPM/Log_<date>.txt"
-
-where `<date>` will be the `year-day-month_hour_minute_second` at which
-the scenario run was started.
-
-If you make changes to your scenario inputs and would like to run the
-model again, you should clear the results like this:
-
-```
-myrspm$clear()
-```
-
-VisionEval will ask you for confirmation, and if you type 'y' and press
-`<Enter>`, the output files will be erased. You'll see something this:
-
-```
-[1] "/models/MY-RSPM/ModelState.Rda"  
-[2] "/models/MY-RSPM/Datastore"  
-[3] "/models/MY-RSPM/Log\_2020-08-15\_10\_50\_20.txt"
-Clear ALL prior model results? (y/n/c)
-y
-Model results cleared. 
-```
-
-Then you can `run` your scenario again.
-
-### Running Scenarios by Hand or from Batch Files
-
-Rather than use the command line interface, it is easy to manually run a
-VisionEval scenario by [changing to the directory](#changedir) that
-contains the scenario components and then `source`'ing the run\_model.R
-script, with this R command line (or the RStudio `Code / Source File...`
-menu option):
-
-    source("run_model.R")
-
-You can use that instruction as the basis for R scripts to automate
-running a lot of scenarios, or use the [`VEScenario`
-sub-system](https://github.com/VisionEval/VisionEval/wiki/VERPAT-Tutorial-Multiple-Scenarios)
-to set them up and run them.
-
-To run a VisionEval model from within an operating system batch or shell
-script, you should change to your VisionEval model directory, then use
-the `Rscript` program to run the model (note the directory separator
-will be different on a Macintosh or on Linux):
-
-```
-    cd VisionEval\models\MY-RSPM
-    Rscript run_model.R
-```
+where the `year-day-month_hour_minute_second` will be the date and time that the model run
+started (what you see next to the "Initializing Model" message).
 
 <a name='results'>Extracting Model Results</a>
 ----------------------------------------------
@@ -335,7 +294,7 @@ complex and difficult to manipulate manually, so you should use the VisionEval c
 The Datastore is organized hierarchically into "Groups" and "Tables", with each Table containing "Fields" (a.k.a. "Datasets"), each of which is a vector of values organized by model geography, household ID or vehicle ID.  You can list the available Groups by doing this:
 
 ```
-    rspm$groups
+    myrspm$groups
     Group    Stage Selected
     1   2010     1      Yes
     2 Global     1      Yes
@@ -345,7 +304,7 @@ The Datastore is organized hierarchically into "Groups" and "Tables", with each 
 You can list Tables by doing this:
 
 ```
-    rspm$tables
+    myrspm$tables
     Group         Table Stage Selected
     1    2010     Azone     1      Yes
     2    2010 Household     1      Yes
@@ -368,7 +327,7 @@ You can list Tables by doing this:
 You can get the available Fields in all the tables by doing this:
 
 ```
-    flds <- rspm$fields
+    flds <- myrspm$fields
 ```
 
 We have in this example saved the result (an R `data.frame`) into a variable, since it has a lot of rows (the default RSPM model and scenario geography generates 473 rows). You can inspect that using R data.frame operations, or you can save it out to an external comma-separated values (CSV) file like this:
@@ -382,25 +341,25 @@ ones. The following command will get the names of all the fields that have been 
 present in at least one selected group + table):
 
 ```
-    rspm$list()
+    myrspm$list()
 ```
 
 But mostly you'll use the list with a pattern, like this:
 
 ```
-    rspm$list(pattern="Dvmt")
+    myrspm$list(pattern="Dvmt")
 ```
 
 That will show you the names of all the fields that contain "Dvmt".  Then you can select just those fields by doing this:
 
 ```
-    rspm$fields <- rspm$list(pattern="Dvmt")
+    myrspm$fields <- myrspm$list(pattern="Dvmt")
 ```
 
 If you want to get a complete view of the fields you now have selected for extraction, you can do this:
 
 ```
-    rspm$list(index=TRUE)
+    myrspm$list(index=TRUE)
 ```
 
 Once you have figured out which groups, tables and fields you're interested in, you can extract them. Remember that if
@@ -409,12 +368,49 @@ you don't select anything, you will get the _entire_ datastore, which might be p
 To extract data from a scenario Datastore, you can execute this instruction:
 
 ```
-    rspm$extract()
+    myrspm$extract()
+    Extracting data for Table Azone in Group 2010
+    Extracting data for Table Bzone in Group 2010
+    Extracting data for Table Household in Group 2010
+    Extracting data for Table Marea in Group 2010
+    [... More "Extracting Data" messages ...]
+    Extracting data for Table Region in Group Global
+    Write output file: /models/MY-RSPM/output/Azone_2010_1_2021-02-04_143854.csv
+    Write output file: /models/MY-RSPM/output/Bzone_2010_1_2021-02-04_143854.csv
+    Write output file: /models/MY-RSPM/output/Household_2010_1_2021-02-04_143854.csv
+    [... More "Write output file" messages ...]
+    Write output file: /models/MY-RSPM/output/Region_Global_1_2021-02-04_143854.csv
 ```
 
 That will create a directory called `output` adjacent to the scenario `inputs` folder where it will
 write one comma-separated file for each Table, naming the files after the Group, Table and the date
-and time at which the model was run (_NOT_ the date and time at which the data was extracted).
+and time at which the model was run (_NOT_ the date and time at which the data was extracted). If
+you perform the extract, you can verify that all the expected files are there with this command:
+
+```
+    dir("models\\MY-RSPM\\output")
+```
+
+And you should see these files:
+
+```
+  [1] "Azone_2010_1_2021-02-04_143854.csv"
+  [2] "Azone_2038_1_2021-02-04_143854.csv"
+  [3] "Bzone_2010_1_2021-02-04_143854.csv"
+  [4] "Bzone_2038_1_2021-02-04_143854.csv"
+  [5] "Household_2010_1_2021-02-04_143854.csv"
+  [6] "Household_2038_1_2021-02-04_143854.csv"
+  [7] "Marea_2010_1_2021-02-04_143854.csv"
+  [8] "Marea_2038_1_2021-02-04_143854.csv"
+  [9] "Marea_Global_1_2021-02-04_143854.csv"
+ [10] "Region_2010_1_2021-02-04_143854.csv"
+ [11] "Region_2038_1_2021-02-04_143854.csv"
+ [12] "Region_Global_1_2021-02-04_143854.csv"
+ [13] "Vehicle_2010_1_2021-02-04_143854.csv"
+ [14] "Vehicle_2038_1_2021-02-04_143854.csv"
+ [15] "Worker_2010_1_2021-02-04_143854.csv"
+ [16] "Worker_2038_1_2021-02-04_143854.csv"
+```
 
 The default is to extract all Groups and Tables, and all the Fields within them. You can select a
 subset just by pushing a list of names into the Groups, Tables or Fields (see the instructions
@@ -422,13 +418,13 @@ above). For example, the following commands will generate output files containin
 years 2010 and 2038 from the sample model, and leaving out the Global group:
 
 ```
-    rspm$groups <- c("2010","2038")
+    myrspm$groups <- c("2010","2038")
 ```
 
 The groups will now look like this:
 
 ```
-    rspm$groups
+    myrspm$groups
     Group    Stage Selected
     1   2010     1      Yes
     2 Global     1      No
@@ -438,15 +434,15 @@ The groups will now look like this:
 To clear a selection of `groups` (or `tables` or `fields`), you can just push an empty list, like this:
 
 ```
-    rspm$groups <- ""
-    rspm$tables <- ""
-    rspm$fields <- ""
+    myrspm$groups <- ""
+    myrspm$tables <- ""
+    myrspm$fields <- ""
 ```
 
 And then the groups will again have everything selected.
 
 ```
-    rspm$groups
+    myrspm$groups
     Group    Stage Selected
     1   2010     1      Yes
     2 Global     1      Yes
@@ -457,23 +453,23 @@ A realistic example might be to select all the fields with 'vmt' in their name, 
 year groups.  So we would do this:
 
 ```
-   rspm$groups <- c("2010","2038")
-   rspm$tables <- "Marea"   # or c("Marea")
-   rspm$fields <- rspm$list(pattern="vmt")
+   myrspm$groups <- c("2010","2038")
+   myrspm$tables <- "Marea"   # or c("Marea")
+   myrspm$fields <- myrspm$list(pattern="vmt")
 ```
 
 And we can confirm that we are going to get what we want by doing this:
 
 ```
-   rspm$list(index=TRUE)
+   myrspm$list(index=TRUE)
 ```
 
-And finally, we can just extract the results into files, using `rspm$extract()`.
+And finally, we can just extract the results into files, using `myrspm$extract()`.
 
 If you want to manipulate the model results within R, using R functions and packages, you can do the following:
 
 ```
-    results <- rspm$extract(saveTo = FALSE)
+    results <- myrspm$extract(saveTo = FALSE)
 ```
 
 That instruction creates an R list of R data.frames, each of which contains a single Datastore
@@ -486,8 +482,8 @@ The `saveTo` option can be used to specify an alternate directory, so you can do
 following to create an alternate output directory with only selected groups or tables:
 
 ```
-    rspm$groups <- c("2010", "2038")
-    rspm$extract(saveTo = "years-only")
+    myrspm$groups <- c("2010", "2038")
+    myrspm$extract(saveTo = "years-only")
 ```
 
 You will then find a directory called `years-only` next to the model scenario `inputs` containing the extracted subset.
@@ -497,5 +493,52 @@ VisionEval will tell you that the directory already has things in it. You should
 `overwrite` parameter like this to replace the existing files:
 
 ```
-    rspm$extract(saveTo = "years-only", overwrite = TRUE)
+    myrspm$extract(saveTo = "years-only", overwrite = TRUE)
 ```
+
+If you make changes to your scenario inputs and would like to run the model again, you can clear
+the results like this:
+
+```
+myrspm$clear()
+```
+
+VisionEval will ask you for confirmation, and if you type 'y' and press
+`<Enter>`, the output files will be erased. You'll see something this:
+
+```
+[1] "/models/MY-RSPM/ModelState.Rda"  
+[2] "/models/MY-RSPM/Datastore"  
+[3] "/models/MY-RSPM/Log\_2021-02-04\_10\_50\_20.txt"
+Clear ALL prior model results? (y/n/c)
+y
+Model results cleared. 
+```
+
+Then you can `run` your scenario again.
+
+### Running Scenarios directly from R
+
+Rather than use the `openModel` command line interface, it is easy to manually run a VisionEval
+scenario by [changing to the directory](#changedir) that contains the scenario components and then
+`source`'ing the run\_model.R script, with this R command line (or the RStudio `Code / Source
+File...` menu option):
+
+    source("run_model.R")
+
+You can use that instruction as the basis for R scripts to automate running a lot of scenarios.
+
+To run a VisionEval model from within an operating system batch or shell script, you should change
+to your VisionEval model directory, then use the `Rscript` program to run the model (note the
+directory separator will be different on a Macintosh or on Linux):
+
+```
+    cd VisionEval\models\MY-RSPM
+    Rscript run_model.R
+```
+
+### Getting More Information
+
+Up-to-date information on using VisionEval can be found on [the VisionEval
+Wiki](https://github.com/VisionEval/VisionEval/wiki), including information on developing data file
+inputs, validating the model outputs, and using the outputs to support planning decisions.
