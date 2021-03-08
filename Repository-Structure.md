@@ -6,11 +6,15 @@ products of a [Pooled Fund project](http://pooledfund.org/Details/Study/621)
 from seven states and three Metropolitan Planning Organizations.
 
 Updates to the code, documentation and other VisionEval resources sponsored by
-the pooled fund are delivered through two repositories in the VisionEval
+the pooled fund are delivered through a set of repositories in the VisionEval
 organization:
 
-* [VisionEval](https://github.com/VisionEval/VisionEval) - the released versions of VisionEval (all releases are tagged)
-* [VisionEval-Dev](https://github.com/VisionEval/VisionEval-Dev) - (this repository) development version of VisionEval.
+* [VisionEval](https://github.com/VisionEval/VisionEval) - The released versions of VisionEval (all releases are tagged)
+* [VisionEval-Dev](https://github.com/VisionEval/VisionEval-Dev) - Development version of VisionEval
+* [VisionEval-Docs](https://github.com/VisionEval/VisionEval-Docs) - Tutorials and Concept Primer 'book'
+* [VisionEval.org](https://github.com/VisionEval/VisionEval.org) - Site code for [visioneval.org](https://visioneval.org)
+
+
 
 # Branches in VisionEval-Dev
 
@@ -24,9 +28,6 @@ have new features compared to the public version, it will change often and will
 sometimes be broken.  New developments appear on this branch, and when all is
 well, `development` is pushed to `master` and tagged as the next release.  These
 developments are managed by the Pooled Fund.
-
-The `readme-dev` branch of VisionEval-Dev includes
-documentation of the various public VisionEval repositories.
 
 Additional branches may appear in this repository, typically consisting of
 development branches offered as possible updates by organizations unaffiliated
