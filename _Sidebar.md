@@ -25,7 +25,8 @@
   - [VE-RSPM Inputs by Geography](VERSPM-Training/VE-RSPM_Inputs_by_Geo.pdf)
   - [VE-RSPM File Summary](VERSPM-Training/VE-RSPM_File_Summary_20190708.xlsx)
 - [[VE-State|VE-State-Status]]
-  - [[Approach|VE-State-Approach]]
+  - [VE-State Tutorial](https://github.com/VisionEval/VisionEval-Docs/blob/master/tutorials/ve-state/Main.md)
+  - [[VE-State Development|VE-State-Approach]]
   - [VE-State Inputs by Geography](VERSPM-Training/VE-State_Inputs_by_Geo.pdf)
 - [[Developer Orientation|Developer-Orientation]]
 
