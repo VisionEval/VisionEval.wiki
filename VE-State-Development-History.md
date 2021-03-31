@@ -1,5 +1,5 @@
-# VE-State Development Status
-The purpose of this page is to report on the development status of VE-State. Items will be added to the page to report on significant development milestones. Each item will have a corresponding project issue to provide reviewers with a venue for commenting on the item.
+# VE-State Development History
+The purpose of this page is to report on the 2018 development status of VE-State. Items on this page to reported on significant development milestones. Each item had a corresponding project issue where reviewers provided comments.
 
 ## Multi-Azone, Multi-Marea Test of VE-RSPM
 ### September 11, 2018
