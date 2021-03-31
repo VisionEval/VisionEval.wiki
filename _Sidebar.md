@@ -24,10 +24,9 @@
   - [VE-RSPM Quick Schematic](VERSPM-Training/VE_Schematic_20180918_v5.pdf)
   - [VE-RSPM Inputs by Geography](VERSPM-Training/VE-RSPM_Inputs_by_Geo.pdf)
   - [VE-RSPM File Summary](VERSPM-Training/VE-RSPM_File_Summary_20190708.xlsx)
-- [[VE-State|VE-State-Status]]
-  - [VE-State Tutorial](https://github.com/VisionEval/VisionEval-Docs/blob/master/tutorials/ve-state/Main.md)
+- [VE-State Tutorial](https://github.com/VisionEval/VisionEval-Docs/blob/master/tutorials/ve-state/Main.md)
   - [VE-State Inputs by Geography](VERSPM-Training/VE-State_Inputs_by_Geo.pdf)
-  - [VE-State Development](https://github.com/VisionEval/VisionEval/wiki/VE-State-Development-History)
+  - [VE-State Development History](https://github.com/VisionEval/VisionEval/wiki/VE-State-Development-History)
 - [[Developer Orientation|Developer-Orientation]]
 
 ### Software Management
