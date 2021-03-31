@@ -1,5 +1,7 @@
 # VE-State Development History
-The purpose of this page is to report on the 2018 development status of VE-State. Items on this page to reported on significant development milestones. Each item had a corresponding project issue where reviewers provided comments.
+The VE-State approach of developing VisionEval modules that work with
+modules already developed for VE-RSPM (implementing the GreenSTEP statewide model in the VisionEval model system) is described in this [Detailed Approach](https://github.com/gregorbj/VisionEval/wiki/documents/vestate_approach_20180709.pdf). 
+The entries below report on the 2018 development status of VE-State at significant development milestones. Each item had a corresponding project issue where reviewers provided comments.  
 
 ## Multi-Azone, Multi-Marea Test of VE-RSPM
 ### September 11, 2018
