@@ -54,20 +54,20 @@ A full application of VisionEval may examine hundreds or even thousands of permu
 
 Notwithstanding its typical application as a strategic model, VisionEval does allow detailed investigation of certain phenomena such as fleet composition and vehicle ownership in relation to Greenhouse Gas Analysis.  It also is unique in its ability to explore budget constraints on travel.  Its simulation of individual households enables it to assess policies that would be difficult or impossible to model successfully with traditional models. 
 
-| Base Concept |  |  |  |  |
-| ------ | ----------- | ----------- | ----------- | ----------- |
-| **1: Household Synthesis & Land Use** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#1-household-synthesis--land-use) | [Definitions]()| [Inputs](https://github.com/VisionEval/VisionEval/wiki/VE-Inputs-by-Concept--UNDER-CONSTRUCTION#1-inputs----household-synthesis)| [Best Practices]() |
-| **2: Household Multi-modal Travel** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#2-household-multi-modal-travel) | Definitions | Inputs | Best Practices |
-| **3: Vehicles, Fuels & Emissions** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#3-vehicles--fuels--emissions) | Definitions | Inputs | Best Practices |
+| Base Concept |  |
+| ------ | ----------- | 
+| **1: Household Synthesis & Land Use** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#1-household-synthesis--land-use) | 
+| **2: Household Multi-modal Travel** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#2-household-multi-modal-travel) | 
+| **3: Vehicles, Fuels & Emissions** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#3-vehicles--fuels--emissions) | 
 
-|Adjustments |  |  | 
-| ----------- | ----------- | ----------- |
-| **4: Congestion** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#4-congestion-adjustment) | Definitions | Inputs | Best Practices |
-| **5: Household Costs & Budgets** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#5-household-costs--budgets-adjustment) | Definitions | Inputs | Best Practices |
+|Adjustments |  |  
+| ----------- | ----------- | 
+| **4: Congestion** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#4-congestion-adjustment) | 
+| **5: Household Costs & Budgets** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#5-household-costs--budgets-adjustment) | 
 
-| |  |  | 
-| ----------- | ----------- | ----------- |
-| **Processing & Validation** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#processing--validation) | Best Practices |
+| |  | 
+| ----------- | ----------- | 
+| **Processing & Validation** | [Concepts](https://github.com/VisionEval/VisionEval/wiki/Concepts-Primer#processing--validation) | 
 
 Each Concept, using the links above, can be explored in more details.  The concepts are illustrative for the purpose of understanding core methods in VisionEval, but do not directly follow the order of operations within the code.
 
