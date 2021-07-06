@@ -1,4 +1,4 @@
-# Validatation
+# Validation
 
 <!-- Moved from VE-Concepts-Primer.md -->
 
