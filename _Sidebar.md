@@ -2,7 +2,8 @@
 
 ### Getting Started
 - [[Getting Started|Getting-Started]]
-- [[Concepts Primer|VisionEval-Primer]]
+- [[VisionEval Primer|VisionEval-Primer]]
+- [[Concepts Primer|Concepts-Primer]]
 - [[VisionEval Models|VisionEval-Models]]
 - [[VERPAT Tutorial|verpat-tutorial-overview]]
   - [[Scenario Planning | VERPAT-Tutorial-Scenario-Planning]]
