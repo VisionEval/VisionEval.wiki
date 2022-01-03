@@ -20,23 +20,24 @@ organization:
 
 The `master` branch in VisionEval-Dev contains public releases of VisionEval
 code, documentation and other resources.  It is identical to the `master` branch
-in VisionEval.
+in the main VisionEval repository.
 
-The `development` branch in VisionEval-Dev is work destined to become the next
-release of VisionEval.  While this branch will be complete and operable, and may
-have new features compared to the public version, it will change often and will
-sometimes be broken.  New developments appear on this branch, and when all is
-well, `development` is pushed to `master` and tagged as the next release.  These
-developments are managed by the Pooled Fund.
+The `development-next` branch in VisionEval-Dev is work destined to become the next
+release of VisionEval.  While this branch will stay (as best we can manage it) complete
+and operable, and may have new features compared to the public version, it will change often.
+New developments appear on this branch, and when all is well, `development-next` may be
+pushed to `master` and tagged as the next release.  These developments are managed by
+the Pooled Fund.
 
-Additional branches may appear in this repository, typically consisting of
-development branches offered as possible updates by organizations unaffiliated
-with the Pooled Fund.  These are maintained for reference, and will eventually
-be merged into `development`.
+Proposed changes to VisionEval should be submitted by forking `VisionEval-dev` on Github
+and making a pull request against the `development-next` branch. The pull-request will
+be rejected (and closed) if during review it cannot be merged without conflicts to the
+HEAD of `development-next` (which may have moved while you were developing your change!).
+It is the submitters responsibility to ensure that their pull request merges into `development-next`
+without conflicts.
 
-Using any VisionEval code other than the `master` branch (which may be pulled either from VisionEval or from VisionEval-Dev) happens at your own risk.
-
-New outside contributions to VisionEval should be based either on a tagged release in `master` (preferred) or on `development` (it is the submitter's responsibility to ensure that their submission remains current as `development` changes).
+Using any VisionEval code other than the `master` or `development-next` branches happens
+at your own risk.
 
 # VisionEval is an Open Source project
 
