@@ -1,8 +1,8 @@
 # VisionEval
 
-## :rotating_light: ATTENTION VE USERS :rotating_light:
+## :rotating_light: ATTENTION VISONEVAL USERS :rotating_light:
 
-User documentation for the VisionEval has moved to the new User Guide [https://visioneval.org/docs/][https://visioneval.org/docs/]. Content on the Wiki is being phased out to only contain pages documenting progress on the VisionEval project.
+User documentation for the VisionEval has moved to the new **User Guide** [https://visioneval.org/docs/](https://visioneval.org/docs/). Content on the Wiki is being phased out to only contain pages documenting progress on the VisionEval project.
 
 VisionEval is a programming framework for disaggregate strategic planning models.  Background information is available on the project [Website](http://visioneval.org), including the [System Design](https://github.com/visioneval/VisionEval/blob/master/api/model_system_design.md).  This site is focused on management of the collaborative effort.  
 
