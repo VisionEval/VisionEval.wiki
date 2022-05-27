@@ -2,11 +2,11 @@
 
 ## :rotating_light: ATTENTION VISONEVAL USERS :rotating_light:
 
-User documentation for the VisionEval has moved to the new **User Guide** [https://visioneval.org/docs/](https://visioneval.org/docs/). Content on the Wiki is being phased out to only contain pages documenting progress on the VisionEval project.
-
-VisionEval is a programming framework for disaggregate strategic planning models.  Background information is available on the project [Website](http://visioneval.org), including the [System Design](https://github.com/visioneval/VisionEval/blob/master/api/model_system_design.md).  This site is focused on management of the collaborative effort.  
+User documentation for the VisionEval has moved to the new **User Guide** at [https://visioneval.org/docs/](https://visioneval.org/docs/). Content on the Wiki is being phased out to only contain pages documenting progress on the VisionEval project.
 
 ### Getting Started
+VisionEval is a programming framework for disaggregate strategic planning models.  Background information is available on the project [Website](http://visioneval.org), including the [System Design](https://github.com/visioneval/VisionEval/blob/master/api/model_system_design.md).  This site is focused on management of the collaborative effort.  
+
 Start with the [[Getting Started|Getting-Started]] page, the description of the [[VE Models|VisionEval-Models]], and the [[VERPAT Tutorial|VERPAT-Tutorial-Overview]], [[VERSPM Tutorial|https://github.com/VisionEval/VisionEval-Dev/blob/readme-dev/docs/tutorials/verspm/Main.md]], and the [[VERSPM Training|VE-RSPM-Tutorial]].  Model developers should also review the [[Developer Orientation|Developer-Orientation]] page.
 
 [**Releases** of VisionEval are available here](https://github.com/VisionEval/VisionEval/releases).
